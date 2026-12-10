@@ -1,468 +1,771 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>CursosJumbo – Aprende Excel, Power BI y más</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --accent: #ff8c00;
-      --accent-dark: #e07800;
-      --accent-deep: #ff4500;
-      --accent-glow: rgba(255,140,0,0.25);
-      --accent-subtle: rgba(255,140,0,0.08);
-      --accent-light: #ffb347;
-      --bg: #050505;
-      --bg2: #0d0d0d;
-      --bg3: #111111;
-      --card: #111111;
-      --border: #1f2937;
-      --border-accent: rgba(255,140,0,0.4);
-      --text: #f1f1f1;
-      --muted: #9ca3af;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cursos de Control de Bienes, Inventarios, Excel e IA en Ecuador | CursosJumbo</title>
+<meta name="description" content="Cursos prácticos de control de bienes públicos, constatación física, kardex, Excel, Power BI e IA, con casos reales del sector público ecuatoriano. Certificado incluido y soporte por WhatsApp.">
+<meta property="og:title" content="CursosJumbo · Bienes, inventarios, datos e IA para el trabajo real">
+<meta property="og:description" content="Cursos prácticos con casos reales del sector público y privado ecuatoriano.">
+<meta property="og:url" content="https://cursosjumbo.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_EC">
+<link rel="canonical" href="https://cursosjumbo.com/">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); }
+:root{
+  --bg:#05070d;
+  --bg-panel:#0c1120;
+  --line:#1c2438;
+  --text:#e8eaf0;
+  --text-dim:#8992a8;
+  --excel-blue:#1f9d5c;
+  --ia-violet:#e08a4f;
+  --gestion-gold:#f0b429;
+  --success:#f0b429;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{background:var(--bg); color:var(--text); font-family:'Inter',sans-serif;}
+.wrap{max-width:1180px; margin:0 auto; padding:0 20px;}
+@keyframes blink{50%{opacity:0;}}
+@keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.3;}}
+h2.section-title{font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; margin-bottom:8px;}
+.section-sub{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--text-dim);}
+.section-head{margin-bottom:32px;}
 
-    /* ── NAVBAR FLOTANTE GLASSMORPHISM ── */
-    nav {
-      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
-      width: 90%; max-width: 1100px; z-index: 100;
-      background: rgba(10,10,10,0.6);
-      backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-      border: 1px solid rgba(255,140,0,0.2);
-      border-radius: 50px;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 28px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-    }
-    .nav-brand { display: flex; align-items: center; gap: 10px; }
-    .nav-logo {
-      width: 36px; height: 36px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
-      border-radius: 10px; display: flex; align-items: center;
-      justify-content: center; font-size: 18px;
-    }
-    .nav-title { font-size: 18px; font-weight: 800; color: var(--accent); }
-    .nav-links { display: flex; gap: 28px; }
-    .nav-links a { color: #d1d5db; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--accent); }
-    @media(max-width:600px){ .nav-links { display: none; } }
+/* ===== NAV ===== */
+nav{border-bottom:1px solid var(--line); padding:16px 0; position:sticky; top:0; background:rgba(5,7,13,0.9); backdrop-filter:blur(8px); z-index:50;}
+.nav-inner{max-width:1180px; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between;}
+.logo{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:18px;}
+.logo em{font-style:normal; color:var(--text-dim); font-weight:400;}
+.nav-links{display:flex; align-items:center; gap:28px;}
+.nav-links a{color:var(--text-dim); text-decoration:none; font-size:13.5px; font-weight:500;}
+.nav-cta{background:linear-gradient(90deg,#1f9d5c,#3ecb8a); color:#04070f; font-weight:600; font-size:13px; padding:9px 18px; border-radius:8px; text-decoration:none;}
+@media(max-width:800px){ .nav-links{display:none;} }
 
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      background:
-        radial-gradient(ellipse 60% 50% at 10% 20%, rgba(255,100,0,0.07) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 40% at 90% 80%, rgba(255,69,0,0.06) 0%, transparent 60%),
-        linear-gradient(160deg, #050505 50%, #0d0505 100%);
-      display: flex; align-items: center; justify-content: center;
-      text-align: center; padding: 120px 24px 80px;
-    }
-    .hero-inner { max-width: 720px; }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255,140,0,0.1); border: 1px solid rgba(255,140,0,0.35);
-      color: var(--accent-light); font-size: 11px; font-weight: 700;
-      padding: 6px 18px; border-radius: 20px; margin-bottom: 28px; letter-spacing: 1.5px;
-    }
-    .hero h1 { font-size: 52px; font-weight: 900; line-height: 1.12; margin-bottom: 22px; letter-spacing: -0.5px; }
-    .hero h1 span { color: var(--accent); }
-    .hero p { font-size: 18px; color: var(--muted); line-height: 1.75; margin-bottom: 40px; }
-    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-    .btn-green {
-      padding: 15px 36px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
-      color: #fff; font-size: 15px; font-weight: 700; border: none; border-radius: 14px;
-      cursor: pointer; text-decoration: none; transition: all 0.25s;
-      box-shadow: 0 4px 20px rgba(255,140,0,0.35);
-    }
-    .btn-green:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,140,0,0.5); }
-    .btn-outline {
-      padding: 15px 36px; background: transparent; color: var(--accent);
-      font-size: 15px; font-weight: 700; border: 2px solid rgba(255,140,0,0.5);
-      border-radius: 14px; cursor: pointer; text-decoration: none; transition: all 0.25s;
-    }
-    .btn-outline:hover { background: var(--accent-subtle); border-color: var(--accent); transform: translateY(-2px); }
+/* ===== HERO ===== */
+.hero-section{padding:64px 20px 40px; position:relative; overflow:hidden;}
+.hero{max-width:1180px; width:100%; margin:0 auto; display:grid; grid-template-columns:1.15fr 1fr; gap:56px; align-items:center; position:relative;}
+.hero::before{content:''; position:absolute; top:-200px; left:-150px; width:600px; height:600px; background:radial-gradient(circle, rgba(31,157,92,0.14) 0%, transparent 70%); z-index:0;}
+.hero::after{content:''; position:absolute; bottom:-250px; right:-150px; width:600px; height:600px; background:radial-gradient(circle, rgba(224,138,79,0.12) 0%, transparent 70%); z-index:0;}
+.copy{position:relative; z-index:1;}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.04em; color:var(--excel-blue); background:rgba(31,157,92,0.1); border:1px solid rgba(31,157,92,0.3); padding:6px 12px; border-radius:20px; margin-bottom:24px;}
+.eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--success); animation:pulse 2s infinite;}
+h1{font-family:'Space Grotesk',sans-serif; font-size:50px; line-height:1.08; font-weight:700; letter-spacing:-0.01em; margin-bottom:20px;}
+h1 .accent{background:linear-gradient(90deg, var(--excel-blue), var(--ia-violet)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.subtext{font-size:17px; line-height:1.6; color:var(--text-dim); max-width:480px; margin-bottom:32px;}
+.ctas{display:flex; gap:14px; margin-bottom:44px;}
+.btn-primary{background:linear-gradient(90deg, var(--excel-blue), #3ecb8a); color:#04070f; font-weight:600; font-size:14px; padding:14px 24px; border-radius:10px; border:none; cursor:pointer; font-family:'Inter',sans-serif;}
+.btn-secondary{background:transparent; color:var(--text); border:1px solid var(--line); font-weight:500; font-size:14px; padding:14px 24px; border-radius:10px; cursor:pointer; font-family:'Inter',sans-serif;}
+.stats{display:flex; gap:36px; flex-wrap:wrap;}
+.stat b{display:block; font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:600;}
+.stat span{font-size:12px; color:var(--text-dim);}
 
-    /* ── SECTION BASE ── */
-    section { padding: 90px 24px; }
-    .section-title {
-      text-align: center; font-size: 34px; font-weight: 900;
-      margin-bottom: 12px; letter-spacing: -0.5px;
-    }
-    .section-title span { color: var(--accent); }
-    .section-sub { text-align: center; color: var(--muted); font-size: 16px; margin-bottom: 52px; }
+.panel-wrap{position:relative; z-index:1;}
+.panel{background:var(--bg-panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 30px 80px -20px rgba(0,0,0,0.6);}
+.panel-chrome{display:flex; align-items:center; gap:6px; padding:12px 14px; border-bottom:1px solid var(--line); background:#0a0e1a;}
+.panel-chrome span{width:10px; height:10px; border-radius:50%; background:#2a3350;}
+.panel-chrome .tab{margin-left:10px; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-dim);}
+.panel-body{height:340px; position:relative;}
+.scene{position:absolute; inset:0; padding:22px; opacity:0; transition:opacity 0.5s ease; pointer-events:none;}
+.scene.active{opacity:1; pointer-events:auto;}
 
-    /* ── CURSOS ── */
-    #cursos { background: var(--bg2); }
-    .courses-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px; max-width: 1100px; margin: 0 auto;
-    }
-    .course-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 24px; padding: 32px;
-      transition: all 0.3s; cursor: default;
-    }
-    .course-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-5px);
-      box-shadow: 0 12px 40px var(--accent-glow);
-    }
-    .course-icon { font-size: 42px; margin-bottom: 18px; }
-    .course-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; color: var(--text); }
-    .course-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
-    .course-tag {
-      display: inline-block;
-      background: rgba(255,140,0,0.1); color: var(--accent-light);
-      font-size: 11px; font-weight: 700; padding: 4px 14px;
-      border-radius: 20px; margin-top: 16px;
-      border: 1px solid rgba(255,140,0,0.25);
-    }
+.formula-bar{display:flex; align-items:center; gap:8px; background:#0a0e1a; border:1px solid var(--line); border-radius:6px; padding:8px 12px; margin-bottom:14px; font-family:'JetBrains Mono',monospace; font-size:12px;}
+.formula-bar .fx{color:var(--excel-blue); font-weight:600;}
+#formula-text::after{content:'|'; animation:blink 1s infinite;}
+.sheet-grid{display:grid; grid-template-columns:32px repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden;}
+.cell{background:#0a0e1a; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-dim); padding:8px 6px; min-height:14px; display:flex; align-items:center;}
+.cell.head{background:#0c1120; color:var(--text-dim); font-weight:600; justify-content:center;}
+.cell.fill{opacity:0; color:var(--text); animation:fillCell 0.4s forwards;}
+.cell.result{color:var(--success); font-weight:600; opacity:0; animation:fillCell 0.4s forwards; background:rgba(240,180,41,0.08);}
+@keyframes fillCell{to{opacity:1;}}
 
-    /* ── SOBRE MÍ ── */
-    #sobre { background: var(--bg); }
-    .about-inner {
-      max-width: 820px; margin: 0 auto;
-      display: flex; gap: 52px; align-items: center; flex-wrap: wrap;
-    }
-    .about-avatar {
-      width: 150px; height: 150px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 68px; flex-shrink: 0; margin: 0 auto;
-      box-shadow: 0 0 40px var(--accent-glow);
-    }
-    .about-text h3 { font-size: 28px; font-weight: 900; margin-bottom: 14px; }
-    .about-text h3 span { color: var(--accent); }
-    .about-text p { font-size: 15px; color: var(--muted); line-height: 1.85; }
+.kpi-row{display:flex; gap:14px; margin-bottom:20px;}
+.kpi{flex:1; background:#0a0e1a; border:1px solid var(--line); border-radius:8px; padding:12px;}
+.kpi span{font-size:11px; color:var(--text-dim);}
+.kpi b{display:block; font-family:'Space Grotesk',sans-serif; font-size:20px; margin-top:4px; color:var(--gestion-gold);}
+.hero-bars{display:flex; align-items:flex-end; gap:10px; height:130px; border-bottom:1px solid var(--line);}
+.hbar{flex:1; background:linear-gradient(180deg, var(--gestion-gold), var(--ia-violet)); border-radius:4px 4px 0 0; height:0; animation:growBar 1s cubic-bezier(.2,.8,.2,1) forwards;}
+@keyframes growBar{to{height:var(--h);}}
 
-    /* ── JUEGO FLOTANTE ── */
-    .game-fab {
-      position: fixed; bottom: 28px; right: 28px; z-index: 200;
-      width: 62px; height: 62px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
-      border-radius: 50%; border: none; cursor: pointer;
-      font-size: 28px; box-shadow: 0 4px 24px rgba(255,140,0,0.5);
-      transition: all 0.2s; display: flex; align-items: center; justify-content: center;
-    }
-    .game-fab:hover { transform: scale(1.1); box-shadow: 0 6px 32px rgba(255,140,0,0.7); }
-    .game-fab-label {
-      position: fixed; bottom: 100px; right: 20px; z-index: 200;
-      background: var(--card); border: 1px solid var(--border-accent); color: var(--accent-light);
-      font-size: 12px; font-weight: 700; padding: 6px 14px;
-      border-radius: 10px; white-space: nowrap; pointer-events: none;
-    }
+.chat-msg{background:#0a0e1a; border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:12px; font-size:13px; line-height:1.5;}
+.chat-msg.user{border-color:rgba(31,157,92,0.4); color:var(--text);}
+.chat-msg.ai{border-color:rgba(224,138,79,0.4); color:var(--text-dim);}
+#ai-text::after{content:'▍'; animation:blink 1s infinite; color:var(--ia-violet);}
 
-    /* ── MODAL JUEGO ── */
-    .modal-overlay {
-      display: none; position: fixed; inset: 0; z-index: 300;
-      background: rgba(0,0,0,0.88); align-items: center; justify-content: center;
-      padding: 16px;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal-box {
-      background: #0d0d0d; border: 1px solid rgba(255,140,0,0.2);
-      border-radius: 24px;
-      width: 100%; max-width: 680px; max-height: 90vh;
-      overflow-y: auto; position: relative;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-    }
-    .modal-close {
-      position: sticky; top: 0; float: right; margin: 14px 14px 0 0;
-      background: #1a1a1a; color: var(--muted); border: 1px solid var(--border);
-      border-radius: 50%; width: 32px; height: 32px; font-size: 16px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; z-index: 10;
-      transition: all 0.2s;
-    }
-    .modal-close:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
+.scene-dots{display:flex; gap:8px; justify-content:center; padding:16px 0 20px;}
+.scene-dots .d{width:22px; height:3px; border-radius:2px; background:var(--line); transition:background 0.3s; cursor:pointer;}
+.scene-dots .d.active{background:var(--excel-blue);}
 
-    /* ── CONTACTO ── */
-    #contacto { background: var(--bg2); }
-    .contact-inner { max-width: 600px; margin: 0 auto; text-align: center; }
-    .social-grid {
-      display: flex; flex-wrap: wrap; gap: 14px;
-      justify-content: center; margin-top: 32px;
-    }
-    .social-btn {
-      display: flex; align-items: center; gap: 8px;
-      padding: 12px 20px; border-radius: 14px; text-decoration: none;
-      font-size: 14px; font-weight: 700; transition: all 0.2s;
-    }
-    .social-btn:hover { transform: translateY(-2px); opacity: 0.9; }
-    .s-email  { background: #1a1a1a; border: 1px solid #374151; color: var(--text); }
-    .s-green  { background: #25d366; color: #fff; }
-    .s-yt     { background: #ff0000; color: #fff; }
-    .s-li     { background: #0077b5; color: #fff; }
-    .s-fb     { background: #1877f2; color: #fff; }
-    .s-ig     { background: linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045); color: #fff; }
-    .s-tk     { background: #111; border: 1px solid #374151; color: #fff; }
+@media(max-width:880px){ .hero{grid-template-columns:1fr; gap:36px;} h1{font-size:34px;} }
 
-    /* ── FOOTER ── */
-    footer {
-      background: var(--bg); border-top: 1px solid #1a1a1a;
-      text-align: center; padding: 28px;
-      font-size: 13px; color: #6b7280;
-    }
-    footer a { color: var(--accent); text-decoration: none; }
+/* ===== CATEGORY FILTER ===== */
+.cat-filter{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:32px;}
+.cat-btn{background:var(--bg-panel); border:1px solid var(--line); color:var(--text-dim); font-size:12.5px; font-weight:500; padding:8px 16px; border-radius:20px; cursor:pointer; font-family:'Inter',sans-serif; transition:all 0.2s;}
+.cat-btn.active{background:var(--text); color:#0a0e1a; border-color:var(--text);}
 
-    /* ── JUEGO (estilos internos del modal) ── */
-    .gm-header {
-      background: #111; border-bottom: 1px solid rgba(255,140,0,0.2);
-      padding: 16px 24px; display: flex; align-items: center;
-      justify-content: space-between; border-radius: 24px 24px 0 0;
-    }
-    .gm-brand { display: flex; align-items: center; gap: 10px; }
-    .gm-logo {
-      width: 38px; height: 38px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
-      border-radius: 10px; display: flex; align-items: center;
-      justify-content: center; font-size: 20px;
-    }
-    .gm-title { font-size: 16px; font-weight: 800; color: var(--accent); }
-    .gm-sub { font-size: 11px; color: var(--muted); }
-    .gm-container { padding: 20px; color: var(--text); }
+/* ===== CATÁLOGO ===== */
+.catalog-section{padding:56px 20px 24px;}
+.catalog-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;}
+@media(max-width:900px){ .catalog-grid{grid-template-columns:1fr;} }
+.card{background:var(--bg-panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; transition:opacity 0.25s, transform 0.25s;}
+.card.hidden{display:none;}
+.card-preview{height:130px; position:relative; overflow:hidden; padding:16px; display:flex; flex-direction:column; justify-content:center;}
+.badge{position:absolute; top:10px; left:10px; font-size:10px; font-weight:600; letter-spacing:0.02em; padding:4px 9px; border-radius:20px; color:#0a0e1a; z-index:2;}
+.card-body{padding:18px 18px 20px;}
+.cat{font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.04em; text-transform:uppercase; font-weight:600; margin-bottom:8px;}
+.card-body h3{font-family:'Space Grotesk',sans-serif; font-size:15.5px; font-weight:600; line-height:1.3; margin-bottom:8px; min-height:40px;}
+.card-body p{font-size:12px; color:var(--text-dim); line-height:1.5; margin-bottom:12px; min-height:52px;}
+.meta{display:flex; align-items:center; gap:6px; font-size:11px; color:var(--text-dim); margin-bottom:14px;}
+.meta .stars{color:#f0b429; font-weight:600;}
+.foot{display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-top:14px;}
+.price b{font-family:'Space Grotesk',sans-serif; font-size:19px;}
+.price span{font-size:10px; color:var(--text-dim);}
+.btn{font-size:12px; font-weight:600; color:#0a0e1a; padding:9px 16px; border-radius:8px; border:none; cursor:pointer; font-family:'Inter',sans-serif;}
 
-    .stats-bar { display:flex;gap:16px;background:#1a1a1a;border-radius:12px;padding:10px 20px;margin-bottom:16px;border:1px solid rgba(255,140,0,0.15); }
-    .stat { text-align:center; }
-    .stat-val { font-size:18px;font-weight:800; }
-    .stat-lbl { font-size:10px;color:var(--muted);margin-top:1px; }
-    .card { background:#161616;border-radius:16px;padding:24px;border:1px solid rgba(255,140,0,0.12); }
-    .topics-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px; }
-    @media(max-width:420px){ .topics-grid{grid-template-columns:1fr;} }
-    .topic-btn { padding:12px 14px;background:#1a1a1a;border:1.5px solid #2a2a2a;border-radius:12px;text-align:left;font-size:13px;font-weight:600;color:var(--accent-light);cursor:pointer;transition:all .2s; }
-    .topic-btn:hover { background:rgba(255,140,0,0.1);border-color:var(--accent);transform:scale(1.01); }
-    .hint { background:rgba(255,140,0,0.08);border:1.5px solid rgba(255,140,0,0.25);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--accent-light);margin-bottom:16px;text-align:center; }
-    .stmt-btn { display:flex;align-items:flex-start;gap:10px;width:100%;padding:14px;background:#1a1a1a;border:1.5px solid #252525;border-radius:12px;text-align:left;font-size:13px;color:#d1d5db;cursor:pointer;transition:all .2s;margin-bottom:8px; }
-    .stmt-btn:hover { background:rgba(255,69,0,0.1);border-color:rgba(255,69,0,0.5); }
-    .stmt-num { min-width:26px;height:26px;background:rgba(255,140,0,0.15);color:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px; }
-    .result-true { display:flex;align-items:flex-start;gap:10px;background:rgba(22,163,74,0.08);border:2px solid rgba(22,163,74,0.3);border-radius:12px;padding:12px;margin-bottom:8px; }
-    .result-false { display:flex;align-items:flex-start;gap:10px;background:rgba(220,38,38,0.08);border:2px solid rgba(220,38,38,0.35);border-radius:12px;padding:12px;margin-bottom:8px; }
-    .result-icon { min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px; }
-    .icon-true { background:#16a34a;color:#fff; }
-    .icon-false { background:#dc2626;color:#fff; }
-    .explanation-box { background:rgba(255,140,0,0.07);border:1.5px solid rgba(255,140,0,0.2);border-radius:12px;padding:14px;margin:14px 0;font-size:13px;color:#ffd580;line-height:1.6; }
-    .btn-primary { width:100%;padding:14px;background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;font-size:15px;font-weight:800;border:none;border-radius:12px;cursor:pointer;transition:all .2s;box-shadow:0 4px 16px rgba(255,140,0,0.3); }
-    .btn-primary:hover { opacity:.92;box-shadow:0 6px 24px rgba(255,140,0,0.45); }
-    .badge { display:inline-block;background:rgba(255,140,0,0.12);color:var(--accent-light);font-size:12px;font-weight:700;padding:4px 14px;border-radius:20px;margin-bottom:10px;border:1px solid rgba(255,140,0,0.25); }
-  </style>
+/* preview color themes */
+.pv-excel{background:linear-gradient(160deg,#0d3322,#0a0e1a);} .badge-excel{background:#1f9d5c;} .cat-excel{color:#2fbf71;} .btn-excel{background:linear-gradient(90deg,#1f9d5c,#3ecb8a);}
+.pv-ia{background:linear-gradient(160deg,#3a1f14,#0a0e1a);} .badge-ia{background:linear-gradient(90deg,#10a37f,#d97757);} .cat-ia{color:#e08a4f;} .btn-ia{background:linear-gradient(90deg,#10a37f,#d97757); color:#0a0e1a;}
+.pv-gov{background:linear-gradient(160deg,#1d3a70,#0a0e1a);} .badge-gov{background:#f0b429;} .cat-gov{color:#f0b429;} .btn-gov{background:linear-gradient(90deg,#f0b429,#f7d580);}
+.pv-bi{background:linear-gradient(160deg,#3a2f05,#0a0e1a);} .badge-bi{background:#f2c811; color:#1a1a05;} .cat-bi{color:#f2c811;} .btn-bi{background:linear-gradient(90deg,#f2c811,#f7dc5c); color:#1a1a05;}
+.pv-py{background:linear-gradient(160deg,#0f2a45,#0a0e1a);} .badge-py{background:#ffd43b; color:#1a1a05;} .cat-py{color:#4b8bbe;} .btn-py{background:linear-gradient(90deg,#306998,#4b8bbe);}
+.pv-wa{background:linear-gradient(160deg,#0c3320,#0a0e1a);} .badge-wa{background:#25d366; color:#0a0e1a;} .cat-wa{color:#25d366;} .btn-wa{background:linear-gradient(90deg,#25d366,#5fe397); color:#0a0e1a;}
+.pv-web{background:linear-gradient(160deg,#3a1a08,#0a0e1a);} .badge-web{background:#e44d26;} .cat-web{color:#e44d26;} .btn-web{background:linear-gradient(90deg,#e44d26,#1572b6);}
+.pv-docker{background:linear-gradient(160deg,#04283a,#0a0e1a);} .badge-docker{background:#0db7ed; color:#0a0e1a;} .cat-docker{color:#0db7ed;} .btn-docker{background:linear-gradient(90deg,#0db7ed,#4dd0f7); color:#0a0e1a;}
+.pv-agents{background:linear-gradient(160deg,#1a1440,#0a0e1a);} .badge-agents{background:linear-gradient(90deg,#6366f1,#06b6d4);} .cat-agents{color:#818cf8;} .btn-agents{background:linear-gradient(90deg,#6366f1,#06b6d4); color:#0a0e1a;}
+.pv-brand{background:linear-gradient(160deg,#3a0f2e,#0a0e1a);} .badge-brand{background:linear-gradient(90deg,#ec4899,#8b5cf6);} .cat-brand{color:#ec4899;} .btn-brand{background:linear-gradient(90deg,#ec4899,#8b5cf6); color:#0a0e1a;}
+.pv-sap{background:linear-gradient(160deg,#062a4a,#0a0e1a);} .badge-sap{background:#0a6ed1;} .cat-sap{color:#3d9bf0;} .btn-sap{background:linear-gradient(90deg,#0a6ed1,#3d9bf0);}
+.checklist.sap .box{border-color:currentColor;} .checklist.sap li.done .box{background:#0a6ed1; border-color:#0a6ed1;}
+
+.mini-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2px; width:100%;}
+.mc{background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); height:14px; border-radius:2px; opacity:0; animation:mcFill 3.2s ease-in-out infinite;}
+.mc.hd{background:rgba(255,255,255,0.2);}
+@keyframes mcFill{0%{opacity:0;} 8%{opacity:1;} 70%{opacity:1;} 85%{opacity:0;} 100%{opacity:0;}}
+
+.mc-bubble{background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:6px 9px; font-family:'JetBrains Mono',monospace; font-size:9.5px; color:var(--text-dim); min-height:14px;}
+
+.donut-wrap{display:flex; align-items:center; gap:14px; width:100%;}
+.donut-mini{transform:rotate(-90deg);}
+.donut-mini circle{fill:none; stroke-width:8;}
+.donut-track{stroke:rgba(255,255,255,0.08);}
+.donut-val{stroke:#3ecb8a; stroke-dasharray:175; stroke-dashoffset:175; animation:drawDonut 3.2s ease-in-out infinite;}
+@keyframes drawDonut{0%{stroke-dashoffset:175;} 45%{stroke-dashoffset:86;} 70%{stroke-dashoffset:86;} 100%{stroke-dashoffset:175;}}
+.donut-label{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-dim); line-height:1.6;}
+.donut-label b{color:var(--text); font-size:13px;}
+
+.mini-bars{display:flex; align-items:flex-end; gap:5px; height:65px; width:100%;}
+.mbar{flex:1; border-radius:2px 2px 0 0; height:0; animation:mbGrow 3.2s ease-in-out infinite;}
+@keyframes mbGrow{0%{height:0;} 45%{height:var(--h);} 70%{height:var(--h);} 100%{height:0;}}
+
+.terminal{width:100%; font-family:'JetBrains Mono',monospace; font-size:9.5px; line-height:1.7;}
+.terminal .prompt{font-weight:700;}
+.type-cursor::after{content:'▍'; animation:blink 1s infinite;}
+
+.wa-bubble{background:#0a0e1a; border:1px solid rgba(37,211,102,0.25); border-radius:10px 10px 10px 2px; padding:6px 10px; font-family:'Inter',sans-serif; font-size:10.5px; color:var(--text-dim); max-width:80%; opacity:0; animation:waPop 3.2s ease-in-out infinite;}
+.wa-bubble.b2{animation-delay:1.1s; margin-left:auto; border-radius:10px 10px 2px 10px;}
+@keyframes waPop{0%{opacity:0; transform:translateY(6px);} 12%{opacity:1; transform:translateY(0);} 75%{opacity:1;} 90%{opacity:0;} 100%{opacity:0;}}
+
+.checklist{width:100%; font-size:10.5px; font-family:'Inter',sans-serif;}
+.checklist li{display:flex; align-items:center; gap:7px; padding:3px 0; opacity:0.35; color:var(--text-dim); transition:opacity 0.3s, color 0.3s;}
+.checklist li a:hover{text-decoration:underline !important;}
+.checklist li:has(a){cursor:pointer;}
+.checklist li.done{opacity:1; color:var(--text);}
+.checklist .box{width:11px; height:11px; border:1.5px solid currentColor; border-radius:3px; display:inline-flex; align-items:center; justify-content:center; font-size:8px; flex-shrink:0; transition:background 0.3s;}
+.checklist li.done .box{background:#f0b429; border-color:#f0b429; color:#0a0e1a;}
+
+.browser-mini{width:100%; background:#0a0e1a; border:1px solid rgba(255,255,255,0.15); border-radius:6px; padding:8px 10px; display:flex; align-items:center; gap:6px; font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--text-dim);}
+.browser-mini .bdot{width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.15);}
+
+/* ===== WHY / TESTIMONIALS / INSTRUCTOR ===== */
+.why-section{padding:48px 20px;}
+.why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+@media(max-width:800px){ .why-grid{grid-template-columns:1fr;} }
+.why-card{background:var(--bg-panel); border:1px solid var(--line); border-radius:12px; padding:22px;}
+.why-card .icon{font-size:22px; margin-bottom:10px;}
+.why-card h4{font-family:'Space Grotesk',sans-serif; font-size:15px; font-weight:600; margin-bottom:8px;}
+.why-card p{font-size:12.5px; color:var(--text-dim); line-height:1.6;}
+
+.testi-section{padding:48px 20px;}
+.testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+@media(max-width:800px){ .testi-grid{grid-template-columns:1fr;} }
+.testi-card{background:var(--bg-panel); border:1px solid var(--line); border-radius:12px; padding:22px;}
+.testi-card p.quote{font-size:13px; line-height:1.6; color:var(--text); margin-bottom:14px; font-style:italic;}
+.testi-card .who b{font-size:12.5px; display:block;}
+.testi-card .who span{font-size:11px; color:var(--text-dim);}
+
+.instructor-section{padding:48px 20px;}
+.instructor-card{background:var(--bg-panel); border:1px solid var(--line); border-radius:14px; padding:36px; display:flex; gap:28px; align-items:flex-start;}
+@media(max-width:700px){ .instructor-card{flex-direction:column; align-items:center; text-align:center;} }
+.avatar{width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg,#1f9d5c,#e08a4f); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; flex-shrink:0;}
+.instructor-card h3{font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:600; margin-bottom:4px;}
+.instructor-card .role{font-size:12.5px; color:var(--text-dim); margin-bottom:14px;}
+.instructor-card p.bio{font-size:13px; line-height:1.6; color:var(--text-dim); margin-bottom:16px; max-width:640px;}
+.tag-row{display:flex; flex-wrap:wrap; gap:8px;}
+.tag{font-size:11px; font-family:'JetBrains Mono',monospace; background:rgba(255,255,255,0.05); border:1px solid var(--line); padding:5px 10px; border-radius:16px; color:var(--text-dim);}
+
+.cta-section{padding:56px 20px; text-align:center;}
+.cta-section h2{font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; margin-bottom:10px;}
+.cta-section p{color:var(--text-dim); margin-bottom:22px; font-size:14px;}
+
+footer{border-top:1px solid var(--line); padding:36px 20px; }
+.footer-inner{max-width:1180px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:24px;}
+@media(max-width:700px){ .footer-inner{grid-template-columns:1fr; text-align:center;} }
+.footer-inner .logo{margin-bottom:8px;}
+.footer-inner p{font-size:12.5px; color:var(--text-dim); line-height:1.6;}
+.footer-col h5{font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-dim); margin-bottom:10px;}
+.footer-col a{display:block; font-size:12.5px; color:var(--text); text-decoration:none; margin-bottom:8px;}
+.footer-bottom{text-align:center; margin-top:28px; padding-top:20px; border-top:1px solid var(--line); font-size:11.5px; color:var(--text-dim);}
+</style>
 </head>
 <body>
 
-<!-- NAVBAR -->
 <nav>
-  <div class="nav-brand">
-    <div class="nav-logo">📊</div>
-    <div class="nav-title">CursosJumbo</div>
-  </div>
-  <div class="nav-links">
-    <a href="#cursos">Cursos</a>
-    <a href="#sobre">Sobre mí</a>
-    <a href="#contacto">Contacto</a>
+  <div class="nav-inner">
+    <div class="logo">CursosJumbo<em>.com</em></div>
+    <div class="nav-links">
+      <a href="#catalogo">Cursos</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#instructor">Instructor</a>
+      <a href="#institucional">Instituciones</a>
+    </div>
+    <a href="#catalogo" class="nav-cta">Inscríbete</a>
   </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-badge">FORMACIÓN PROFESIONAL ONLINE</div>
-    <h1>Aprende las herramientas<br/>que el mercado <span>necesita hoy</span></h1>
-    <p>Excel, Power BI, Quipux, Gestión de Inventarios y más.<br/>Cursos prácticos para tu crecimiento profesional.</p>
-    <div class="hero-btns">
-      <a href="#cursos" class="btn-green">Ver cursos</a>
-      <a href="#contacto" class="btn-outline">Contáctame</a>
+<!-- ===== HERO ===== -->
+<section class="hero-section">
+  <div class="hero">
+    <div class="copy">
+      <div class="eyebrow"><span class="dot"></span> Capacitación práctica · Ecuador</div>
+      <h1>Bienes, inventarios, <span class="accent">datos e IA</span> para el trabajo real</h1>
+      <p class="subtext">Cursos prácticos de control de bienes públicos, constatación física, kardex, Excel, Power BI e inteligencia artificial. Los dicta alguien que los aplica a diario, con casos reales del sector público y privado ecuatoriano.</p>
+      <div class="ctas">
+        <a class="btn-primary" style="text-decoration:none;" href="#catalogo">Ver cursos</a>
+        <a class="btn-secondary" style="text-decoration:none;" href="https://wa.me/593989951503?text=Hola%20Carlos%2C%20quiero%20asesor%C3%ADa%20para%20elegir%20un%20curso." target="_blank" rel="noopener">Asesoría gratuita</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>15+</b><span>años en gestión de bienes</span></div>
+        <div class="stat"><b>13</b><span>cursos</span></div>
+        <div class="stat"><b>En vivo</b><span>clases virtuales</span></div>
+        <div class="stat"><b>100%</b><span>certificado incluido</span></div>
+      </div>
+      <a href="/kit-constatacion/" style="display:inline-flex; align-items:center; gap:8px; margin-top:22px; font-size:13.5px; color:var(--gestion-gold); text-decoration:none; border:1px solid rgba(240,180,41,0.35); background:rgba(240,180,41,0.08); padding:8px 14px; border-radius:20px;">🎁 Gratis: Kit de Constatación Física en Excel →</a>
     </div>
-  </div>
-</section>
 
-<!-- CURSOS -->
-<section id="cursos">
-  <div class="section-title">Nuestros <span>Cursos</span></div>
-  <div class="section-sub">Formación práctica y aplicada a tu trabajo diario</div>
-  <div class="courses-grid">
-    <div class="course-card">
-      <div class="course-icon">📊</div>
-      <h3>Excel: Principiante a Avanzado</h3>
-      <p>Domina Excel desde cero hasta funciones avanzadas, tablas dinámicas, macros y automatización de tareas.</p>
-      <span class="course-tag">Más popular</span>
-    </div>
-    <div class="course-card">
-      <div class="course-icon">📈</div>
-      <h3>Power BI</h3>
-      <p>Transforma datos en dashboards interactivos. Aprende a conectar fuentes, modelar datos y crear reportes profesionales.</p>
-      <span class="course-tag">Business Intelligence</span>
-    </div>
-    <div class="course-card">
-      <div class="course-icon">📄</div>
-      <h3>Quipux – Gestión Documental</h3>
-      <p>Elaboración de oficios, memorandos y documentos oficiales. Normativa, estructura y base legal del sistema Quipux.</p>
-      <span class="course-tag">Sector Público</span>
-    </div>
-    <div class="course-card">
-      <div class="course-icon">📦</div>
-      <h3>Gestión de Bodega e Inventarios</h3>
-      <p>Control de activos, inventarios y bodegas. Procesos, registros y buenas prácticas para una gestión eficiente.</p>
-      <span class="course-tag">Gestión</span>
-    </div>
-  </div>
-</section>
-
-<!-- SOBRE MÍ -->
-<section id="sobre">
-  <div class="section-title">Sobre <span>mí</span></div>
-  <div class="section-sub">Instructor con experiencia en el sector público y privado</div>
-  <div class="about-inner">
-    <div class="about-avatar">👨‍💼</div>
-    <div class="about-text">
-      <h3>Carlos <span>Jumbo</span></h3>
-      <p>Profesional con amplia experiencia en gestión documental, control de activos y herramientas de análisis de datos. Me dedico a la formación práctica para que puedas aplicar lo aprendido desde el primer día en tu trabajo. Mis cursos están diseñados para el contexto latinoamericano, especialmente para quienes trabajan en el sector público.</p>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACTO -->
-<section id="contacto">
-  <div class="contact-inner">
-    <div class="section-title">Contáctame y <span>sígueme</span></div>
-    <div class="section-sub">Estoy disponible para consultas, clases personalizadas y más</div>
-    <div class="social-grid">
-      <a href="mailto:carlosjumbo7@gmail.com" class="social-btn s-email">✉️ carlosjumbo7@gmail.com</a>
-      <a href="https://wa.me/593989951503" target="_blank" class="social-btn s-green">💬 WhatsApp</a>
-      <a href="https://www.youtube.com/@Carlos_Jumbo" target="_blank" class="social-btn s-yt">▶ YouTube</a>
-      <a href="https://linkedin.com/in/carlos-xavier-jumbo-garcía-25637538" target="_blank" class="social-btn s-li">in LinkedIn</a>
-      <a href="https://web.facebook.com/carlos.jumbo.353/" target="_blank" class="social-btn s-fb">f Facebook</a>
-      <a href="https://instagram.com/jumbo962" target="_blank" class="social-btn s-ig">📷 @jumbo962</a>
-      <a href="https://tiktok.com/@carlos.jumbo93" target="_blank" class="social-btn s-tk">♪ TikTok</a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p>© 2025 <a href="#">CursosJumbo</a> · Todos los derechos reservados · Hecho con 🧡 por Carlos Jumbo</p>
-</footer>
-
-<!-- BOTÓN FLOTANTE JUEGO -->
-<div class="game-fab-label">🕵️ ¡Juega Detective Excel!</div>
-<button class="game-fab" onclick="document.querySelector('.modal-overlay').classList.add('open')" title="Detective de Fórmulas Excel">🕵️</button>
-
-<!-- MODAL JUEGO -->
-<div class="modal-overlay">
-  <div class="modal-box">
-    <button class="modal-close" onclick="document.querySelector('.modal-overlay').classList.remove('open')">✕</button>
-    <div class="gm-header">
-      <div class="gm-brand">
-        <div class="gm-logo">📊</div>
-        <div>
-          <div class="gm-title">CursosJumbo</div>
-          <div class="gm-sub">Detective de Fórmulas Excel</div>
+    <div class="panel-wrap">
+      <div class="panel">
+        <div class="panel-chrome"><span></span><span></span><span></span><div class="tab" id="tab-label">excel_profesional.xlsx</div></div>
+        <div class="panel-body">
+          <div class="scene active" id="scene-1">
+            <div class="formula-bar"><span class="fx">fx</span><span id="formula-text"></span></div>
+            <div class="sheet-grid" id="sheet-grid"></div>
+          </div>
+          <div class="scene" id="scene-2">
+            <div class="kpi-row">
+              <div class="kpi"><span>Bienes constatados</span><b id="kpi1">0</b></div>
+              <div class="kpi"><span>Actas generadas</span><b id="kpi2">0</b></div>
+              <div class="kpi"><span>Estado bueno</span><b id="kpi3">0%</b></div>
+            </div>
+            <div style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;margin-bottom:6px;">Bienes por grupo — 13 dependencias, constatación 2026</div>
+            <div class="hero-bars" id="hero-bars"></div>
+            <div id="bars-legend" style="display:flex;justify-content:space-between;margin-top:6px;font-size:9px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;"></div>
+          </div>
+          <div class="scene" id="scene-3">
+            <div class="chat-msg user">Consolida el avance de constatación física 2026</div>
+            <div class="chat-msg ai"><span id="ai-text"></span></div>
+          </div>
+        </div>
+        <div class="scene-dots">
+          <div class="d active" data-s="1"></div>
+          <div class="d" data-s="2"></div>
+          <div class="d" data-s="3"></div>
         </div>
       </div>
     </div>
-    <div class="gm-container" id="game-app"></div>
   </div>
-</div>
+</section>
+
+<!-- ===== CATÁLOGO ===== -->
+<section class="catalog-section" id="catalogo">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title">Explora por categoría</h2>
+      <span class="section-sub">Rutas de aprendizaje diseñadas para resultados inmediatos en tu trabajo</span>
+    </div>
+
+    <div class="cat-filter" id="categorias">
+      <button class="cat-btn active" data-filter="todos">Todos</button>
+      <button class="cat-btn" data-filter="ofimatica">Ofimática y Datos</button>
+      <button class="cat-btn" data-filter="ia">Inteligencia Artificial</button>
+      <button class="cat-btn" data-filter="devops">Desarrollo y DevOps</button>
+      <button class="cat-btn" data-filter="gestion">Gestión Pública</button>
+      <button class="cat-btn" data-filter="emprendimiento">Emprendimiento Digital</button>
+      <button class="cat-btn" data-filter="erp">ERP y Logística</button>
+    </div>
+
+    <div class="section-head" style="margin-top:8px;">
+      <h2 class="section-title" style="font-size:22px;">Catálogo de cursos</h2>
+      <span class="section-sub">13 cursos · vista previa en vivo de cada plataforma</span>
+    </div>
+
+    <div class="catalog-grid" id="catalog-grid">
+
+      <div class="card" data-cat="ofimatica">
+        <div class="card-preview pv-excel"><div class="mini-grid" id="grid-excel"></div></div>
+        <div class="card-body">
+          <div class="cat cat-excel">Ofimática y Datos</div>
+          <h3>Excel Profesional: de cero a Tablas Dinámicas</h3>
+          <p>Fórmulas, funciones de búsqueda, validación, tablas dinámicas y dashboards para el trabajo real de oficina.</p>
+          <div class="meta"><span>🔴 En vivo · virtual · cupos limitados</span></div>
+          <div class="foot"><div class="price"><b>$39</b> <span>USD</span></div><button class="btn btn-excel">Inscribirme</button></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="ia">
+        <div class="card-preview pv-ia"><div class="mc-bubble"><span id="ia-mini-text"></span><span class="type-cursor"></span></div></div>
+        <div class="card-body">
+          <div class="cat cat-ia">Inteligencia Artificial</div>
+          <h3>IA Aplicada al Trabajo: ChatGPT y Claude sin humo</h3>
+          <p>Prompts profesionales, redacción de informes, análisis de documentos y flujos diarios con IA generativa.</p>
+          <div class="meta"><span>🔴 En vivo · virtual · cupos limitados</span></div>
+          <div class="foot"><div class="price"><b>$35</b> <span>USD</span></div><button class="btn btn-ia">Inscribirme</button></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="gestion">
+        <div class="card-preview pv-gov">
+          
+          <div class="donut-wrap">
+            <svg width="70" height="70" viewBox="0 0 70 70" class="donut-mini"><circle class="donut-track" cx="35" cy="35" r="28"></circle><circle class="donut-val" cx="35" cy="35" r="28"></circle></svg>
+            <div class="donut-label"><b>51%</b> bienes<br>en buen estado<br>· 4,155 constatados</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="cat cat-gov">Gestión Pública</div>
+          <h3>Control de Bienes e Inventarios del Sector Público</h3>
+          <p>Reglamento 067-CG-2018 aplicado: custodios, actas de entrega-recepción, bajas, traspasos y respuestas a Contraloría.</p>
+          <div class="meta"><span>🔴 En vivo · virtual · cupos limitados</span></div>
+          <div class="foot"><div class="price"><b>$59</b> <span>USD</span></div><button class="btn btn-gov">Inscribirme</button></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="ofimatica">
+        <div class="card-preview pv-bi"><div class="mini-bars" id="bars-bi"></div></div>
+        <div class="card-body">
+          <div class="cat cat-bi">Ofimática y Datos</div>
+          <h3>Power BI desde cero: reportes que impresionan</h3>
+          <p>Conecta tus fuentes, modela datos y publica dashboards interactivos con KPIs para tu jefatura o cliente.</p>
+          <div class="meta"><span>🔴 En vivo · virtual · cupos limitados</span></div>
+          <div class="foot"><div class="price"><b>$49</b> <span>USD</span></div><button class="btn btn-bi">Inscribirme</button></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="ofimatica">
+        <div class="card-preview pv-py"><div class="terminal" style="color:#8fd6ff;"><span class="prompt" style="color:#ffd43b;">&gt;&gt;&gt;</span> <span id="py-line"></span><span class="type-cursor"></span></div></div>
+        <div class="card-body">
+          <div class="cat cat-py">Ofimática y Datos</div>
+          <h3>Python para automatizar tu oficina</h3>
+          <p>Automatiza Excel, PDFs, correos y reportes repetitivos con scripts que ahorran horas cada semana.</p>
+          <div class="meta"><span>🔴 En vivo · virtual · cupos limitados</span></div>
+          <div class="foot"><div class="price"><b>$49</b> <span>USD</span></div><button class="btn btn-py">Inscribirme</button></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="emprendimiento">
+        <div class="card-preview pv-wa"><div class="wa-bubble">¿Tienes el catálogo con precios?</div><div class="wa-bubble b2">Claro, aquí tienes 📋 ¿cuál te interesa?</div></div>
+        <div class="card-body">
+          <div class="cat cat-wa">Emprendimiento Digital</div>
+          <h3>Vende por WhatsApp: catálogo digital y cierre de ventas</h3>
+          <p>Monta tu catálogo web con pedidos directos a WhatsApp y aprende el guion de cierre que sí convierte.</p>
+          <div class="meta"><span>🔴 En vivo · virtual · cupos limitados</span></div>
+          <div class="foot"><div class="price"><b>$29</b> <span>USD</span></div><button class="btn btn-wa">Inscribirme</button></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="devops">
+        <div class="card-preview pv-web"><div class="terminal" style="color:#8fd6ff;"><span id="web-line" style="color:#e44d26;"></span><span class="type-cursor"></span></div></div>
+        <div class="card-body">
+          <div class="cat cat-web">Desarrollo y DevOps</div>
+          <h3>Desarrollo Web desde cero: HTML, CSS y JavaScript</h3>
+          <p>Construye y publica tu primer sitio profesional responsive, sin frameworks y sin dolor.</p>
+          <div class="meta"><span>🔴 En vivo · virtual · cupos limitados</span></div>
+          <div class="foot"><div class="price"><b>$45</b> <span>USD</span></div><button class="btn btn-web">Inscribirme</button></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="gestion">
+        <div class="card-preview pv-gov"><ul class="checklist" id="checklist-constatacion"></ul></div>
+        <div class="card-body">
+          <div class="cat cat-gov">Gestión Pública</div>
+          <h3>Constatación Física de Bienes: metodología completa</h3>
+          <p>Planifica y ejecuta constataciones institucionales: cronogramas, levantamiento en campo, actas y conciliación e-GOB.</p>
+          <a href="/kit-constatacion/" style="display:block; font-size:11.5px; color:#f0b429; text-decoration:none; font-weight:600; margin-bottom:10px;">🎁 Descarga gratis el kit de constatación en Excel</a>
+          <div class="meta"><span>🔴 En vivo · virtual · cupos limitados</span></div>
+          <div class="foot"><div class="price"><b>$49</b> <span>USD</span></div><button class="btn btn-gov">Inscribirme</button></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="gestion">
+        <div class="card-preview pv-gov"><div class="mini-bars" id="bars-kardex"></div></div>
+        <div class="card-body">
+          <div class="cat cat-gov">Gestión Pública</div>
+          <h3>Kardex y gestión de bodegas institucionales</h3>
+          <p>Ingresos, egresos, stock, conciliación contable y formatos listos para auditoría interna.</p>
+          <div class="meta"><span>🔴 En vivo · virtual · cupos limitados</span></div>
+          <div class="foot"><div class="price"><b>$39</b> <span>USD</span></div><button class="btn btn-gov">Inscribirme</button></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="emprendimiento">
+        <div class="card-preview pv-brand">
+          <div class="browser-mini"><span class="bdot"></span><span class="bdot"></span><span id="brand-line"></span><span class="type-cursor"></span></div>
+        </div>
+        <div class="card-body">
+          <div class="cat cat-brand">Emprendimiento Digital</div>
+          <h3>Tu marca profesional en internet</h3>
+          <p>Dominio propio, página personal, portafolio y presencia que abre puertas laborales y clientes.</p>
+          <div class="meta"><span>🔴 En vivo · virtual · cupos limitados</span></div>
+          <div class="foot"><div class="price"><b>$35</b> <span>USD</span></div><button class="btn btn-brand">Inscribirme</button></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="ia">
+        <div class="card-preview pv-agents"><ul class="checklist" id="checklist-agentes"></ul></div>
+        <div class="card-body">
+          <div class="cat cat-agents">Inteligencia Artificial</div>
+          <h3>Agentes de IA: automatiza procesos completos</h3>
+          <p>Diseña agentes que leen archivos, cruzan bases y generan entregables solos. Incluye casos con Claude Code.</p>
+          <div class="meta"><span>🔴 En vivo · virtual · cupos limitados</span></div>
+          <div class="foot"><div class="price"><b>$59</b> <span>USD</span></div><button class="btn btn-agents">Inscribirme</button></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="erp">
+        <div class="card-preview pv-sap"><div class="badge badge-sap">Nuevo</div><ul class="checklist sap" id="checklist-sap"></ul></div>
+        <div class="card-body">
+          <div class="cat cat-sap">ERP y Logística</div>
+          <h3>SAP Business One: Kardex Valorado y Gestión de Inventarios</h3>
+          <p>Maestro de artículos, órdenes de compra desde solicitud, tarjetas de proveedor/equipo y reportes de inventario, paso a paso.</p>
+          <div class="meta"><span>🔴 En vivo · virtual · cupos limitados</span></div>
+          <a href="https://www.youtube.com/@Carlos_Jumbo" target="_blank" rel="noopener" style="display:block; font-size:11px; color:#ff0000; text-decoration:none; font-weight:600; margin-bottom:10px;">▶ Ver más shorts en el canal</a>
+          <div class="foot"><div class="price"><b>$59</b> <span>USD</span></div><button class="btn btn-sap">Inscribirme</button></div>
+        </div>
+      </div>
+
+      <div class="card" data-cat="devops">
+        <div class="card-preview pv-docker"><div class="terminal" style="color:#7dd8f0;"><span class="prompt" style="color:#0db7ed;">$</span> <span id="docker-line"></span><span class="type-cursor"></span></div></div>
+        <div class="card-body">
+          <div class="cat cat-docker">Desarrollo y DevOps</div>
+          <h3>Docker y despliegue de aplicaciones en la nube</h3>
+          <p>Contenedores, docker-compose, Nginx y SSL: lleva tu app de tu laptop a un servidor real paso a paso.</p>
+          <div class="meta"><span>🔴 En vivo · virtual · cupos limitados</span></div>
+          <div class="foot"><div class="price"><b>$55</b> <span>USD</span></div><button class="btn btn-docker">Inscribirme</button></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== ¿POR QUÉ APRENDER AQUÍ? ===== -->
+<section class="why-section">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title">¿Por qué aprender en CursosJumbo?</h2></div>
+    <div class="why-grid">
+      <div class="why-card"><div class="icon">🛠</div><h4>100% práctico</h4><p>Cada clase resuelve un problema real de oficina: archivos, plantillas y proyectos que usarás desde el día uno.</p></div>
+      <div class="why-card"><div class="icon">🇪🇨</div><h4>Contexto ecuatoriano</h4><p>Casos del sector público (e-GOB, Contraloría, inventarios) y de la empresa local. Nada de ejemplos genéricos.</p></div>
+      <div class="why-card"><div class="icon">👨‍🏫</div><h4>Instructor en ejercicio</h4><p>Aprendes de quien aplica estas herramientas todos los días en gestión pública y proyectos de tecnología.</p></div>
+      <div class="why-card"><div class="icon">📜</div><h4>Certificado incluido</h4><p>Al aprobar recibes un certificado digital del curso para tu hoja de vida.</p></div>
+      <div class="why-card"><div class="icon">💬</div><h4>Soporte directo</h4><p>Dudas resueltas por WhatsApp sin bots ni intermediarios, durante y después del curso.</p></div>
+      <div class="why-card"><div class="icon">💰</div><h4>Precios justos</h4><p>Formación de alto nivel a precios accesibles, con descuentos para grupos e instituciones.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CÓMO INSCRIBIRTE ===== -->
+<section class="testi-section" id="inscripcion">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title">Cómo inscribirte</h2><span class="section-sub">Clases en vivo por videollamada · cupos limitados por grupo</span></div>
+    <div class="testi-grid">
+      <div class="testi-card"><p class="quote" style="font-style:normal;"><b style="color:var(--gestion-gold); font-size:22px;">1</b><br>Elige tu curso y pulsa <b>Inscribirme</b>. Se abre WhatsApp con el curso ya escrito.</p></div>
+      <div class="testi-card"><p class="quote" style="font-style:normal;"><b style="color:var(--gestion-gold); font-size:22px;">2</b><br>Te envío fechas, horario y los datos para el pago por <b>transferencia bancaria</b>.</p></div>
+      <div class="testi-card"><p class="quote" style="font-style:normal;"><b style="color:var(--gestion-gold); font-size:22px;">3</b><br>Envías el comprobante, confirmo tu cupo y recibes el enlace a las clases y el material.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESULTADOS REALES ===== -->
+<section class="testi-section">
+  <div class="wrap">
+    <div class="section-head"><h2 class="section-title">Lo que enseño, lo he hecho</h2><span class="section-sub">Resultados del instructor en gestión de bienes públicos e industriales</span></div>
+    <div class="testi-grid">
+      <div class="testi-card"><p class="quote" style="font-style:normal;"><b style="font-family:'Space Grotesk',sans-serif; font-size:26px; color:var(--gestion-gold);">USD 54M</b><br>en 4.504 activos valorados y auditados.</p></div>
+      <div class="testi-card"><p class="quote" style="font-style:normal;"><b style="font-family:'Space Grotesk',sans-serif; font-size:26px; color:var(--gestion-gold);">11.924</b><br>registros cargados en ERP e-GOB con 95,9% de trazabilidad.</p></div>
+      <div class="testi-card"><p class="quote" style="font-style:normal;"><b style="font-family:'Space Grotesk',sans-serif; font-size:26px; color:var(--gestion-gold);">64</b><br>dependencias constatadas en campo y 19.550 ítems conciliados.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INSTRUCTOR ===== -->
+<section class="instructor-section" id="instructor">
+  <div class="wrap">
+    <div class="instructor-card">
+      <img class="avatar" style="object-fit:cover;" src="data:image/jpeg;base64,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" alt="Ing. Ind. Carlos Jumbo García">
+      <div>
+        <h3>Ing. Ind. Carlos Jumbo García</h3>
+        <div class="role">Ingeniero Industrial · Fundador e instructor principal · Analista de Inventarios y especialista en tecnología aplicada</div>
+        <p class="bio">Ingeniero con más de una década entre la gestión pública y la tecnología: control de bienes e inventarios institucionales, automatización con Python e inteligencia artificial, análisis de datos y despliegue de aplicaciones web. Todo lo que enseño lo aplico a diario en proyectos reales — y esa es exactamente la diferencia de CursosJumbo.</p>
+        <div class="tag-row">
+          <span class="tag">Excel &amp; Power BI</span>
+          <span class="tag">Python &amp; Docker</span>
+          <span class="tag">IA Aplicada</span>
+          <span class="tag">Gestión de Bienes Públicos</span>
+          <span class="tag">Desarrollo Web</span>
+          <span class="tag">SAP Business One</span>
+        </div>
+        <div style="margin-top:16px;">
+          <a href="https://www.youtube.com/@Carlos_Jumbo" target="_blank" rel="noopener" style="color:#ff0000; font-size:12.5px; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:6px;">▶ Canal de YouTube: @Carlos_Jumbo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAPACITACIÓN INSTITUCIONAL ===== -->
+<section class="why-section" id="institucional">
+  <div class="wrap">
+    <div class="instructor-card" style="flex-direction:column; gap:14px;">
+      <h2 class="section-title" style="margin:0;">Capacitación para tu institución</h2>
+      <p class="bio" style="margin:0;">GAD, empresas públicas y privadas: capacitación presencial o virtual para guardalmacenes, custodios y equipos administrativos en control de bienes (Reglamento 067-CG-2018), constatación física, kardex y Excel / Power BI aplicado. Contenido adaptado a tus procesos y a tu sistema (e-GOB, SAP Business One u otro).</p>
+      <div class="tag-row">
+        <span class="tag">Presencial o virtual</span>
+        <span class="tag">Grupos de 10 a 40 personas</span>
+        <span class="tag">Certificado por participante</span>
+        <span class="tag">Casos de tu propia institución</span>
+      </div>
+      <a class="btn-primary" style="display:inline-block; text-decoration:none; align-self:flex-start;" href="https://wa.me/593989951503?text=Hola%20Carlos%2C%20quiero%20una%20propuesta%20de%20capacitaci%C3%B3n%20para%20mi%20instituci%C3%B3n." target="_blank" rel="noopener">Pedir propuesta para mi institución →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA FINAL ===== -->
+<section class="cta-section">
+  <h2>Tu próxima habilidad empieza hoy</h2>
+  <p>Escríbeme y en 5 minutos tienes tu plan de estudio personalizado.</p>
+  <a class="btn-primary" style="display:inline-block; text-decoration:none;" href="https://wa.me/593989951503?text=Hola%20Carlos%2C%20quiero%20mi%20plan%20de%20estudio%20personalizado." target="_blank" rel="noopener">Hablar con el instructor →</a>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo">CursosJumbo<em>.com</em></div>
+      <p>Capacitación técnica y tecnológica de alto nivel.<br>Guayaquil, Ecuador.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Cursos</h5>
+      <a href="#catalogo">Catálogo completo</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#institucional">Capacitación institucional</a>
+      <a href="#inscripcion">Cómo inscribirte</a>
+      <a href="/kit-constatacion/">Kit gratuito de constatación</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <a href="https://wa.me/593989951503?text=Hola%20Carlos%2C%20vi%20CursosJumbo.com%20y%20tengo%20una%20consulta." target="_blank" rel="noopener">WhatsApp directo</a>
+      <a href="mailto:carlosjumbo7@gmail.com">carlosjumbo7@gmail.com</a>
+      <a href="https://www.youtube.com/@Carlos_Jumbo" target="_blank" rel="noopener">YouTube: @Carlos_Jumbo</a>
+      <h5 style="margin-top:14px;">Plataformas</h5>
+      <a href="https://bienes.cursosjumbo.com">Sistema de Bienes DASE</a>
+      <a href="https://cursosjumbo.com/salud/">Salud Natural NSP</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 CursosJumbo.com · Hecho con dedicación en Ecuador 🇪🇨</div>
+</footer>
 
 <script>
-// ── JUEGO ──────────────────────────────────────────────
-const BANK = [
-  { topic:"Función SUMA", statements:["=SUMA(A1:A10) suma todos los valores del rango A1 hasta A10.","=SUMA(A1,B1,C1) suma solo las celdas A1, B1 y C1.","La función SUMA puede sumar rangos no continuos separados por coma.","=SUMA() sin argumentos devuelve el valor más alto del libro."], falseIdx:3, explanation:"=SUMA() siempre necesita al menos un argumento. Sin argumentos da error. Para el valor más alto se usa =MAX()." },
-  { topic:"Función PROMEDIO", statements:["=PROMEDIO(A1:A5) calcula la media aritmética de los valores en ese rango.","Si una celda del rango está vacía, PROMEDIO la ignora en el cálculo.","=PROMEDIO(10,20,30) devuelve 20.","PROMEDIO y MAX devuelven el mismo resultado cuando todos los valores son iguales."], falseIdx:3, explanation:"PROMEDIO y MAX no siempre coinciden. MAX devuelve el valor más alto. Solo coinciden si todos los valores son exactamente iguales." },
-  { topic:"Función SI (IF)", statements:["=SI(A1>10,\"Aprobado\",\"Reprobado\") devuelve 'Aprobado' si A1 es mayor que 10.","La función SI tiene tres argumentos: condición, valor si verdadero, valor si falso.","El tercer argumento de SI (valor si falso) es opcional.","=SI(A1>10) sin segundo argumento devuelve automáticamente el número 1."], falseIdx:3, explanation:"SI sin segundo argumento no devuelve 1. Si se omite el valor verdadero, Excel devuelve 0 o puede generar un error." },
-  { topic:"Función MAX y MIN", statements:["=MAX(A1:A10) devuelve el valor más grande del rango.","=MIN(A1:A10) devuelve el valor más pequeño del rango.","MAX y MIN ignoran las celdas vacías y de texto.","=MAX(A1:A10) y =MIN(A1:A10) siempre devuelven el mismo resultado."], falseIdx:3, explanation:"MAX y MIN devuelven resultados distintos salvo que todos los valores del rango sean iguales." },
-  { topic:"Referencias absolutas y relativas", statements:["Una referencia relativa como A1 cambia cuando copias la fórmula a otra celda.","Una referencia absoluta como $A$1 no cambia al copiar la fórmula.","Puedes presionar F4 para alternar entre referencia relativa y absoluta.","La referencia $A1 fija tanto la columna como la fila al copiar."], falseIdx:3, explanation:"$A1 es una referencia mixta: fija solo la columna (A) pero la fila sí cambia al copiar. Para fijar ambos se necesita $A$1." },
-  { topic:"Función CONTAR y CONTARA", statements:["=CONTAR(A1:A10) cuenta solo las celdas que contienen números.","=CONTARA(A1:A10) cuenta todas las celdas que no están vacías.","CONTAR ignora celdas con texto, solo cuenta valores numéricos.","=CONTARA() y =CONTAR() siempre devuelven el mismo resultado."], falseIdx:3, explanation:"CONTAR solo cuenta celdas con números, mientras CONTARA cuenta cualquier celda no vacía." },
-  { topic:"Función BUSCARV", statements:["=BUSCARV(valor, tabla, columna, 0) busca una coincidencia exacta.","El último argumento 0 o FALSO indica búsqueda exacta.","BUSCARV busca el valor en la primera columna de la tabla especificada.","BUSCARV puede buscar valores en cualquier columna de la tabla."], falseIdx:3, explanation:"BUSCARV siempre busca en la PRIMERA columna del rango. Para buscar en otra columna se usa INDICE+COINCIDIR o BUSCARX." },
-  { topic:"Función CONCATENAR", statements:["=CONCATENAR(A1,\" \",B1) une el contenido de A1, un espacio y B1.","En Excel moderno se puede usar el operador & en lugar de CONCATENAR.","=A1&\" \"&B1 produce el mismo resultado que =CONCATENAR(A1,\" \",B1).","CONCATENAR puede sumar números y texto al mismo tiempo como una calculadora."], falseIdx:3, explanation:"CONCATENAR une texto, no realiza sumas. =CONCATENAR(1,2) devuelve '12', no 3." },
-  { topic:"Función HOY() y AHORA()", statements:["=HOY() devuelve la fecha actual del sistema sin incluir la hora.","=AHORA() devuelve la fecha y hora actual del sistema.","Ambas funciones se actualizan automáticamente cada vez que se recalcula el libro.","=HOY() y =AHORA() requieren ingresar la fecha manualmente como argumento."], falseIdx:3, explanation:"HOY() y AHORA() no tienen argumentos. Se escriben sin nada dentro del paréntesis y obtienen la fecha/hora del sistema." },
-  { topic:"Función REDONDEAR", statements:["=REDONDEAR(3.567, 2) devuelve 3.57.","El segundo argumento indica el número de decimales.","=REDONDEAR(3.567, 0) devuelve 4.","=REDONDEAR(3.567, -1) genera un error porque no acepta números negativos."], falseIdx:3, explanation:"REDONDEAR sí acepta números negativos. Con -1 redondea a la decena más cercana. =REDONDEAR(53,-1) devuelve 50." }
+/* ===== Utility: looping typewriter ===== */
+function loopType(elId, text, speed, pause){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  let i = 0, deleting = false;
+  function tick(){
+    if(!deleting){
+      el.textContent = text.slice(0, i+1); i++;
+      if(i === text.length){ deleting = true; setTimeout(tick, pause); return; }
+    } else {
+      el.textContent = text.slice(0, i-1); i--;
+      if(i === 0){ deleting = false; }
+    }
+    setTimeout(tick, deleting ? speed/2 : speed);
+  }
+  tick();
+}
+
+function loopChecklist(elId, items, links){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  el.innerHTML = items.map((t,idx) => {
+    const inner = links && links[idx] ? '<a href="'+links[idx]+'" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">'+t+' ▶</a>' : t;
+    return '<li><span class="box"></span>'+inner+'</li>';
+  }).join('');
+  const lis = el.querySelectorAll('li');
+  let i = 0;
+  function step(){
+    lis.forEach((li,idx) => li.classList.toggle('done', idx <= i));
+    i++;
+    if(i > lis.length){ i = 0; setTimeout(step, 1200); return; }
+    setTimeout(step, 550);
+  }
+  step();
+}
+
+function makeBars(elId, values, gradient){
+  const el = document.getElementById(elId);
+  if(!el) return;
+  values.forEach((h,idx) => {
+    const b = document.createElement('div');
+    b.className = 'mbar';
+    b.style.background = gradient;
+    b.style.setProperty('--h', h+'%');
+    b.style.animationDelay = (idx*0.1)+'s';
+    el.appendChild(b);
+  });
+}
+
+/* ===== HERO ===== */
+const rows = [
+  ['1','Ítem','Cant.','P. Unit.','Total'],
+  ['2','Laptop','24','850','20400'],
+  ['3','Monitor','40','180','7200'],
+  ['4','Silla','60','75','4500'],
+  ['5','TOTAL','','','']
 ];
+const sheetGrid = document.getElementById('sheet-grid');
+let cellDelay = 0;
+rows.forEach((row, ri) => {
+  row.forEach((val, ci) => {
+    const div = document.createElement('div');
+    const isHeader = ri === 0;
+    const isTotal = ri === 4 && ci === 4;
+    div.className = 'cell ' + (isHeader ? 'head' : (isTotal ? 'result' : 'fill'));
+    div.textContent = val;
+    if(!isHeader){ div.style.animationDelay = (cellDelay * 0.09) + 's'; cellDelay++; }
+    sheetGrid.appendChild(div);
+  });
+});
+sheetGrid.children[24].textContent = '=SUMPRODUCT(...)';
+sheetGrid.children[24].style.fontSize = '9px';
 
-let state = { phase:"menu", topic:"", statements:[], falseIdx:null, explanation:"", selected:null, score:0, total:0, streak:0, usedTopics:[], currentBank:[] };
-
-function shuffle(arr){ return [...arr].sort(()=>Math.random()-.5); }
-function getTopics(){
-  if(state.usedTopics.length>=BANK.length) state.usedTopics=[];
-  return shuffle(BANK.filter(b=>!state.usedTopics.includes(b.topic))).slice(0,6);
+function typeFormula(){
+  const text = '=SUMPRODUCT(B2:B4,D2:D4)';
+  const el = document.getElementById('formula-text');
+  el.textContent = ''; let i = 0;
+  const iv = setInterval(() => { el.textContent += text[i]; i++; if(i >= text.length) clearInterval(iv); }, 75);
 }
-function startGame(item){
-  state.usedTopics.push(item.topic);
-  Object.assign(state,{topic:item.topic,statements:item.statements,falseIdx:item.falseIdx,explanation:item.explanation,selected:null,phase:"playing"});
-  render();
+
+const heroBars = document.getElementById('hero-bars');
+const deps = [{name:'ZUMAR', items:520, h:52},{name:'CCCs (3)', items:2019, h:100},{name:'CAMIs (6)', items:1233, h:61},{name:'Otros (3)', items:383, h:19}];
+deps.forEach((d,i) => {
+  const b = document.createElement('div');
+  b.className = 'hbar';
+  b.style.setProperty('--h', d.h + '%');
+  b.style.animationDelay = (i * 0.12) + 's';
+  heroBars.appendChild(b);
+});
+document.getElementById('bars-legend').innerHTML = deps.map(d => '<span>'+d.name+'</span>').join('');
+
+function countUp(id, target, prefix, suffix, duration){
+  const el = document.getElementById(id); let start = 0;
+  const step = target / (duration / 16);
+  const iv = setInterval(() => { start += step; if(start >= target){ start = target; clearInterval(iv); } el.textContent = prefix + Math.floor(start).toLocaleString() + suffix; }, 16);
 }
-function handleSelect(idx){
-  if(state.selected!==null) return;
-  state.selected=idx; state.total++;
-  if(idx===state.falseIdx){state.score++;state.streak++;}else state.streak=0;
-  state.phase="result"; render();
+
+function typeAI(){
+  const text = 'Listo. Consolidé 13 dependencias: 4,155 bienes, 180 actas y $423,230 en valor de libros, con trazabilidad completa en e-GOB.';
+  const el = document.getElementById('ai-text');
+  el.textContent = ''; let i = 0;
+  const iv = setInterval(() => { el.textContent += text[i]; i++; if(i >= text.length) clearInterval(iv); }, 26);
 }
-function goMenu(){ state.phase="menu"; render(); }
 
-function render(){
-  const app=document.getElementById("game-app");
-  const acc=state.total>0?Math.round((state.score/state.total)*100):0;
-  let html="";
-
-  if(state.total>0){
-    html+=`<div class="stats-bar">
-      <div class="stat"><div class="stat-val" style="color:#ca8a04">🏆 ${state.score}</div><div class="stat-lbl">Puntos</div></div>
-      <div class="stat"><div class="stat-val" style="color:#ff8c00">⚡ ${state.streak}</div><div class="stat-lbl">Racha</div></div>
-      <div class="stat"><div class="stat-val" style="color:#ff8c00">🎯 ${acc}%</div><div class="stat-lbl">Precisión</div></div>
-      <div class="stat"><div class="stat-val" style="color:#6b7280">📋 ${state.total}</div><div class="stat-lbl">Jugadas</div></div>
-    </div>`;
+const scenes = ['scene-1','scene-2','scene-3'];
+const labels = ['excel_profesional.xlsx','constatacion_2026.pbix','asistente_ia.chat'];
+let current = 0;
+function runScene(idx){
+  document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.scene-dots .d').forEach(d => d.classList.remove('active'));
+  document.getElementById(scenes[idx]).classList.add('active');
+  document.querySelector('.scene-dots .d[data-s="'+(idx+1)+'"]').classList.add('active');
+  document.getElementById('tab-label').textContent = labels[idx];
+  if(idx === 0){ typeFormula(); }
+  if(idx === 1){
+    document.getElementById('kpi1').textContent = '0';
+    document.getElementById('kpi2').textContent = '0';
+    document.getElementById('kpi3').textContent = '0%';
+    document.querySelectorAll('.hbar').forEach(b => { b.style.animation = 'none'; b.offsetHeight; b.style.animation = null; });
+    countUp('kpi1', 4155, '', '', 1100);
+    countUp('kpi2', 180, '', '', 900);
+    countUp('kpi3', 51, '', '%', 1100);
   }
-
-  if(state.phase==="menu"){
-    const topics=getTopics(); state.currentBank=topics;
-    html+=`<div class="card">
-      <div style="text-align:center;margin-bottom:20px">
-        <div style="font-size:44px;margin-bottom:8px">🕵️</div>
-        <h2 style="font-size:20px;font-weight:800;color:#ff8c00;margin-bottom:8px">Detective de Fórmulas Excel</h2>
-        <p style="font-size:13px;color:#9ca3af;line-height:1.6">Se muestran <strong>4 afirmaciones</strong>. <strong>3 son verdaderas</strong> y <strong>1 es falsa</strong>. ¡Encuéntrala!</p>
-      </div>
-      <h3 style="font-size:13px;font-weight:700;color:#9ca3af;margin-bottom:6px">Elige un tema:</h3>
-      <div class="topics-grid">${topics.map((t,i)=>`<button class="topic-btn" onclick="startGame(state.currentBank[${i}])">📌 ${t.topic}</button>`).join("")}</div>
-    </div>`;
-  }
-
-  if(state.phase==="playing"){
-    html+=`<div class="card">
-      <div style="text-align:center;margin-bottom:14px"><span class="badge">📌 ${state.topic}</span></div>
-      <div class="hint">⚠️ Toca la afirmación que crees que es <strong>FALSA</strong></div>
-      ${state.statements.map((s,i)=>`<button class="stmt-btn" onclick="handleSelect(${i})"><span class="stmt-num">${i+1}</span><span>${s}</span></button>`).join("")}
-    </div>`;
-  }
-
-  if(state.phase==="result"){
-    const ok=state.selected===state.falseIdx;
-    html+=`<div class="card">
-      <div style="text-align:center;margin-bottom:20px">
-        <div style="font-size:44px">${ok?'✅':'❌'}</div>
-        <h2 style="font-size:22px;font-weight:800;color:${ok?'#ff8c00':'#dc2626'};margin-top:8px">${ok?'¡Correcto!':'¡Casi!'}</h2>
-        <p style="font-size:13px;color:#9ca3af;margin-top:4px">${ok?'Detectaste la afirmación falsa 🎯':'Esta vez la falsa te engañó 😅'}</p>
-      </div>
-      ${state.statements.map((s,i)=>{
-        const isFalse=i===state.falseIdx;
-        return `<div class="${isFalse?'result-false':'result-true'}">
-          <span class="result-icon ${isFalse?'icon-false':'icon-true'}">${isFalse?'✗':'✓'}</span>
-          <div><div style="font-size:13px;line-height:1.5">${s}</div>
-          <div style="font-size:11px;font-weight:700;margin-top:4px;color:${isFalse?'#dc2626':'#4ade80'}">${isFalse?'❌ FALSA':'✅ VERDADERA'}</div></div>
-        </div>`;
-      }).join("")}
-      <div class="explanation-box"><strong style="display:block;margin-bottom:6px;font-size:12px">💡 Explicación:</strong>${state.explanation}</div>
-      <button class="btn-primary" onclick="goMenu()">🔄 Seguir practicando</button>
-    </div>`;
-  }
-
-  app.innerHTML=html;
+  if(idx === 2){ typeAI(); }
 }
-render();
+runScene(0);
+setInterval(() => { current = (current + 1) % scenes.length; runScene(current); }, 5200);
+document.querySelectorAll('.scene-dots .d').forEach(d => {
+  d.addEventListener('click', () => { current = parseInt(d.dataset.s) - 1; runScene(current); });
+});
+
+/* ===== CATÁLOGO: mini-animaciones por tarjeta ===== */
+const gridEl = document.getElementById('grid-excel');
+for(let i=0;i<12;i++){
+  const c = document.createElement('div');
+  c.className = 'mc' + (i<4 ? ' hd' : '');
+  c.style.animationDelay = (i*0.12)+'s';
+  gridEl.appendChild(c);
+}
+
+loopType('ia-mini-text', 'Resume este informe en 3 puntos', 45, 1400);
+loopType('py-line', "df.groupby('area').sum()", 55, 1600);
+loopType('web-line', '<section class="hero">', 55, 1600);
+loopType('docker-line', 'docker-compose up -d', 55, 1600);
+loopType('brand-line', 'carlosjumboia.com', 60, 1600);
+
+makeBars('bars-bi', [55,85,40,95,65], 'linear-gradient(180deg,#f2c811,#c9a30a)');
+makeBars('bars-kardex', [70,45,90,60], 'linear-gradient(180deg,#f0b429,#1d3a70)');
+
+loopChecklist('checklist-constatacion', ['Descargar base e-GOB','Levantar bienes en campo','Firmar actas AER','Actualizar e-GOB']);
+loopChecklist('checklist-agentes', ['Leer archivo fuente','Cruzar bases de datos','Generar entregable']);
+loopChecklist('checklist-sap', ['Generar OC desde solicitud','Maestro de artículos','Reporte de inventario'], [
+  'https://www.youtube.com/shorts/rMeA0fSznyk',
+  'https://www.youtube.com/shorts/oQRAVO71TvM',
+  'https://www.youtube.com/shorts/KwnjO7EHLXU'
+]);
+
+/* ===== Inscripción: cada botón abre WhatsApp con el curso elegido ===== */
+const WA = 'https://wa.me/593989951503?text=';
+document.querySelectorAll('#catalog-grid .card').forEach(card => {
+  const btn = card.querySelector('.foot .btn');
+  if(!btn) return;
+  const curso = card.querySelector('h3').textContent.trim();
+  const precio = card.querySelector('.price b').textContent.trim();
+  btn.addEventListener('click', () => {
+    const msg = 'Hola Carlos, quiero reservar cupo en el curso "' + curso + '" (' + precio + '). ¿Cuáles son las próximas fechas y los datos para la transferencia?';
+    window.open(WA + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+});
+
+/* ===== Filtro de categorías ===== */
+document.querySelectorAll('.cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('#catalog-grid .card').forEach(card => {
+      card.classList.toggle('hidden', filter !== 'todos' && card.dataset.cat !== filter);
+    });
+  });
+});
 </script>
+
 </body>
 </html>

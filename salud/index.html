@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Suplementos naturales Nature's Sunshine en Ecuador. Catálogo completo por sistemas del cuerpo, asesoría personalizada y pedidos por WhatsApp. Consultor autorizado Carlos Jumbo." />
+  <meta property="og:title" content="Carlos Jumbo · Nature's Sunshine Ecuador" />
+  <meta property="og:description" content="Tu salud comienza en la naturaleza. Catálogo completo NSP con asesoría personalizada." />
+  <meta property="og:url" content="https://carlosjumboia.com" />
+  <title>Carlos Jumbo · Nature's Sunshine Ecuador | Salud Natural</title>
+
+  <link rel="icon" type="image/png" href="assets/logos/logo-nsp-icono.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500;1,9..144,700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a href="#inicio" class="nav__logo">
+      <img src="assets/logos/logo-nsp-blanco.png" alt="Nature's Sunshine Consultant" class="nav__logo-img" />
+    </a>
+    <nav class="nav__links" id="nav-links">
+      <a href="#sistemas">Sistemas</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#como-comprar">Cómo comprar</a>
+      <a href="#consultor">Tu consultor</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="nav__cart" id="btn-cart" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="nav__cart-badge" id="cart-badge" hidden>0</span>
+      </button>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="inicio">
+  <div class="hero__sun" aria-hidden="true"></div>
+  <div class="hero__rays" aria-hidden="true"></div>
+  <div class="hero__grain" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <div class="hero__badge anim-up" style="--d:.1s">
+        <span class="hero__badge-dot"></span>
+        Consultor autorizado · Ecuador
+      </div>
+      <h1 class="hero__title">
+        <span class="anim-up" style="--d:.2s">La naturaleza</span>
+        <span class="anim-up hero__title-accent" style="--d:.35s">trabaja</span>
+        <span class="anim-up" style="--d:.5s">para tu salud</span>
+      </h1>
+      <p class="hero__sub anim-up" style="--d:.65s">
+        Suplementos <strong>Nature's Sunshine</strong> con más de 50 años de ciencia y pureza.
+        Asesoría personalizada y entrega en todo Ecuador.
+      </p>
+      <div class="hero__actions anim-up" style="--d:.8s">
+        <a href="#catalogo" class="btn btn--sun">Explorar catálogo
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#" class="btn btn--ghost js-wa" data-msg="Hola Carlos 👋 Quiero una asesoría sobre productos Nature's Sunshine.">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Asesoría gratis
+        </a>
+      </div>
+      <div class="hero__stats anim-up" style="--d:.95s">
+        <div><b data-count="50">0</b><span>años de historia</span></div>
+        <div><b data-count="600">0</b><span>pruebas de calidad</span></div>
+        <div><b data-count="49">0</b><span>productos disponibles</span></div>
+      </div>
+    </div>
+
+    <div class="hero__stage" aria-hidden="true">
+      <div class="hero__blob hero__blob--1"></div>
+      <div class="hero__blob hero__blob--2"></div>
+      <img src="assets/productos/clorofila-liquida.webp" alt="" class="hero__bottle hero__bottle--main" />
+      <img src="assets/productos/zambroza.webp" alt="" class="hero__bottle hero__bottle--left" />
+      <img src="assets/productos/nutri-calm.webp" alt="" class="hero__bottle hero__bottle--right" />
+      <div class="hero__orbit"></div>
+    </div>
+  </div>
+
+  <div class="hero__wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,60 C240,100 480,10 720,40 C960,70 1200,20 1440,55 L1440,90 L0,90 Z" fill="var(--cream)"/></svg>
+  </div>
+</section>
+
+<!-- ══════════ MARQUEE ══════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track" id="marquee-track">
+    <!-- JS duplica el contenido -->
+    <span>🌿 100% natural</span><span>☀️ Calidad sello dorado</span><span>🔬 600 pruebas por producto</span>
+    <span>🚚 Entrega en todo Ecuador</span><span>💬 Asesoría personalizada</span><span>🌎 Presente en 40+ países</span>
+  </div>
+</div>
+
+<!-- ══════════ SISTEMAS ══════════ -->
+<section class="sistemas" id="sistemas">
+  <div class="container">
+    <p class="kicker reveal-up">Encuentra lo que tu cuerpo necesita</p>
+    <h2 class="section-title reveal-up">Nueve sistemas,<br/><em>un solo ecosistema: tú</em></h2>
+    <div class="sistemas__grid" id="sistemas-grid"><!-- JS --></div>
+  </div>
+</section>
+
+<!-- ══════════ CATÁLOGO ══════════ -->
+<section class="catalogo" id="catalogo">
+  <div class="container">
+    <p class="kicker kicker--light reveal-up">Catálogo abril 2026 · precios PVP</p>
+    <h2 class="section-title section-title--light reveal-up">Elige tus aliados <em>naturales</em></h2>
+
+    <div class="filtros reveal-up" id="filtros" role="tablist"><!-- JS --></div>
+    <div class="busqueda reveal-up">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="search" id="buscador" placeholder="Buscar producto… ej. clorofila" aria-label="Buscar producto" />
+    </div>
+
+    <div class="productos__grid" id="productos-grid"><!-- JS --></div>
+    <p class="productos__vacio" id="productos-vacio" hidden>No encontré productos con ese nombre 🌱 — intenta con otro o <a href="#" class="js-wa" data-msg="Hola Carlos, busco un producto que no veo en tu catálogo:">pregúntame por WhatsApp</a>.</p>
+  </div>
+</section>
+
+<!-- ══════════ CÓMO COMPRAR ══════════ -->
+<section class="pasos" id="como-comprar">
+  <div class="container">
+    <p class="kicker reveal-up">Así de fácil</p>
+    <h2 class="section-title reveal-up">Tu pedido en <em>3 pasos</em></h2>
+    <div class="pasos__grid">
+      <article class="paso reveal-up" style="--d:.1s">
+        <div class="paso__num">1</div>
+        <h3>Arma tu carrito</h3>
+        <p>Explora el catálogo y agrega los productos que necesitas. Puedes filtrar por sistema del cuerpo.</p>
+      </article>
+      <article class="paso reveal-up" style="--d:.25s">
+        <div class="paso__num">2</div>
+        <h3>Envía por WhatsApp</h3>
+        <p>Al finalizar, tu pedido se convierte en un mensaje de WhatsApp que me llega directamente.</p>
+      </article>
+      <article class="paso reveal-up" style="--d:.4s">
+        <div class="paso__num">3</div>
+        <h3>Recibe en tu casa</h3>
+        <p>Coordinamos pago y entrega en todo Ecuador, con mi asesoría personalizada incluida.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONSULTOR ══════════ -->
+<section class="consultor" id="consultor">
+  <div class="container consultor__inner">
+    <div class="consultor__card reveal-up">
+      <img src="assets/logos/logo-nsp-bilberry.png" alt="Nature's Sunshine Consultant" class="consultor__logo" />
+      <h2 class="section-title">Hola, soy <em>Carlos Jumbo</em></h2>
+      <p>Consultor autorizado de Nature's Sunshine en Ecuador. Mi misión es ayudarte a encontrar el
+        suplemento correcto para tu cuerpo — no venderte por vender. Cuéntame cómo te sientes y
+        armamos juntos tu plan de bienestar.</p>
+      <ul class="consultor__puntos">
+        <li>✅ Productos 100% originales NSP</li>
+        <li>✅ Asesoría antes y después de tu compra</li>
+        <li>✅ Entrega en todo Ecuador</li>
+        <li>✅ Precios oficiales de lista</li>
+      </ul>
+      <a href="#" class="btn btn--sun js-wa" data-msg="Hola Carlos 👋 Vi tu página carlosjumboia.com y quiero más información.">Escríbeme ahora</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <img src="assets/logos/logo-nsp-blanco.png" alt="Nature's Sunshine" class="footer__logo" />
+    <p class="footer__contact">
+      📱 <a href="#" class="js-wa" data-msg="Hola Carlos 👋">098 995 1503</a> ·
+      🌐 carlosjumboia.com · 🇪🇨 Ecuador
+    </p>
+    <p class="footer__disclaimer">
+      Estos productos no están destinados a diagnosticar, tratar, curar ni prevenir ninguna enfermedad.
+      La información de este sitio es de carácter educativo y no reemplaza el consejo de un profesional de la salud.
+      Consultor independiente de Nature's Sunshine Products. Precios PVP referenciales (lista abril 2026), sujetos a cambio.
+    </p>
+    <p class="footer__copy">© <span id="anio"></span> Carlos Jumbo · Salud Natural Ecuador</p>
+  </div>
+</footer>
+
+<!-- ══════════ CART DRAWER ══════════ -->
+<div class="drawer-overlay" id="drawer-overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Carrito de compras" hidden>
+  <header class="drawer__head">
+    <h3>Tu pedido 🌿</h3>
+    <button class="drawer__close" id="drawer-close" aria-label="Cerrar carrito">✕</button>
+  </header>
+  <div class="drawer__items" id="drawer-items"><!-- JS --></div>
+  <footer class="drawer__foot">
+    <div class="drawer__total"><span>Total estimado</span><b id="drawer-total">$0.00</b></div>
+    <p class="drawer__nota">* Los productos sin precio publicado se cotizan al enviar el pedido.</p>
+    <button class="btn btn--wa btn--full" id="btn-checkout">
+      Enviar pedido por WhatsApp
+    </button>
+  </footer>
+</aside>
+
+<!-- ══════════ MODAL PRODUCTO ══════════ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" id="modal-backdrop"></div>
+  <div class="modal__card" id="modal-card" role="dialog" aria-modal="true"><!-- JS --></div>
+</div>
+
+<!-- ══════════ WHATSAPP FLOTANTE ══════════ -->
+<a href="#" class="wa-float js-wa" data-msg="Hola Carlos 👋 Vi tu página y tengo una consulta." aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast" hidden></div>
+
+<script src="assets/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

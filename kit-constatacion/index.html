@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kit gratuito de Constatación Física de Bienes en Excel | CursosJumbo</title>
+<meta name="description" content="Descarga gratis la plantilla Excel para constatación física de bienes: cronograma, levantamiento en campo, conciliación automática con el sistema, indicadores y acta por custodio. Guía paso a paso para el sector público ecuatoriano.">
+<meta property="og:title" content="Kit gratuito de Constatación Física de Bienes (Excel)">
+<meta property="og:description" content="Cronograma, levantamiento, conciliación automática, indicadores y acta por custodio. Gratis.">
+<meta property="og:url" content="https://cursosjumbo.com/kit-constatacion/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_EC">
+<link rel="canonical" href="https://cursosjumbo.com/kit-constatacion/">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{--bg:#05070d;--panel:#0c1120;--line:#1c2438;--text:#e8eaf0;--dim:#8992a8;--green:#1f9d5c;--green2:#3ecb8a;--gold:#f0b429;--red:#f87171;--orange:#fb923c;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.6;}
+a{color:inherit;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+nav{border-bottom:1px solid var(--line);padding:16px 0;position:sticky;top:0;background:rgba(5,7,13,.92);backdrop-filter:blur(8px);z-index:10;}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;text-decoration:none;}
+.logo em{font-style:normal;color:var(--dim);font-weight:400;}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--green),var(--green2));color:#04070f;font-weight:600;font-size:15px;padding:14px 26px;border-radius:10px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;}
+.btn.small{font-size:13px;padding:9px 16px;}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);}
+.eyebrow{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);background:rgba(240,180,41,.1);border:1px solid rgba(240,180,41,.35);padding:6px 12px;border-radius:20px;margin-bottom:20px;}
+.hero{padding:64px 0 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;}
+h1{font-family:'Space Grotesk',sans-serif;font-size:44px;line-height:1.1;margin-bottom:18px;}
+h1 span{color:var(--gold);}
+.lead{color:var(--dim);font-size:17px;margin-bottom:28px;max-width:520px;}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;}
+.note{font-size:12.5px;color:var(--dim);margin-top:14px;}
+.mock{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);}
+.mock-top{display:flex;gap:6px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);background:#0a0e1a;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);}
+.mock-top i{width:9px;height:9px;border-radius:50%;background:#2a3350;display:inline-block;}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;}
+.kpi{background:#0a0e1a;border:1px solid var(--line);border-radius:8px;padding:12px;}
+.kpi span{font-size:11px;color:var(--dim);display:block;}
+.kpi b{font-family:'Space Grotesk',sans-serif;font-size:22px;}
+.tabs{display:flex;gap:2px;padding:0 16px 14px;flex-wrap:wrap;}
+.tabs span{font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 8px;border-radius:4px;background:#0a0e1a;border:1px solid var(--line);color:var(--dim);}
+.tabs span.on{color:var(--text);border-color:var(--green);}
+section{padding:48px 0;}
+h2{font-family:'Space Grotesk',sans-serif;font-size:28px;margin-bottom:8px;}
+.sub{color:var(--dim);margin-bottom:28px;}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:16px;margin-bottom:6px;}
+.card p{font-size:13.5px;color:var(--dim);}
+.card .tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green2);margin-bottom:8px;display:block;}
+.steps{counter-reset:s;display:grid;gap:14px;}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 20px 20px 70px;position:relative;}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:18px;width:34px;height:34px;border-radius:50%;background:rgba(240,180,41,.12);border:1px solid rgba(240,180,41,.4);color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.step h3{font-family:'Space Grotesk',sans-serif;font-size:17px;margin-bottom:4px;}
+.step p{font-size:14px;color:var(--dim);}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+.pill{font-size:12px;font-weight:600;padding:5px 12px;border-radius:20px;color:#0a0e1a;}
+.box{background:linear-gradient(135deg,rgba(31,157,92,.15),rgba(240,180,41,.08));border:1px solid var(--line);border-radius:16px;padding:36px;text-align:center;}
+.box p{color:var(--dim);max-width:620px;margin:0 auto 22px;}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:10px;}
+.faq summary{cursor:pointer;font-weight:600;}
+.faq details p{color:var(--dim);font-size:14px;margin-top:10px;}
+#gracias{display:none;margin-top:18px;background:rgba(31,157,92,.12);border:1px solid rgba(31,157,92,.4);border-radius:10px;padding:14px 16px;font-size:14px;}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:12.5px;text-align:center;}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:32px;padding-top:40px;}h1{font-size:32px;}.grid{grid-template-columns:1fr;}nav .btn{display:none;}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="/">CursosJumbo<em>.com</em></a>
+  <a class="btn small" href="#descargar">Descargar gratis</a>
+</div></nav>
+
+<div class="wrap">
+  <header class="hero" id="descargar">
+    <div>
+      <div class="eyebrow">KIT GRATUITO · EXCEL</div>
+      <h1>Constatación física de bienes <span>sin perderte en el Excel</span></h1>
+      <p class="lead">Plantilla lista para usar: cronograma, ficha de levantamiento en campo, conciliación automática contra tu sistema, indicadores para el informe y acta por custodio. Hecha por alguien que constata bienes de verdad.</p>
+      <div class="ctas">
+        <a class="btn" id="btn-descarga" href="kit_constatacion_fisica_cursosjumbo.xlsx" download>Descargar el kit gratis (.xlsx)</a>
+        <a class="btn ghost" href="#guia">Ver la guía paso a paso</a>
+      </div>
+      <p class="note">Sin registro. Funciona en Excel 2010 o superior, en Google Sheets y en LibreOffice.</p>
+      <div id="gracias">✅ ¡Listo! Revisa tu carpeta de descargas. Si quieres que te ayude a adaptarlo a tu institución, <a href="https://wa.me/593989951503?text=Hola%20Carlos%2C%20descargu%C3%A9%20el%20kit%20de%20constataci%C3%B3n%20f%C3%ADsica%20y%20tengo%20una%20consulta." target="_blank" rel="noopener"><b>escríbeme por WhatsApp</b></a>.</div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="mock-top"><i></i><i></i><i></i>&nbsp; kit_constatacion_fisica.xlsx · Resumen</div>
+      <div class="kpis">
+        <div class="kpi"><span>Cobertura de la constatación</span><b style="color:var(--green2)">93,3%</b></div>
+        <div class="kpi"><span>Faltantes</span><b style="color:var(--red)">1</b></div>
+        <div class="kpi"><span>Sobrantes</span><b style="color:var(--orange)">1</b></div>
+        <div class="kpi"><span>Diferencias de custodio</span><b style="color:var(--gold)">1</b></div>
+        <div class="kpi"><span>Bienes en buen estado</span><b>66,7%</b></div>
+        <div class="kpi"><span>Bienes sin etiqueta</span><b>2</b></div>
+      </div>
+      <div class="tabs"><span>Instrucciones</span><span>Cronograma</span><span>Base_Sistema</span><span>Levantamiento</span><span>Conciliacion</span><span class="on">Resumen</span><span>Acta_Custodio</span></div>
+    </div>
+  </header>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Qué trae el kit</h2>
+    <p class="sub">7 hojas conectadas. Tú pegas la base del sistema y registras lo que ves en campo; el resto se calcula solo.</p>
+    <div class="grid">
+      <div class="card"><span class="tag">Cronograma</span><h3>Plan por fases</h3><p>Planificación, levantamiento, conciliación, actas, informe y actualización, con días y % de avance automáticos.</p></div>
+      <div class="card"><span class="tag">Base_Sistema</span><h3>Tu reporte del sistema</h3><p>Pega el reporte de e-GOB, SAP u otro sistema: código, serie, custodio, ubicación y valor en libros.</p></div>
+      <div class="card"><span class="tag">Levantamiento</span><h3>Ficha de campo</h3><p>Estado, custodio real, ubicación real y etiqueta. Si un código no existe en el sistema, lo marca como sobrante.</p></div>
+      <div class="card"><span class="tag">Conciliacion</span><h3>Cruce automático</h3><p>Cada bien queda clasificado como conciliado, faltante, diferencia de custodio o diferencia de ubicación.</p></div>
+      <div class="card"><span class="tag">Resumen</span><h3>14 indicadores</h3><p>Cobertura, faltantes, valor en riesgo, sobrantes, estado de los bienes y bienes sin etiqueta, listos para el informe.</p></div>
+      <div class="card"><span class="tag">Acta_Custodio</span><h3>Acta base</h3><p>Formato de acta de constatación por custodio con espacio para firmas, para adaptar al formato de tu institución.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="guia">
+  <div class="wrap">
+    <h2>Cómo hacer una constatación física en 6 pasos</h2>
+    <p class="sub">La metodología que sigue el kit. Úsala como lista de control.</p>
+    <div class="steps">
+      <div class="step"><h3>Formaliza el proceso</h3><p>Consigue la disposición de la máxima autoridad y la designación de la comisión. Define alcance (dependencias, tipos de bien) y fechas. Sin esto, las novedades que encuentres no tienen respaldo.</p></div>
+      <div class="step"><h3>Descarga y depura la base del sistema</h3><p>Exporta el reporte completo de bienes: código, descripción, serie, custodio, ubicación y valor en libros. Elimina duplicados y revisa códigos vacíos antes de salir a campo. Pégalo en la hoja <b>Base_Sistema</b>.</p></div>
+      <div class="step"><h3>Levanta la información en campo</h3><p>Recorre cada dependencia con el custodio presente. Registra lo que <b>ves</b>, no lo que dice el sistema: código, serie, estado, ubicación y quién lo usa realmente. Fotografía los bienes en mal estado o sin etiqueta.</p></div>
+      <div class="step"><h3>Concilia levantamiento contra sistema</h3><p>La hoja <b>Conciliacion</b> cruza ambas fuentes y clasifica cada bien:</p>
+        <div class="legend"><span class="pill" style="background:#bbf7d0">CONCILIADO</span><span class="pill" style="background:#fca5a5">FALTANTE</span><span class="pill" style="background:#fde68a">DIF. CUSTODIO</span><span class="pill" style="background:#fed7aa">DIF. UBICACIÓN</span><span class="pill" style="background:#fde68a">SOBRANTE</span></div></div>
+      <div class="step"><h3>Valida y firma actas</h3><p>Antes de reportar un faltante, valida con el custodio y con el área contable: muchas "novedades" son traspasos sin acta. Luego firma el acta de constatación de cada custodio.</p></div>
+      <div class="step"><h3>Informa y actualiza el sistema</h3><p>Con la hoja <b>Resumen</b> arma el informe final: cobertura, faltantes y su valor, sobrantes por regularizar, bienes para mantenimiento o baja. Cierra actualizando custodios, ubicaciones y estados en el sistema.</p></div>
+    </div>
+    <p class="note" style="margin-top:18px;">Referencia: Reglamento de Administración y Control de Bienes del Sector Público (Acuerdo 067-CG-2018, Contraloría General del Estado). Verifica siempre la normativa vigente y los formatos internos de tu institución.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="box">
+      <h2>¿Quieres dominar la metodología completa?</h2>
+      <p>En el curso <b>Constatación Física de Bienes</b> te enseño, en vivo, a planificar y ejecutar constataciones institucionales: cronogramas, levantamiento en campo, actas y conciliación con e-GOB, con casos reales.</p>
+      <div class="ctas" style="justify-content:center;">
+        <a class="btn" href="https://wa.me/593989951503?text=Hola%20Carlos%2C%20vi%20el%20kit%20de%20constataci%C3%B3n%20y%20quiero%20reservar%20cupo%20en%20el%20curso%20%22Constataci%C3%B3n%20F%C3%ADsica%20de%20Bienes%22." target="_blank" rel="noopener">Reservar cupo por WhatsApp</a>
+        <a class="btn ghost" href="/#institucional">Capacitación para mi institución</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <p class="sub">&nbsp;</p>
+    <details><summary>¿Sirve con e-GOB, SAP u otro sistema?</summary><p>Sí. Solo necesitas exportar el reporte de bienes a Excel y pegar las columnas en la hoja Base_Sistema, en el mismo orden.</p></details>
+    <details><summary>¿Cuántos bienes soporta?</summary><p>Viene preparado para 300 bienes. Para más, copia la última fila con fórmulas hacia abajo en las hojas Levantamiento y Conciliacion.</p></details>
+    <details><summary>¿Los datos que trae son reales?</summary><p>No. Son datos ficticios de un "GAD Municipal de Ejemplo" para que veas cómo funciona. Bórralos y pega los tuyos.</p></details>
+    <details><summary>¿Tiene costo o pide registro?</summary><p>No. Es gratis y se descarga directo. Si te sirve, compártelo con tu equipo.</p></details>
+  </div>
+</section>
+
+<footer>
+  © 2026 CursosJumbo.com · Ing. Carlos Jumbo García · Guayaquil, Ecuador ·
+  <a href="https://www.youtube.com/@Carlos_Jumbo" target="_blank" rel="noopener">YouTube @Carlos_Jumbo</a>
+</footer>
+
+<script>
+document.getElementById('btn-descarga').addEventListener('click', function(){
+  document.getElementById('gracias').style.display = 'block';
+});
+</script>
+</body>
+</html>
