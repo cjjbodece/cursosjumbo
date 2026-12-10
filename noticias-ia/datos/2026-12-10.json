@@ -1,0 +1,53 @@
+{
+  "fecha": "2026-12-10",
+  "titulo": "Google lanza los «minis»: agentes de Gemini que trabajan contigo",
+  "resumen": "Agentes de trabajo de Google, gafas con Gemini a la venta, ChatGPT cambia su modo de voz desde mañana y Canva estrena un agente creativo. Lo que importa hoy en IA, en 3 minutos.",
+  "noticias": [
+    {
+      "titular": "Google presenta los «minis», ayudantes de Gemini para el trabajo",
+      "texto": "Son pequeños agentes que se crean con una instrucción y se encargan de tareas del día a día dentro de Google Workspace. Cada mini recibe su propio correo y su espacio en Drive, y puede coordinarse con otras apps como Slack.",
+      "importa": "Google entra de lleno en la carrera de los agentes que trabajan por ti, junto a los Dots de OpenAI y Claude Duet.",
+      "fuente": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/"
+    },
+    {
+      "titular": "Las gafas con Gemini salen hoy a la venta",
+      "texto": "Las gafas inteligentes de Google, fabricadas por Samsung con Warby Parker y Gentle Monster, llegan a tiendas desde 395 dólares. Por ahora solo se venden en Estados Unidos y Corea del Sur.",
+      "importa": "La IA empieza a salir de la pantalla: traducción, llamadas y asistente por voz sin sacar el celular.",
+      "fuente": "9to5Google",
+      "url": "https://9to5google.com/2026/11/12/google-intelligent-eyewear-glasses/"
+    },
+    {
+      "titular": "ChatGPT deja solo la voz GPT-Live desde mañana",
+      "texto": "OpenAI retira el 11 de diciembre los modos de voz Avanzado y Estándar; quien los use pasará automáticamente a GPT-Live. Las conversaciones anteriores se conservan en el historial.",
+      "importa": "Si usas ChatGPT por voz para practicar o dictar, la experiencia cambia desde mañana, sin que tengas que hacer nada.",
+      "fuente": "OpenAI (Centro de ayuda)",
+      "url": "https://help.openai.com/en/articles/20001638"
+    },
+    {
+      "titular": "Canva estrena Cora, un agente que arma proyectos completos",
+      "texto": "A partir de un brief, Cora crea presentaciones, publicaciones para redes y piezas de campaña editables dentro de Canva, usando tu guía de marca. Se está habilitando para usuarios Free y Pro en todo el mundo.",
+      "importa": "Para emprendedores y docentes, es una forma rápida de pasar de una idea a material listo para publicar.",
+      "fuente": "The Neuron",
+      "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/"
+    },
+    {
+      "titular": "Claude ayuda a encontrar un posible planeta enano más allá de Neptuno",
+      "texto": "Un doctorando de la Universidad de Toronto le pidió a Claude revisar datos públicos de telescopios; en menos de cinco horas detectó un objeto de unos 700 a 900 km. Un equipo del MIT halló el mismo objeto por su cuenta; por ahora es un candidato.",
+      "importa": "Muestra cómo la IA ya acelera la investigación con datos que están al alcance de cualquiera.",
+      "fuente": "Anthropic",
+      "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+    },
+    {
+      "titular": "La publicidad en buscadores con IA se duplicaría en 2027",
+      "texto": "WPP Media estima que los anuncios en búsquedas hechas con IA pasarán de 9.800 millones de dólares en 2026 a 22.900 millones en 2027.",
+      "importa": "Si vendes cursos o servicios, cada vez más clientes te encontrarán a través de un asistente de IA y no de Google clásico.",
+      "fuente": "WPP Media",
+      "url": "https://www.wppmedia.com/is/news/report-this-year-next-year-end-of-year-2026"
+    }
+  ],
+  "util": [
+    "Prueba Canva Cora con el brief de uno de tus cursos y pídele la presentación y 3 publicaciones para redes.",
+    "Si usas la voz de ChatGPT, abre hoy una conversación y revisa cómo responde GPT-Live antes del cambio de mañana."
+  ]
+}
