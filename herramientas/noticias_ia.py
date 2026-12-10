@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Genera la sección /noticias-ia de CursosJumbo.com.
+
+Uso:
+    python3 herramientas/noticias_ia.py            # regenera todas las páginas
+    python3 herramientas/noticias_ia.py --validar  # solo revisa los JSON
+
+Cada edición es un archivo noticias-ia/datos/AAAA-MM-DD.json con esta forma:
+{
+  "fecha": "2026-12-11",
+  "titulo": "Titular principal del día (máx. ~90 caracteres)",
+  "resumen": "Una o dos frases que resumen la edición (se usa en X y en el índice)",
+  "noticias": [
+    {"titular": "...", "texto": "1-2 frases", "importa": "Por qué importa, 1 frase",
+     "fuente": "Nombre del medio", "url": "https://..."}
+  ],
+  "util": ["Cosa concreta para probar o aprovechar", "..."]
+}
+El script crea noticias-ia/AAAA-MM-DD/index.html para cada edición y
+reconstruye noticias-ia/index.html con la lista (más reciente primero).
+"""
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+SECCION = RAIZ / "noticias-ia"
+DATOS = SECCION / "datos"
+SITIO = "https://cursosjumbo.com"
+WA = "https://wa.me/593989951503?text="
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+         "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+
+
+def e(texto):
+    return html.escape(str(texto), quote=True)
+
+
+def fecha_larga(iso):
+    import datetime as dt
+    d = dt.date.fromisoformat(iso)
+    return f"{DIAS[d.weekday()]} {d.day} de {MESES[d.month - 1]} de {d.year}"
+
+
+def fecha_corta(iso):
+    a, m, d = iso.split("-")
+    return f"{int(d)} {MESES[int(m) - 1][:3]} {a}"
+
+
+def validar(ed, nombre):
+    errores = []
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", ed.get("fecha", "")):
+        errores.append("fecha inválida")
+    elif nombre != ed["fecha"]:
+        errores.append(f"el archivo se llama {nombre} pero la fecha es {ed['fecha']}")
+    for campo in ("titulo", "resumen"):
+        if not str(ed.get(campo, "")).strip():
+            errores.append(f"falta '{campo}'")
+    noticias = ed.get("noticias") or []
+    if not 3 <= len(noticias) <= 10:
+        errores.append("debe tener entre 3 y 10 noticias")
+    for i, n in enumerate(noticias, 1):
+        for campo in ("titular", "texto", "importa", "fuente", "url"):
+            if not str(n.get(campo, "")).strip():
+                errores.append(f"noticia {i}: falta '{campo}'")
+        if n.get("url") and not str(n["url"]).startswith(("https://", "http://")):
+            errores.append(f"noticia {i}: url inválida")
+    return errores
+
+
+NAV = """<nav>
+  <div class="nav-inner">
+    <a class="logo" href="/">CursosJumbo<em>.com</em></a>
+    <div class="nav-links">
+      <a href="/#catalogo">Cursos</a>
+      <a href="/noticias-ia/" class="on">Noticias IA</a>
+      <a href="/#instructor">Instructor</a>
+      <a href="/kit-constatacion/">Kit gratis</a>
+    </div>
+    <a href="/#catalogo" class="nav-cta">Inscríbete</a>
+  </div>
+</nav>"""
+
+FOOTER = """<footer>
+  <div class="links">
+    <a href="/">Inicio</a>·<a href="/#catalogo">Cursos</a>·<a href="/noticias-ia/">Noticias IA</a>·<a href="https://www.youtube.com/@Carlos_Jumbo" target="_blank" rel="noopener">YouTube</a>
+  </div>
+  © 2026 CursosJumbo.com · Curado por el Ing. Carlos Jumbo García · Guayaquil, Ecuador 🇪🇨
+</footer>"""
+
+CTA = f"""<div class="cta">
+  <p><strong>¿Quieres usar la IA en tu trabajo de verdad?</strong>Curso en vivo «IA Aplicada al Trabajo: ChatGPT y Claude sin humo»: prompts, informes y análisis de documentos con casos reales.</p>
+  <a class="btn" href="{WA}{'Hola%20Carlos%2C%20vi%20las%20Noticias%20IA%20y%20me%20interesa%20el%20curso%20de%20IA%20Aplicada%20al%20Trabajo.'}" target="_blank" rel="noopener">Quiero el curso →</a>
+</div>"""
+
+
+def cabeza(titulo, descripcion, url, tipo="article"):
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{e(titulo)}</title>
+<meta name="description" content="{e(descripcion)}">
+<meta property="og:title" content="{e(titulo)}">
+<meta property="og:description" content="{e(descripcion)}">
+<meta property="og:url" content="{url}">
+<meta property="og:type" content="{tipo}">
+<meta property="og:locale" content="es_EC">
+<meta property="og:site_name" content="CursosJumbo.com">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{e(titulo)}">
+<meta name="twitter:description" content="{e(descripcion)}">
+<link rel="canonical" href="{url}">
+<link rel="stylesheet" href="/noticias-ia/noticias.css">
+</head>
+<body>
+"""
+
+
+def pagina_edicion(ed, anterior, siguiente):
+    url = f"{SITIO}/noticias-ia/{ed['fecha']}/"
+    titulo = f"{ed['titulo']} | Noticias IA {fecha_corta(ed['fecha'])} · CursosJumbo"
+    items = []
+    for n in ed["noticias"]:
+        items.append(f"""  <article class="item">
+    <h2>{e(n['titular'])}</h2>
+    <p>{e(n['texto'])}</p>
+    <div class="why"><b>Por qué importa:</b> {e(n['importa'])}</div>
+    <a class="src" href="{e(n['url'])}" target="_blank" rel="noopener nofollow">Fuente: {e(n['fuente'])} ↗</a>
+  </article>""")
+    util = ""
+    if ed.get("util"):
+        lis = "\n".join(f"      <li>{e(u)}</li>" for u in ed["util"])
+        util = f"""  <div class="tip">
+    <h3>💡 Útil para ti</h3>
+    <ul>
+{lis}
+    </ul>
+  </div>"""
+    pager = []
+    if anterior:
+        pager.append(f'<a href="/noticias-ia/{anterior}/">← Edición anterior</a>')
+    pager.append('<a href="/noticias-ia/">Todas las ediciones</a>')
+    if siguiente:
+        pager.append(f'<a href="/noticias-ia/{siguiente}/">Edición siguiente →</a>')
+    return (cabeza(titulo, ed["resumen"], url) + NAV + f"""
+<main class="wrap">
+  <header class="head">
+    <div class="eyebrow"><span class="dot"></span> Resumen IA · {fecha_corta(ed['fecha'])}</div>
+    <h1>{e(ed['titulo'])}</h1>
+    <p class="lead">{e(ed['resumen'])}</p>
+    <p class="meta">{fecha_larga(ed['fecha'])} · {len(ed['noticias'])} noticias · lectura de 3–4 min</p>
+  </header>
+  <section class="news">
+{chr(10).join(items)}
+  </section>
+{util}
+{CTA}
+  <div class="pager">{''.join(pager)}</div>
+</main>
+""" + FOOTER + "\n</body>\n</html>\n")
+
+
+def pagina_indice(ediciones):
+    url = f"{SITIO}/noticias-ia/"
+    desc = ("Resumen diario de las noticias más importantes de inteligencia artificial, "
+            "explicado en español y en clave práctica para tu trabajo. Por CursosJumbo.com.")
+    if ediciones:
+        tarjetas = "\n".join(f"""  <a class="ed" href="/noticias-ia/{ed['fecha']}/">
+    <span class="date">{fecha_larga(ed['fecha'])}</span>
+    <h2>{e(ed['titulo'])}</h2>
+    <p>{e(ed['resumen'])}</p>
+    <span class="n">{len(ed['noticias'])} noticias →</span>
+  </a>""" for ed in ediciones)
+    else:
+        tarjetas = """  <div class="empty"><b>La primera edición llega mañana temprano ☕</b>Cada día, antes de las 7:00, las noticias de IA que de verdad importan, en 3 minutos.</div>"""
+    return (cabeza("Noticias de IA cada mañana | CursosJumbo", desc, url, "website") + NAV + f"""
+<main class="wrap">
+  <header class="head">
+    <div class="eyebrow"><span class="dot"></span> Nueva edición cada mañana</div>
+    <h1>Noticias de <span class="accent">IA</span>, sin humo</h1>
+    <p class="lead">Lo más importante del día en inteligencia artificial —modelos, herramientas y agentes— explicado en español y con lo que te sirve para el trabajo. Lectura de 3 minutos.</p>
+  </header>
+  <section class="list">
+{tarjetas}
+  </section>
+{CTA}
+</main>
+""" + FOOTER + "\n</body>\n</html>\n")
+
+
+def main():
+    DATOS.mkdir(parents=True, exist_ok=True)
+    ediciones, errores = [], []
+    for f in sorted(DATOS.glob("*.json")):
+        try:
+            ed = json.loads(f.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as ex:
+            errores.append(f"{f.name}: JSON inválido ({ex})")
+            continue
+        errs = validar(ed, f.stem)
+        errores += [f"{f.name}: {x}" for x in errs]
+        if not errs:
+            ediciones.append(ed)
+    if errores:
+        print("ERRORES:\n  " + "\n  ".join(errores))
+        sys.exit(1)
+    if "--validar" in sys.argv:
+        print(f"OK: {len(ediciones)} ediciones válidas")
+        return
+    ediciones.sort(key=lambda x: x["fecha"])
+    fechas = [x["fecha"] for x in ediciones]
+    for i, ed in enumerate(ediciones):
+        destino = SECCION / ed["fecha"]
+        destino.mkdir(exist_ok=True)
+        ant = fechas[i - 1] if i > 0 else None
+        sig = fechas[i + 1] if i + 1 < len(fechas) else None
+        (destino / "index.html").write_text(pagina_edicion(ed, ant, sig), encoding="utf-8")
+    (SECCION / "index.html").write_text(pagina_indice(list(reversed(ediciones))), encoding="utf-8")
+    print(f"OK: {len(ediciones)} ediciones generadas; índice actualizado")
+
+
+if __name__ == "__main__":
+    main()
