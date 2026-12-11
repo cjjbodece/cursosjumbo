@@ -1,0 +1,53 @@
+{
+  "fecha": "2026-12-11",
+  "titulo": "Claude Duet sale de la lista de espera: el agente proactivo llega a 150 países",
+  "resumen": "Anthropic abre su agente Claude Duet a planes de pago, ChatGPT endurece su respuesta ante conversaciones violentas, Google estrena transcripción de 8 horas y DeepSeek apunta a una salida a bolsa gigante. Lo que importa hoy en IA, en 3 minutos.",
+  "noticias": [
+    {
+      "titular": "Claude Duet ya está disponible sin lista de espera en más de 150 países",
+      "texto": "Anthropic sacó de vista previa a Duet, su agente que revisa tu correo, calendario y documentos y adelanta tareas sin que se lo pidas, además de enviarte un resumen diario. Está para los planes Pro, Max, Ultra y Team en web, Mac, iOS y Android; Europa, Reino Unido y Suiza quedan fuera por ahora.",
+      "importa": "Es uno de los primeros agentes «de oficina» abiertos al público pagado en Latinoamérica; pagos y borrados siguen necesitando tu aprobación.",
+      "fuente": "Digital Trends",
+      "url": "https://www.digitaltrends.com/computing/claude-duet-is-out-of-research-preview-and-open-to-anyone-on-a-paid-plan-in-150-countries/"
+    },
+    {
+      "titular": "ChatGPT podrá cortar chats violentos y suspender cuentas por 24 horas",
+      "texto": "OpenAI añadió tres niveles de respuesta ante conversaciones con riesgo de violencia: primero una advertencia, luego el cierre del chat con orientación hacia ayuda profesional y, en casos graves, la suspensión temporal o definitiva de la cuenta. Lo desarrolló con Moonshot, organización dedicada a prevenir la violencia.",
+      "importa": "Las empresas de IA asumen más responsabilidad sobre lo que pasa en sus chats, en medio de demandas judiciales.",
+      "fuente": "Business Today",
+      "url": "https://www.businesstoday.in/technology/news/story/openai-announces-new-chatgpt-interventions-to-stop-potentially-harmful-conversations-all-deatils-572282-2026-12-10"
+    },
+    {
+      "titular": "Google lanza Gemini Transcribe 1: transcribe hasta 8 horas de audio",
+      "texto": "Google presentó dos modelos de voz a texto: Transcribe 1 para grabaciones (93 idiomas, hasta 8 horas por archivo, separa hasta 8 voces en audios cortos) y Transcribe Live 1 para llamadas y voz en tiempo real. Están en la API de Gemini, AI Studio, la app de Gemini y los subtítulos de YouTube.",
+      "importa": "Transcribir clases, reuniones o entrevistas largas en español será más rápido y preciso, incluso con términos técnicos propios.",
+      "fuente": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    },
+    {
+      "titular": "DeepSeek evalúa salir a bolsa en Shanghái valorada en 250.000 millones",
+      "texto": "Según Reuters, la empresa china de IA analiza cotizar en el mercado STAR de Shanghái con una valoración cercana a 250.000 millones de dólares, casi el triple de lo que valía en octubre. Busca presentar los papeles antes del 6 de febrero; nada está decidido aún.",
+      "importa": "Confirma que la competencia de modelos abiertos y baratos desde China sigue atrayendo enormes sumas de dinero.",
+      "fuente": "Reuters (vía Investing.com)",
+      "url": "https://www.investing.com/news/stock-market-news/exclusivedeepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-5078482"
+    },
+    {
+      "titular": "Power BI: el Copilot independiente se retira; el cambio arranca el 18 de diciembre",
+      "texto": "Microsoft activará por defecto «Microsoft Copilot en Power BI y Fabric» desde el 18 de diciembre y retirará el Copilot independiente de Power BI el 15 de enero de 2027. El Copilot dentro de cada informe no cambia.",
+      "importa": "Si usas Copilot en Power BI o administras un tenant, conviene probar ya la nueva experiencia y revisar la configuración antes de enero.",
+      "fuente": "Microsoft Fabric Community",
+      "url": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/retiring-standalone-power-bi-copilot-in-favor-of-microsoft-copilot-preview/5454486"
+    },
+    {
+      "titular": "Empresas de América Latina usan IA la mitad que las de la OCDE",
+      "texto": "Según el observatorio de desarrollo digital de la CEPAL, el 8,9% de las empresas de la región usa IA, frente al 20,2% en la OCDE; la brecha pasó de 2,3 a 11,3 puntos desde 2020. Uruguay (16,5%), Chile, Brasil y Colombia lideran.",
+      "importa": "Para emprendedores y profesionales de Ecuador, adoptar IA hoy todavía es una ventaja competitiva frente a la mayoría.",
+      "fuente": "CEPAL",
+      "url": "https://desarrollodigital.cepal.org/es/datos-y-hechos/la-brecha-de-adopcion-de-ia-con-la-ocde-se-amplia"
+    }
+  ],
+  "util": [
+    "Si tienes un plan de pago de Claude, activa Duet, conecta solo tu calendario al inicio y revisa mañana el resumen diario antes de darle más permisos.",
+    "Sube la grabación de una clase o reunión larga a la app de Gemini y pídele la transcripción con nombres de hablantes y un resumen en viñetas."
+  ]
+}
