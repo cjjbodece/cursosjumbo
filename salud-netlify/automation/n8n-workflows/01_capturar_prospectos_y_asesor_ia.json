@@ -1,0 +1,395 @@
+{
+  "name": "NSP 01 - Capturar Prospectos y Asesor IA",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### Credenciales a revisar antes de publicar\n1. **Webhook Lead NSP**: crear credencial `Header Auth` (`Name`: `X-Webhook-Secret`, `Value`: mismo valor que `N8N_WEBHOOK_SECRET` en Netlify).\n2. **Google Sheets**: vincular credencial `Google Sheets OAuth2 API` de `carlosjumbo7@gmail.com`.\n3. **Gmail**: vincular credencial `Gmail OAuth2` de `carlosjumbo7@gmail.com`.",
+        "height": 220,
+        "width": 520,
+        "color": 4
+      },
+      "id": "note-credenciales-01",
+      "name": "Nota - Configuracion",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, 40]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nsp-lead",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "wh-lead-01",
+      "name": "Webhook Lead NSP",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [180, 320],
+      "webhookId": "nsp-lead-webhook",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "NSP Webhook Secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-nombre",
+              "leftValue": "={{ String($('Webhook Lead NSP').item.json.body?.nombre || '').trim().length > 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "cond-wa",
+              "leftValue": "={{ String($('Webhook Lead NSP').item.json.body?.whatsapp || '').trim().length > 5 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-valid-lead-01",
+      "name": "Validar Lead",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [420, 320]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'validation_error', message: 'Los campos nombre y whatsapp son obligatorios.' } }}",
+        "options": {
+          "responseCode": 400,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "resp-400-01",
+      "name": "Responder 400 Lead Invalido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [680, 520]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1znSesPZSd4Pinq8afKxT1nfubEmuBQ5tdNvbb34RrS0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Prospectos_CRM",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID_Lead": "={{ 'LEAD-' + DateTime.now().setZone('America/Guayaquil').toFormat('yyyyLLdd-HHmmss') }}",
+            "Fecha_Hora": "={{ DateTime.now().setZone('America/Guayaquil').toFormat('yyyy-LL-dd HH:mm:ss') }}",
+            "Nombre": "={{ String($('Webhook Lead NSP').item.json.body.nombre).trim() }}",
+            "WhatsApp": "={{ String($('Webhook Lead NSP').item.json.body.whatsapp).trim() }}",
+            "Email": "={{ String($('Webhook Lead NSP').item.json.body.email || '').trim() }}",
+            "Ciudad": "={{ String($('Webhook Lead NSP').item.json.body.ciudad || 'Ecuador').trim() }}",
+            "Sistema_Interes": "={{ String($('Webhook Lead NSP').item.json.body.sistema || 'General').trim() }}",
+            "Consulta": "={{ String($('Webhook Lead NSP').item.json.body.consulta || '').trim() }}",
+            "Kit_Sugerido": "={{ String($('Webhook Lead NSP').item.json.body.kitSugerido || '').trim() }}",
+            "Origen": "={{ String($('Webhook Lead NSP').item.json.body.source || 'salud.carlosjumboia.com') }}",
+            "Estado": "Nuevo",
+            "Ultimo_Contacto": "={{ DateTime.now().setZone('America/Guayaquil').toFormat('yyyy-LL-dd') }}",
+            "Proximo_Seguimiento": "={{ DateTime.now().setZone('America/Guayaquil').plus({ days: 1 }).toFormat('yyyy-LL-dd') }}",
+            "Notas": "Capturado automaticamente desde Asesor IA"
+          }
+        },
+        "options": {}
+      },
+      "id": "gs-append-lead-01",
+      "name": "Guardar en Prospectos_CRM",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [680, 260],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "carlosjumbo7@gmail.com",
+        "subject": "={{ 'Nuevo prospecto NSP: ' + $('Webhook Lead NSP').item.json.body.nombre + ' (' + ($('Webhook Lead NSP').item.json.body.sistema || 'General') + ')' }}",
+        "emailType": "html",
+        "message": "={{ `<h3>Nuevo prospecto capturado en salud.carlosjumboia.com</h3><p><b>Nombre:</b> ${$('Webhook Lead NSP').item.json.body.nombre}<br><b>WhatsApp:</b> ${$('Webhook Lead NSP').item.json.body.whatsapp}<br><b>Correo:</b> ${$('Webhook Lead NSP').item.json.body.email || 'No ingresado'}<br><b>Ciudad:</b> ${$('Webhook Lead NSP').item.json.body.ciudad || 'No indicada'}<br><b>Sistema:</b> ${$('Webhook Lead NSP').item.json.body.sistema || 'General'}<br><b>Kit sugerido:</b> ${$('Webhook Lead NSP').item.json.body.kitSugerido || 'N/A'}<br><b>Consulta:</b> ${$('Webhook Lead NSP').item.json.body.consulta || 'N/A'}</p><p><a href=\"https://wa.me/${String($('Webhook Lead NSP').item.json.body.whatsapp).replace(/\\D/g, '').replace(/^0/, '593')}\">Contactar por WhatsApp</a></p>` }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "gm-alert-carlos-01",
+      "name": "Alerta Lead a Carlos",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [940, 220],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-email",
+              "leftValue": "={{ String($('Webhook Lead NSP').item.json.body?.email || '').includes('@') }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-email-cliente-01",
+      "name": "Tiene Email Cliente?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1180, 180]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $('Webhook Lead NSP').item.json.body.email }}",
+        "subject": "Tu guía de bienestar Nature's Sunshine Ecuador · Carlos Jumbo",
+        "emailType": "html",
+        "message": "={{ `<p>Hola <b>${$('Webhook Lead NSP').item.json.body.nombre}</b>,</p><p>Gracias por consultar en <b>salud.carlosjumboia.com</b>. Registramos tu interés en el sistema <b>${$('Webhook Lead NSP').item.json.body.sistema || 'General'}</b>.</p><p><b>Sugerencia funcional:</b> ${$('Webhook Lead NSP').item.json.body.kitSugerido || 'Asesoría personalizada NSP'}</p><p>Si deseas hacer tu pedido con entrega a domicilio o resolver dudas sobre tomas, escríbeme directo por WhatsApp al <a href=\"https://wa.me/593989951503\">+593 98 995 1503</a> o revisa la tienda oficial con mi código de consultor <b>70745892</b>: <a href=\"https://ec.naturessunshinelatam.com/ecommerce/70745892\">Tienda Oficial NSP</a>.</p><p style=\"font-size:12px;color:#666;\">Nota: Los suplementos nutricionales apoyan el bienestar general y no sustituyen el criterio de un profesional de la salud.</p>` }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "gm-welcome-client-01",
+      "name": "Enviar Guia Bienvenida Cliente",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1440, 100],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, leadSaved: true, nombre: $('Webhook Lead NSP').item.json.body.nombre } }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "resp-200-01",
+      "name": "Responder 200 Lead OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1720, 220]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'upstream_error', message: 'Error registrando prospecto en CRM o correo.' } }}",
+        "options": {
+          "responseCode": 502,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "resp-502-01",
+      "name": "Responder 502 Error Interno",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1440, 460]
+    }
+  ],
+  "connections": {
+    "Webhook Lead NSP": {
+      "main": [
+        [
+          {
+            "node": "Validar Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar Lead": {
+      "main": [
+        [
+          {
+            "node": "Guardar en Prospectos_CRM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder 400 Lead Invalido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar en Prospectos_CRM": {
+      "main": [
+        [
+          {
+            "node": "Alerta Lead a Carlos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder 502 Error Interno",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alerta Lead a Carlos": {
+      "main": [
+        [
+          {
+            "node": "Tiene Email Cliente?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder 502 Error Interno",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tiene Email Cliente?": {
+      "main": [
+        [
+          {
+            "node": "Enviar Guia Bienvenida Cliente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder 200 Lead OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar Guia Bienvenida Cliente": {
+      "main": [
+        [
+          {
+            "node": "Responder 200 Lead OK",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder 502 Error Interno",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "America/Guayaquil",
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "nsp-ecuador"
+    }
+  ]
+}

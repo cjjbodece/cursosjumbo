@@ -1,0 +1,444 @@
+{
+  "name": "NSP 02 - Registrar Pedido y Enviar Instrucciones de Transferencia",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### Seguridad de precios + Datos bancarios\n- Este flujo **nunca confía en el precio enviado desde el navegador**: recalcula Total PVP, Costo Consultor y Margen leyendo `Catalogo_Precios_2026`.\n- Datos configurados: **Banco Guayaquil · Cuenta de Ahorros `0026091378` · Titular Carlos Xavier Jumbo García · CI `0915557698`**.\n- Vincula credenciales `Header Auth`, `Google Sheets OAuth2` y `Gmail OAuth2`.",
+        "height": 230,
+        "width": 560,
+        "color": 5
+      },
+      "id": "note-order-02",
+      "name": "Nota - Precios Servidor y Banco",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, 40]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nsp-pedido",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "wh-order-02",
+      "name": "Webhook Pedido NSP",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [160, 340],
+      "webhookId": "nsp-pedido-webhook",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "NSP Webhook Secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c-oid",
+              "leftValue": "={{ String($('Webhook Pedido NSP').item.json.body?.orderId || '').trim().length > 4 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c-cli",
+              "leftValue": "={{ String($('Webhook Pedido NSP').item.json.body?.cliente || '').trim().length > 1 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c-items",
+              "leftValue": "={{ Array.isArray($('Webhook Pedido NSP').item.json.body?.items) && $('Webhook Pedido NSP').item.json.body.items.length > 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-valid-order-02",
+      "name": "Validar Pedido",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [400, 340]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'validation_error', message: 'Falta orderId, cliente o items válidos en el pedido.' } }}",
+        "options": {
+          "responseCode": 400,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "resp-400-02",
+      "name": "Responder 400 Pedido Invalido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [660, 540]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "1znSesPZSd4Pinq8afKxT1nfubEmuBQ5tdNvbb34RrS0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Catalogo_Precios_2026",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "gs-read-catalog-02",
+      "name": "Leer Catalogo Oficial 2026",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [660, 280],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const order = $('Webhook Pedido NSP').first().json.body;\nconst catalogRows = $('Leer Catalogo Oficial 2026').all().map((i) => i.json);\n\nconst parseNum = (v) => {\n  if (typeof v === 'number') return Number.isFinite(v) ? v : 0;\n  const cleaned = String(v ?? '').replace(/[^0-9,.-]/g, '').replace(',', '.');\n  const n = parseFloat(cleaned);\n  return Number.isFinite(n) ? n : 0;\n};\n\nconst norm = (s) => String(s ?? '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().trim();\n\nconst byCode = new Map();\nconst byName = new Map();\nfor (const row of catalogRows) {\n  const code = String(row.Codigo || '').trim().toUpperCase();\n  if (code) byCode.set(code, row);\n  const prodName = norm(row.Producto);\n  if (prodName) byName.set(prodName, row);\n}\n\nlet totalPvp = 0;\nlet costoConsultor = 0;\nlet unpricedCount = 0;\nconst skuLines = [];\n\nfor (const item of order.items || []) {\n  const qty = Math.max(1, Math.min(50, Number(item.qty) || 1));\n  const codeKey = String(item.code || '').trim().toUpperCase();\n  const nameKey = norm(item.name || item.id || '');\n  const matched = (codeKey && byCode.get(codeKey)) || byName.get(nameKey) || null;\n\n  if (matched) {\n    const unitPvp = parseNum(matched.PVP);\n    const unitCost = parseNum(matched.Precio_Consultor);\n    totalPvp += unitPvp * qty;\n    costoConsultor += unitCost * qty;\n    skuLines.push(`${qty}x ${matched.Codigo} (${matched.Producto}) - $${(unitPvp * qty).toFixed(2)}`);\n  } else {\n    unpricedCount += 1;\n    skuLines.push(`${qty}x ${item.name || item.id} [POR COTIZAR]`);\n  }\n}\n\ntotalPvp = Number(totalPvp.toFixed(2));\ncostoConsultor = Number(costoConsultor.toFixed(2));\nconst margenNeto = Number((totalPvp - costoConsultor).toFixed(2));\n\nreturn [{\n  json: {\n    orderId: String(order.orderId).trim(),\n    cliente: String(order.cliente).trim(),\n    cedulaRuc: String(order.cedulaRuc || '').trim(),\n    whatsapp: String(order.whatsapp || '').trim(),\n    email: String(order.email || '').trim(),\n    ciudad: String(order.ciudad || '').trim(),\n    direccion: String(order.direccion || '').trim(),\n    referencia: String(order.referencia || '').trim(),\n    detalleSkus: skuLines.join(' | '),\n    totalPvp,\n    costoConsultor,\n    margenNeto,\n    unpricedCount,\n    fechaHora: DateTime.now().setZone('America/Guayaquil').toFormat('yyyy-LL-dd HH:mm:ss')\n  }\n}];"
+      },
+      "id": "code-recalc-02",
+      "name": "Calcular Precios y Margen Servidor",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [920, 220],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1znSesPZSd4Pinq8afKxT1nfubEmuBQ5tdNvbb34RrS0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Pedidos_Pagos_Entregas",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID_Pedido": "={{ $('Calcular Precios y Margen Servidor').item.json.orderId }}",
+            "Fecha_Hora": "={{ $('Calcular Precios y Margen Servidor').item.json.fechaHora }}",
+            "Cliente": "={{ $('Calcular Precios y Margen Servidor').item.json.cliente }}",
+            "Cedula_RUC": "={{ $('Calcular Precios y Margen Servidor').item.json.cedulaRuc }}",
+            "WhatsApp": "={{ $('Calcular Precios y Margen Servidor').item.json.whatsapp }}",
+            "Email": "={{ $('Calcular Precios y Margen Servidor').item.json.email }}",
+            "Ciudad": "={{ $('Calcular Precios y Margen Servidor').item.json.ciudad }}",
+            "Direccion_Entrega": "={{ $('Calcular Precios y Margen Servidor').item.json.direccion }}",
+            "Referencia_Entrega": "={{ $('Calcular Precios y Margen Servidor').item.json.referencia }}",
+            "Detalle_SKUs": "={{ $('Calcular Precios y Margen Servidor').item.json.detalleSkus }}",
+            "Total_PVP": "={{ $('Calcular Precios y Margen Servidor').item.json.totalPvp }}",
+            "Costo_Consultor": "={{ $('Calcular Precios y Margen Servidor').item.json.costoConsultor }}",
+            "Margen_Neto_USD": "={{ $('Calcular Precios y Margen Servidor').item.json.margenNeto }}",
+            "Metodo_Pago": "Transferencia Bancaria",
+            "Banco_Cliente": "",
+            "Num_Comprobante": "",
+            "Estado_Pago": "PENDIENTE_PAGO",
+            "Correo_Banco_ID": "",
+            "Fecha_Verificacion_Banco": "",
+            "Estado_Sucursal": "SIN_ENVIAR",
+            "Guia_Envio": "",
+            "Fecha_Entrega": "",
+            "Fecha_Recompra_D25": "",
+            "Notas": "={{ $('Calcular Precios y Margen Servidor').item.json.unpricedCount > 0 ? 'Incluye productos por cotizar' : '' }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "gs-append-order-02",
+      "name": "Guardar en Pedidos_Pagos_Entregas",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1160, 220],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $('Calcular Precios y Margen Servidor').item.json.email }}",
+        "subject": "={{ 'Orden ' + $('Calcular Precios y Margen Servidor').item.json.orderId + ' · Instrucciones de transferencia NSP Ecuador' }}",
+        "emailType": "html",
+        "message": "={{ `<p>Hola <b>${$('Calcular Precios y Margen Servidor').item.json.cliente}</b>,</p><p>Hemos registrado tu orden <b>${$('Calcular Precios y Margen Servidor').item.json.orderId}</b> en <b>salud.carlosjumboia.com</b>.</p><p><b>Detalle:</b><br>${$('Calcular Precios y Margen Servidor').item.json.detalleSkus}</p><p><b>Total exacto PVP:</b> $${$('Calcular Precios y Margen Servidor').item.json.totalPvp.toFixed(2)} USD (IVA incluido)</p><p><b>Entrega en:</b> ${$('Calcular Precios y Margen Servidor').item.json.ciudad} — ${$('Calcular Precios y Margen Servidor').item.json.direccion}</p><hr><p><b>Datos para tu transferencia bancaria:</b><br>• <b>Banco:</b> Banco Guayaquil<br>• <b>Tipo de cuenta:</b> Cuenta de Ahorros<br>• <b>Número de cuenta:</b> 0026091378<br>• <b>Titular:</b> Carlos Xavier Jumbo García<br>• <b>Cédula:</b> 0915557698</p><p><b>Importante para verificación rápida:</b> en el campo <em>Correo del beneficiario</em> de tu banco coloca <b>carlosjumbo7@gmail.com</b> y en el concepto escribe <b>${$('Calcular Precios y Margen Servidor').item.json.orderId}</b>. Luego reporta tu comprobante en la web o por <a href=\"https://wa.me/593989951503\">WhatsApp (+593 98 995 1503)</a> para confirmar la acreditación y despachar desde sucursal.</p>` }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "gm-client-order-02",
+      "name": "Enviar Instrucciones Pago Cliente",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1420, 140],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "carlosjumbo7@gmail.com",
+        "subject": "={{ 'Nuevo pedido ' + $('Calcular Precios y Margen Servidor').item.json.orderId + ' ($' + $('Calcular Precios y Margen Servidor').item.json.totalPvp.toFixed(2) + ' PVP · Margen $' + $('Calcular Precios y Margen Servidor').item.json.margenNeto.toFixed(2) + ')' }}",
+        "emailType": "html",
+        "message": "={{ `<h3>Nuevo pedido registrado (${$('Calcular Precios y Margen Servidor').item.json.orderId})</h3><p><b>Cliente:</b> ${$('Calcular Precios y Margen Servidor').item.json.cliente} (${$('Calcular Precios y Margen Servidor').item.json.cedulaRuc})<br><b>WhatsApp:</b> ${$('Calcular Precios y Margen Servidor').item.json.whatsapp}<br><b>Ciudad / Dir:</b> ${$('Calcular Precios y Margen Servidor').item.json.ciudad} — ${$('Calcular Precios y Margen Servidor').item.json.direccion} (${$('Calcular Precios y Margen Servidor').item.json.referencia})</p><p><b>SKUs:</b> ${$('Calcular Precios y Margen Servidor').item.json.detalleSkus}</p><p><b>Total PVP:</b> $${$('Calcular Precios y Margen Servidor').item.json.totalPvp.toFixed(2)}<br><b>Costo Consultor NSP:</b> $${$('Calcular Precios y Margen Servidor').item.json.costoConsultor.toFixed(2)}<br><b>Margen Neto Carlos:</b> $${$('Calcular Precios y Margen Servidor').item.json.margenNeto.toFixed(2)}</p><p>Estado actual: <b>PENDIENTE_PAGO</b> (esperando transferencia constatada).</p>` }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "gm-carlos-order-02",
+      "name": "Notificar Nuevo Pedido a Carlos",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1660, 140],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, orderId: $('Calcular Precios y Margen Servidor').item.json.orderId, totalPvp: $('Calcular Precios y Margen Servidor').item.json.totalPvp } }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "resp-200-02",
+      "name": "Responder 200 Pedido Registrado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1900, 140]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'upstream_error', message: 'Error calculando o guardando el pedido.' } }}",
+        "options": {
+          "responseCode": 502,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "resp-502-02",
+      "name": "Responder 502 Error Pedido",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1660, 480]
+    }
+  ],
+  "connections": {
+    "Webhook Pedido NSP": {
+      "main": [
+        [
+          {
+            "node": "Validar Pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar Pedido": {
+      "main": [
+        [
+          {
+            "node": "Leer Catalogo Oficial 2026",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder 400 Pedido Invalido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer Catalogo Oficial 2026": {
+      "main": [
+        [
+          {
+            "node": "Calcular Precios y Margen Servidor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder 502 Error Pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular Precios y Margen Servidor": {
+      "main": [
+        [
+          {
+            "node": "Guardar en Pedidos_Pagos_Entregas",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder 502 Error Pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar en Pedidos_Pagos_Entregas": {
+      "main": [
+        [
+          {
+            "node": "Enviar Instrucciones Pago Cliente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder 502 Error Pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar Instrucciones Pago Cliente": {
+      "main": [
+        [
+          {
+            "node": "Notificar Nuevo Pedido a Carlos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder 502 Error Pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notificar Nuevo Pedido a Carlos": {
+      "main": [
+        [
+          {
+            "node": "Responder 200 Pedido Registrado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder 502 Error Pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "America/Guayaquil",
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "nsp-ecuador"
+    }
+  ]
+}

@@ -1,0 +1,697 @@
+{
+  "name": "NSP 03 - Constatar Transferencia Bancaria y Preparar Sucursal",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### Reglas críticas de seguridad (Constatación bancaria)\n- **NUNCA** aprueba un pedido solo porque el cliente reportó un número de comprobante.\n- Solo marca `VERIFICADO_BANCO` cuando aparece un correo oficial de banco ecuatoriano en Gmail con el **monto exacto** y un `Correo_Banco_ID` no usado antes.\n- Si pasan >20 min desde `COMPROBANTE_ENVIADO` sin correo del banco, marca `REVISION_MANUAL` y alerta a Carlos.\n- Si tu banco notifica desde otro dominio (ej. cooperativa), agrégalo en el filtro `q` de **Buscar Correos Bancos Ecuador** y en `TRUSTED_DOMAINS` del nodo Code.",
+        "height": 230,
+        "width": 660,
+        "color": 3
+      },
+      "id": "note-bank-03",
+      "name": "Nota - Seguridad Anti-Fraude",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, 20]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "nsp-comprobante",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "wh-receipt-03",
+      "name": "Webhook Comprobante",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [160, 320],
+      "webhookId": "nsp-comprobante-webhook",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "NSP Webhook Secret"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c-r-oid",
+              "leftValue": "={{ String($('Webhook Comprobante').item.json.body?.orderId || '').trim().length > 4 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c-r-bank",
+              "leftValue": "={{ String($('Webhook Comprobante').item.json.body?.banco || '').trim().length > 1 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c-r-code",
+              "leftValue": "={{ String($('Webhook Comprobante').item.json.body?.comprobante || '').trim().length > 2 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-valid-receipt-03",
+      "name": "Validar Comprobante",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [400, 320]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'validation_error', message: 'orderId, banco y comprobante son obligatorios.' } }}",
+        "options": {
+          "responseCode": 400,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "resp-400-03",
+      "name": "Responder 400 Comprobante",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [660, 480]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1znSesPZSd4Pinq8afKxT1nfubEmuBQ5tdNvbb34RrS0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Pedidos_Pagos_Entregas",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID_Pedido": "={{ String($('Webhook Comprobante').item.json.body.orderId).trim() }}",
+            "Banco_Cliente": "={{ String($('Webhook Comprobante').item.json.body.banco).trim() }}",
+            "Num_Comprobante": "={{ String($('Webhook Comprobante').item.json.body.comprobante).trim() }}",
+            "Estado_Pago": "COMPROBANTE_ENVIADO"
+          },
+          "matchingColumns": [
+            "ID_Pedido"
+          ]
+        },
+        "options": {}
+      },
+      "id": "gs-update-receipt-03",
+      "name": "Actualizar Comprobante en Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [660, 280],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, orderId: String($('Webhook Comprobante').item.json.body.orderId).trim(), status: 'COMPROBANTE_ENVIADO' } }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "resp-200-03",
+      "name": "Responder 200 Comprobante",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [920, 260]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: 'upstream_error', message: 'No se pudo actualizar el comprobante en Google Sheets.' } }}",
+        "options": {
+          "responseCode": 502,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "resp-502-03",
+      "name": "Responder 502 Comprobante",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [920, 440]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "id": "sched-5m-03",
+      "name": "Cada 5 Minutos",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [160, 740]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "getAll",
+        "returnAll": false,
+        "limit": 30,
+        "simple": false,
+        "filters": {
+          "q": "from:(bancoguayaquil.com OR bancopichincha.com OR produbanco.com OR bancodelpacifico.com OR bancointernacional.com.ec OR bolivariano.com OR jep.coop) -subject:(\"ACCESO CON EXITO\" OR \"PAGO EXITOSO\" OR \"PAGO TARJETAS\" OR \"Consumo por\" OR \"retiro de tu cuenta\" OR \"DEBITO EXITOSO\") newer_than:2d"
+        },
+        "options": {}
+      },
+      "id": "gm-get-banks-03",
+      "name": "Buscar Correos Bancos Ecuador",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [400, 740],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "1znSesPZSd4Pinq8afKxT1nfubEmuBQ5tdNvbb34RrS0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Pedidos_Pagos_Entregas",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "gs-read-orders-03",
+      "name": "Leer Pedidos Activos",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [640, 740],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const bankEmails = $('Buscar Correos Bancos Ecuador').all().map((i) => i.json).filter((m) => m && m.id);\nconst orders = $('Leer Pedidos Activos').all().map((i) => i.json).filter((o) => o && o.ID_Pedido);\n\nconst TRUSTED_DOMAINS = [\n  'bancoguayaquil.com',\n  'bancopichincha.com',\n  'produbanco.com',\n  'bancodelpacifico.com',\n  'bancointernacional.com.ec',\n  'bolivariano.com',\n  'jep.coop'\n];\n\nconst parseNum = (v) => {\n  if (typeof v === 'number') return Number.isFinite(v) ? v : 0;\n  const s = String(v ?? '').replace(/[^0-9,.-]/g, '').replace(',', '.');\n  const n = parseFloat(s);\n  return Number.isFinite(n) ? n : 0;\n};\n\nconst norm = (s) => String(s ?? '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();\n\nconst usedEmailIds = new Set(\n  orders.map((o) => String(o.Correo_Banco_ID || '').trim()).filter(Boolean)\n);\n\nconst parsedEmails = [];\nfor (const msg of bankEmails) {\n  const id = String(msg.id).trim();\n  if (!id || usedEmailIds.has(id)) continue;\n\n  const fromStr = String(msg.from?.text || msg.from?.value?.[0]?.address || msg.from || msg.headers?.from || '').toLowerCase();\n  const isTrusted = TRUSTED_DOMAINS.some((dom) => fromStr.includes(dom));\n  if (!isTrusted) continue;\n\n  const rawHtmlOrText = [msg.subject, msg.snippet, msg.text, msg.textAsHtml, msg.html].filter(Boolean).join(' ');\n  const fullText = rawHtmlOrText.replace(/<[^>]+>/g, ' ');\n  const fullNorm = norm(fullText);\n  const rawNorm = norm(rawHtmlOrText);\n\n  // 1. Guardia anti-egresos: descartar correos donde Carlos es ordenante/pagador saliente\n  const isDebitOrOutgoing =\n    fullNorm.includes('total debitado') ||\n    fullNorm.includes('consumo por') ||\n    fullNorm.includes('retiro de tu cuenta') ||\n    fullNorm.includes('notificacion de debito') ||\n    fullNorm.includes('pago exitoso') ||\n    /txtnombredelacuentao[^>]*>[^<]*jumbo/i.test(rawNorm) ||\n    /txtnumerodecuentao[^>]*>[^<]*002xxx1378/i.test(rawNorm);\n  if (isDebitOrOutgoing) continue;\n\n  // 2. Evidencia positiva de que el beneficiario/acreditado es Carlos o su cuenta de ahorros BG\n  const isIncomingToCarlos =\n    fullNorm.includes('0026091378') ||\n    fullNorm.includes('002xxx1378') ||\n    /beneficiario[\\s\\S]{0,180}(?:jumbo|1378)/i.test(fullNorm) ||\n    /(?:acreditacion|acreditado|recibiste|te transfirio|abono|credito)[\\s\\S]{0,180}(?:1378|jumbo|carlos)/i.test(fullNorm);\n  if (!isIncomingToCarlos) continue;\n\n  const amountMatches = [...fullText.matchAll(/(?:USD|\\$)\\s*([0-9]+(?:[.,][0-9]{2}))/gi)];\n  const amounts = amountMatches\n    .map((m) => parseNum(m[1]))\n    .filter((n) => n > 0);\n\n  if (amounts.length === 0) continue;\n\n  parsedEmails.push({\n    id,\n    from: fromStr,\n    subject: String(msg.subject || ''),\n    textNorm: fullNorm,\n    amounts\n  });\n}\n\nconst nowMs = Date.now();\nconst nowStr = DateTime.now().setZone('America/Guayaquil').toFormat('yyyy-LL-dd HH:mm:ss');\nconst openOrders = orders.filter((o) => {\n  const st = String(o.Estado_Pago || '').trim();\n  return (st === 'PENDIENTE_PAGO' || st === 'COMPROBANTE_ENVIADO') && parseNum(o.Total_PVP) > 0;\n});\n\n// Evaluar todos los pares (orden, correo) y asignar primero los de mayor coincidencia\nconst candidates = [];\nfor (const order of openOrders) {\n  const totalPvp = parseNum(order.Total_PVP);\n  const orderIdNorm = norm(order.ID_Pedido);\n  const compNorm = norm(order.Num_Comprobante);\n  const lastName = norm(order.Cliente).split(/\\s+/).filter(Boolean).slice(-1)[0] || '';\n  const statusBonus = String(order.Estado_Pago || '').trim() === 'COMPROBANTE_ENVIADO' ? 2 : 0;\n\n  for (const mail of parsedEmails) {\n    if (!mail.amounts.some((amt) => Math.abs(amt - totalPvp) < 0.01)) continue;\n    let score = 1 + statusBonus;\n    if (orderIdNorm && mail.textNorm.includes(orderIdNorm)) score += 6;\n    if (compNorm && compNorm.length >= 4 && mail.textNorm.includes(compNorm)) score += 5;\n    if (lastName && lastName.length >= 3 && mail.textNorm.includes(lastName)) score += 2;\n    candidates.push({ order, mail, score });\n  }\n}\n\ncandidates.sort((a, b) => b.score - a.score);\nconst matchedOrders = new Set();\nconst outputs = [];\n\nfor (const { order, mail } of candidates) {\n  if (matchedOrders.has(order.ID_Pedido) || usedEmailIds.has(mail.id)) continue;\n  matchedOrders.add(order.ID_Pedido);\n  usedEmailIds.add(mail.id);\n\n  const totalPvp = parseNum(order.Total_PVP);\n  const costoConsultor = parseNum(order.Costo_Consultor);\n  const margenNeto = parseNum(order.Margen_Neto_USD);\n  const waBranchMsg = [\n    `Hola Nature's Sunshine Ecuador 👋, soy Carlos Xavier Jumbo García (Cuenta Consultor: 70745892).`,\n    `Por favor procesar y despachar a domicilio el pedido ${order.ID_Pedido}:`,\n    ``,\n    `📦 Productos: ${order.Detalle_SKUs}`,\n    `👤 Destinatario: ${order.Cliente} | CI/RUC: ${order.Cedula_RUC || 'N/A'}`,\n    `📱 Teléfono cliente: ${order.WhatsApp}`,\n    `📍 Dirección: ${order.Ciudad} — ${order.Direccion_Entrega} (${order.Referencia_Entrega || 'Sin ref.'})`,\n    ``,\n    `💵 Costo Consultor a transferir a NSP: $${costoConsultor.toFixed(2)} USD`,\n    `¡Gracias!`\n  ].join('\\n');\n\n  outputs.push({\n    json: {\n      action: 'VERIFICADO_BANCO',\n      ID_Pedido: order.ID_Pedido,\n      Cliente: order.Cliente,\n      Email: order.Email,\n      WhatsApp: order.WhatsApp,\n      Ciudad: order.Ciudad,\n      Direccion_Entrega: order.Direccion_Entrega,\n      Detalle_SKUs: order.Detalle_SKUs,\n      Total_PVP: totalPvp,\n      Costo_Consultor: costoConsultor,\n      Margen_Neto_USD: margenNeto,\n      Correo_Banco_ID: mail.id,\n      Banco_Asunto: mail.subject,\n      Fecha_Verificacion_Banco: nowStr,\n      waBranchUrl: `https://wa.me/593967780758?text=${encodeURIComponent(waBranchMsg)}`,\n      waBranchMsg\n    }\n  });\n}\n\nfor (const order of openOrders) {\n  if (matchedOrders.has(order.ID_Pedido)) continue;\n  if (String(order.Estado_Pago || '').trim() === 'COMPROBANTE_ENVIADO' && order.Fecha_Hora) {\n    const dt = DateTime.fromFormat(String(order.Fecha_Hora).trim(), 'yyyy-LL-dd HH:mm:ss', { zone: 'America/Guayaquil' });\n    const mins = dt.isValid ? (nowMs - dt.toMillis()) / 60000 : 999;\n    if (mins >= 20) {\n      outputs.push({\n        json: {\n          action: 'REVISION_MANUAL',\n          ID_Pedido: order.ID_Pedido,\n          Cliente: order.Cliente,\n          WhatsApp: order.WhatsApp,\n          Banco_Cliente: order.Banco_Cliente || 'N/A',\n          Num_Comprobante: order.Num_Comprobante || 'N/A',\n          Total_PVP: parseNum(order.Total_PVP)\n        }\n      });\n    }\n  }\n}\n\nreturn outputs;"
+      },
+      "id": "code-match-03",
+      "name": "Cruzar Transferencias Bancarias",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [880, 740]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c-verif",
+              "leftValue": "={{ $json.action }}",
+              "rightValue": "VERIFICADO_BANCO",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-verified-03",
+      "name": "Es Pago Verificado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1120, 740]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1znSesPZSd4Pinq8afKxT1nfubEmuBQ5tdNvbb34RrS0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Pedidos_Pagos_Entregas",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID_Pedido": "={{ $('Cruzar Transferencias Bancarias').item.json.ID_Pedido }}",
+            "Estado_Pago": "VERIFICADO_BANCO",
+            "Correo_Banco_ID": "={{ $('Cruzar Transferencias Bancarias').item.json.Correo_Banco_ID }}",
+            "Fecha_Verificacion_Banco": "={{ $('Cruzar Transferencias Bancarias').item.json.Fecha_Verificacion_Banco }}",
+            "Estado_Sucursal": "LISTO_PARA_SUCURSAL"
+          },
+          "matchingColumns": [
+            "ID_Pedido"
+          ]
+        },
+        "options": {}
+      },
+      "id": "gs-mark-verified-03",
+      "name": "Marcar Pedido Verificado",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1380, 620],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1znSesPZSd4Pinq8afKxT1nfubEmuBQ5tdNvbb34RrS0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Seguimiento_CLV",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID_Pedido": "={{ $('Cruzar Transferencias Bancarias').item.json.ID_Pedido }}",
+            "Cliente": "={{ $('Cruzar Transferencias Bancarias').item.json.Cliente }}",
+            "WhatsApp": "={{ $('Cruzar Transferencias Bancarias').item.json.WhatsApp }}",
+            "Email": "={{ $('Cruzar Transferencias Bancarias').item.json.Email }}",
+            "Productos": "={{ $('Cruzar Transferencias Bancarias').item.json.Detalle_SKUs }}",
+            "Fecha_Entrega": "",
+            "Dia_1_Guia": "PENDIENTE",
+            "Dia_7_Chequeo": "PENDIENTE",
+            "Dia_15_Tip": "PENDIENTE",
+            "Dia_25_Recompra": "PENDIENTE",
+            "Estado_CLV": "ACTIVO"
+          }
+        },
+        "options": {}
+      },
+      "id": "gs-append-clv-03",
+      "name": "Registrar en Seguimiento_CLV",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1620, 600],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $('Cruzar Transferencias Bancarias').item.json.Email }}",
+        "subject": "={{ 'Pago verificado · Orden ' + $('Cruzar Transferencias Bancarias').item.json.ID_Pedido + ' en preparación' }}",
+        "emailType": "html",
+        "message": "={{ `<p>Hola <b>${$('Cruzar Transferencias Bancarias').item.json.Cliente}</b>,</p><p>Confirmamos la recepción y verificación bancaria de tu transferencia por <b>$${Number($('Cruzar Transferencias Bancarias').item.json.Total_PVP).toFixed(2)} USD</b> correspondiente a la orden <b>${$('Cruzar Transferencias Bancarias').item.json.ID_Pedido}</b>.</p><p>Estamos gestionando el despacho desde la sucursal de Nature's Sunshine Ecuador hacia <b>${$('Cruzar Transferencias Bancarias').item.json.Ciudad} — ${$('Cruzar Transferencias Bancarias').item.json.Direccion_Entrega}</b>.</p><p>Cualquier consulta adicional, escríbeme al <a href=\"https://wa.me/593989951503\">+593 98 995 1503</a>.</p>` }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "gm-confirm-client-03",
+      "name": "Confirmar Pago al Cliente",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1860, 580],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "carlosjumbo7@gmail.com",
+        "subject": "={{ 'PAGO VERIFICADO ' + $('Cruzar Transferencias Bancarias').item.json.ID_Pedido + ' · Enviar a Sucursal NSP (Ganancia $' + Number($('Cruzar Transferencias Bancarias').item.json.Margen_Neto_USD).toFixed(2) + ')' }}",
+        "emailType": "html",
+        "message": "={{ `<h3>Transferencia constatada en Gmail (${$('Cruzar Transferencias Bancarias').item.json.ID_Pedido})</h3><p><b>Correo banco ID:</b> ${$('Cruzar Transferencias Bancarias').item.json.Correo_Banco_ID} (${$('Cruzar Transferencias Bancarias').item.json.Banco_Asunto})</p><p><b>Cliente:</b> ${$('Cruzar Transferencias Bancarias').item.json.Cliente}<br><b>Productos:</b> ${$('Cruzar Transferencias Bancarias').item.json.Detalle_SKUs}</p><p><b>Cobrado PVP:</b> $${Number($('Cruzar Transferencias Bancarias').item.json.Total_PVP).toFixed(2)}<br><b>Costo Consultor a transferir a NSP:</b> $${Number($('Cruzar Transferencias Bancarias').item.json.Costo_Consultor).toFixed(2)}<br><b>Tu ganancia neta:</b> $${Number($('Cruzar Transferencias Bancarias').item.json.Margen_Neto_USD).toFixed(2)}</p><p><a href=\"${$('Cruzar Transferencias Bancarias').item.json.waBranchUrl}\" style=\"display:inline-block;padding:12px 18px;background:#1faa48;color:#fff;font-weight:bold;border-radius:8px;text-decoration:none;\">Enviar orden a Sucursal NSP por WhatsApp (1 clic)</a></p><pre>${$('Cruzar Transferencias Bancarias').item.json.waBranchMsg}</pre>` }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "gm-dispatch-carlos-03",
+      "name": "Enviar Orden Sucursal a Carlos",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [2100, 580],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1znSesPZSd4Pinq8afKxT1nfubEmuBQ5tdNvbb34RrS0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Pedidos_Pagos_Entregas",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID_Pedido": "={{ $('Cruzar Transferencias Bancarias').item.json.ID_Pedido }}",
+            "Estado_Pago": "REVISION_MANUAL"
+          },
+          "matchingColumns": [
+            "ID_Pedido"
+          ]
+        },
+        "options": {}
+      },
+      "id": "gs-mark-manual-03",
+      "name": "Marcar Revision Manual",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1380, 920],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "carlosjumbo7@gmail.com",
+        "subject": "={{ 'REVISAR PAGO MANUAL: ' + $('Cruzar Transferencias Bancarias').item.json.ID_Pedido + ' ($' + Number($('Cruzar Transferencias Bancarias').item.json.Total_PVP).toFixed(2) + ')' }}",
+        "emailType": "html",
+        "message": "={{ `<h3>Comprobante sin correo bancario coincidente (>20 min)</h3><p><b>Orden:</b> ${$('Cruzar Transferencias Bancarias').item.json.ID_Pedido}<br><b>Cliente:</b> ${$('Cruzar Transferencias Bancarias').item.json.Cliente} (${$('Cruzar Transferencias Bancarias').item.json.WhatsApp})<br><b>Banco reportado:</b> ${$('Cruzar Transferencias Bancarias').item.json.Banco_Cliente}<br><b>Comprobante reportado:</b> ${$('Cruzar Transferencias Bancarias').item.json.Num_Comprobante}<br><b>Total PVP:</b> $${Number($('Cruzar Transferencias Bancarias').item.json.Total_PVP).toFixed(2)}</p><p>Verifica manualmente tu banca en línea antes de aprobar o enviar a sucursal.</p>` }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "gm-alert-manual-03",
+      "name": "Alertar Revision Manual a Carlos",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1640, 920],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail Carlos"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook Comprobante": {
+      "main": [
+        [
+          {
+            "node": "Validar Comprobante",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar Comprobante": {
+      "main": [
+        [
+          {
+            "node": "Actualizar Comprobante en Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder 400 Comprobante",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizar Comprobante en Sheet": {
+      "main": [
+        [
+          {
+            "node": "Responder 200 Comprobante",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder 502 Comprobante",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cada 5 Minutos": {
+      "main": [
+        [
+          {
+            "node": "Buscar Correos Bancos Ecuador",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar Correos Bancos Ecuador": {
+      "main": [
+        [
+          {
+            "node": "Leer Pedidos Activos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer Pedidos Activos": {
+      "main": [
+        [
+          {
+            "node": "Cruzar Transferencias Bancarias",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cruzar Transferencias Bancarias": {
+      "main": [
+        [
+          {
+            "node": "Es Pago Verificado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Es Pago Verificado?": {
+      "main": [
+        [
+          {
+            "node": "Marcar Pedido Verificado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Marcar Revision Manual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcar Pedido Verificado": {
+      "main": [
+        [
+          {
+            "node": "Registrar en Seguimiento_CLV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar en Seguimiento_CLV": {
+      "main": [
+        [
+          {
+            "node": "Confirmar Pago al Cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmar Pago al Cliente": {
+      "main": [
+        [
+          {
+            "node": "Enviar Orden Sucursal a Carlos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Marcar Revision Manual": {
+      "main": [
+        [
+          {
+            "node": "Alertar Revision Manual a Carlos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "America/Guayaquil",
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "nsp-ecuador"
+    }
+  ]
+}

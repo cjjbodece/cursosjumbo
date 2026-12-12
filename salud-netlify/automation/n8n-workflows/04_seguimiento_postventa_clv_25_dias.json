@@ -1,0 +1,291 @@
+{
+  "name": "NSP 04 - Seguimiento Postventa CLV (1-7-15-25 Dias)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### Ciclo de Recompra CLV (1 - 7 - 15 - 25 días)\nSe ejecuta cada día a las **09:00 (America/Guayaquil)**.\nSolo envía seguimientos a pedidos marcados en `Pedidos_Pagos_Entregas` con `Estado_Sucursal = ENTREGADO` y `Fecha_Entrega` en formato `YYYY-MM-DD`.",
+        "height": 160,
+        "width": 520,
+        "color": 4
+      },
+      "id": "note-clv-04",
+      "name": "Nota - Seguimiento CLV",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [160, 40]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "sched-daily-04",
+      "name": "Diario 09h00 Ecuador",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [160, 300]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "1znSesPZSd4Pinq8afKxT1nfubEmuBQ5tdNvbb34RrS0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Pedidos_Pagos_Entregas",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "gs-read-delivered-04",
+      "name": "Leer Pedidos Entregados",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [400, 300],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "1znSesPZSd4Pinq8afKxT1nfubEmuBQ5tdNvbb34RrS0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Seguimiento_CLV",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "gs-read-clv-04",
+      "name": "Leer Seguimiento CLV",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [640, 300],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const orders = $('Leer Pedidos Entregados').all().map((i) => i.json).filter((o) => o && o.ID_Pedido);\nconst clvRows = $('Leer Seguimiento CLV').all().map((i) => i.json).filter((r) => r && r.ID_Pedido);\n\nconst clvByOrder = new Map(clvRows.map((r) => [String(r.ID_Pedido).trim(), r]));\nconst today = DateTime.now().setZone('America/Guayaquil').startOf('day');\nconst outputs = [];\n\nfor (const order of orders) {\n  if (String(order.Estado_Sucursal || '').trim() !== 'ENTREGADO') continue;\n  const rawDate = String(order.Fecha_Entrega || '').trim();\n  if (!rawDate) continue;\n\n  const deliveryDt = DateTime.fromISO(rawDate, { zone: 'America/Guayaquil' }).startOf('day');\n  if (!deliveryDt.isValid) continue;\n\n  const diffDays = Math.floor(today.diff(deliveryDt, 'days').days);\n  const clv = clvByOrder.get(String(order.ID_Pedido).trim()) || {};\n  if (String(clv.Estado_CLV || '') === 'COMPLETADO') continue;\n\n  let milestone = null;\n  let fieldToUpdate = null;\n  let subject = '';\n  let htmlBody = '';\n  let nextStatus = 'ACTIVO';\n\n  if (diffDays >= 25 && String(clv.Dia_25_Recompra || '') !== 'ENVIADO') {\n    milestone = 'DIA_25';\n    fieldToUpdate = 'Dia_25_Recompra';\n    nextStatus = 'COMPLETADO';\n    subject = `${order.Cliente}, asegura tu reposición Nature's Sunshine del mes`;\n    htmlBody = `<p>Hola <b>${order.Cliente}</b>,</p><p>Estás llegando al día 25 de tu programa <b>${order.Detalle_SKUs}</b>. Para mantener la continuidad sin interrupciones, puedes pedir tu reposición en 1 clic:</p><p><a href=\"https://salud.carlosjumboia.com\" style=\"display:inline-block;padding:10px 16px;background:#f4a91b;color:#14301d;font-weight:bold;border-radius:8px;text-decoration:none;\">Repetir pedido en salud.carlosjumboia.com</a></p><p>O si prefieres tarjeta directa en tienda oficial NSP: <a href=\"https://ec.naturessunshinelatam.com/ecommerce/70745892\">Tienda Oficial NSP (Cód. 70745892)</a>.</p>`;\n  } else if (diffDays >= 15 && String(clv.Dia_15_Tip || '') !== 'ENVIADO') {\n    milestone = 'DIA_15';\n    fieldToUpdate = 'Dia_15_Tip';\n    subject = `Mitad de mes con Nature's Sunshine · Tip de bienestar`;\n    htmlBody = `<p>Hola <b>${order.Cliente}</b>,</p><p>Ya vas por la mitad de tu primer mes con <b>${order.Detalle_SKUs}</b>. Recuerda que los hábitos constantes por 30 a 60 días junto con buena hidratación marcan la diferencia.</p><p>¿Cómo te has sentido hasta hoy? Respóndeme por <a href=\"https://wa.me/593989951503\">WhatsApp</a> para ajustar tu rutina.</p>`;\n  } else if (diffDays >= 7 && String(clv.Dia_7_Chequeo || '') !== 'ENVIADO') {\n    milestone = 'DIA_7';\n    fieldToUpdate = 'Dia_7_Chequeo';\n    subject = `¿Cómo va tu primera semana con Nature's Sunshine?`;\n    htmlBody = `<p>Hola <b>${order.Cliente}</b>,</p><p>Soy Carlos Jumbo. Quería saber cómo te has sentido durante tu primera semana tomando <b>${order.Detalle_SKUs}</b>. Si tienes dudas sobre horarios o combinaciones, escríbeme directo al <a href=\"https://wa.me/593989951503\">+593 98 995 1503</a>.</p>`;\n  } else if (diffDays >= 1 && String(clv.Dia_1_Guia || '') !== 'ENVIADO') {\n    milestone = 'DIA_1';\n    fieldToUpdate = 'Dia_1_Guia';\n    subject = `Guía de uso inicial · Pedido ${order.ID_Pedido} NSP Ecuador`;\n    htmlBody = `<p>Hola <b>${order.Cliente}</b>,</p><p>Confirmamos que recibiste tu pedido <b>${order.ID_Pedido}</b> (${order.Detalle_SKUs}).</p><p><b>Recomendaciones generales de uso:</b><br>- Clorofila Líquida: diluir 5 ml (1 cucharadita) en un vaso de agua 2 veces al día.<br>- Cápsulas o tabletas: acompañar con abundante agua junto a las comidas principales.</p><p style=\"font-size:12px;color:#666;\">Apoyo nutricional funcional; sigue siempre las indicaciones del envase y de tu profesional de salud.</p>`;\n  }\n\n  if (milestone) {\n    outputs.push({\n      json: {\n        ID_Pedido: order.ID_Pedido,\n        Cliente: order.Cliente,\n        Email: String(order.Email || '').trim(),\n        WhatsApp: order.WhatsApp,\n        Fecha_Entrega: rawDate,\n        milestone,\n        fieldToUpdate,\n        nextStatus,\n        subject,\n        htmlBody\n      }\n    });\n  }\n}\n\nreturn outputs;"
+      },
+      "id": "code-clv-04",
+      "name": "Evaluar Hitos 1-7-15-25 Dias",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [880, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c-clv-email",
+              "leftValue": "={{ String($json.Email || '').includes('@') }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-clv-email-04",
+      "name": "Tiene Email Valido?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1120, 300]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $('Evaluar Hitos 1-7-15-25 Dias').item.json.Email }}",
+        "subject": "={{ $('Evaluar Hitos 1-7-15-25 Dias').item.json.subject }}",
+        "emailType": "html",
+        "message": "={{ $('Evaluar Hitos 1-7-15-25 Dias').item.json.htmlBody }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "gm-send-clv-04",
+      "name": "Enviar Seguimiento Cliente",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1380, 220],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "",
+          "name": "Gmail Carlos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1znSesPZSd4Pinq8afKxT1nfubEmuBQ5tdNvbb34RrS0",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Seguimiento_CLV",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID_Pedido": "={{ $('Evaluar Hitos 1-7-15-25 Dias').item.json.ID_Pedido }}",
+            "Fecha_Entrega": "={{ $('Evaluar Hitos 1-7-15-25 Dias').item.json.Fecha_Entrega }}",
+            "Dia_1_Guia": "={{ $('Evaluar Hitos 1-7-15-25 Dias').item.json.fieldToUpdate === 'Dia_1_Guia' ? 'ENVIADO' : undefined }}",
+            "Dia_7_Chequeo": "={{ $('Evaluar Hitos 1-7-15-25 Dias').item.json.fieldToUpdate === 'Dia_7_Chequeo' ? 'ENVIADO' : undefined }}",
+            "Dia_15_Tip": "={{ $('Evaluar Hitos 1-7-15-25 Dias').item.json.fieldToUpdate === 'Dia_15_Tip' ? 'ENVIADO' : undefined }}",
+            "Dia_25_Recompra": "={{ $('Evaluar Hitos 1-7-15-25 Dias').item.json.fieldToUpdate === 'Dia_25_Recompra' ? 'ENVIADO' : undefined }}",
+            "Estado_CLV": "={{ $('Evaluar Hitos 1-7-15-25 Dias').item.json.nextStatus }}"
+          },
+          "matchingColumns": [
+            "ID_Pedido"
+          ]
+        },
+        "options": {}
+      },
+      "id": "gs-update-clv-04",
+      "name": "Actualizar Hito en Seguimiento_CLV",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1640, 220],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets Carlos"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Diario 09h00 Ecuador": {
+      "main": [
+        [
+          {
+            "node": "Leer Pedidos Entregados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer Pedidos Entregados": {
+      "main": [
+        [
+          {
+            "node": "Leer Seguimiento CLV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer Seguimiento CLV": {
+      "main": [
+        [
+          {
+            "node": "Evaluar Hitos 1-7-15-25 Dias",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluar Hitos 1-7-15-25 Dias": {
+      "main": [
+        [
+          {
+            "node": "Tiene Email Valido?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tiene Email Valido?": {
+      "main": [
+        [
+          {
+            "node": "Enviar Seguimiento Cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar Seguimiento Cliente": {
+      "main": [
+        [
+          {
+            "node": "Actualizar Hito en Seguimiento_CLV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "America/Guayaquil",
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "nsp-ecuador"
+    }
+  ]
+}
