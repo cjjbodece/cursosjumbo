@@ -267,7 +267,7 @@ overlay.addEventListener("click", closeDrawer);
 $("#btn-checkout").addEventListener("click", () => {
   const items = cartEntries();
   if (!items.length) { toast("Tu carrito está vacío 🌱"); return; }
-  let msg = `¡Hola ${CONSULTANT_NAME}! 👋 Quiero hacer este pedido desde ${SITE_URL}:\n\n`;
+  let msg = `Hola Carlos, quiero hacer este pedido:\n\n`;
   let total = 0;
   items.forEach(({ p, qty }) => {
     if (p.price != null) {
@@ -277,8 +277,8 @@ $("#btn-checkout").addEventListener("click", () => {
       msg += `▪ ${qty} × ${p.name} — (consultar precio)\n`;
     }
   });
-  if (total > 0) msg += `\n*Total estimado: ${money(total)}*\n`;
-  msg += `\nQuedo atento(a) para coordinar pago y entrega. ¡Gracias! 🌿`;
+  if (total > 0) msg += `\n*Total: ${money(total)}*\n`;
+  msg += `\nMi nombre es: \nEstoy en (ciudad): `;
   open(waLink(msg), "_blank");
 });
 
