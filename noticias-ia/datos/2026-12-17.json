@@ -1,0 +1,62 @@
+{
+  "fecha": "2026-12-17",
+  "titulo": "Google presenta Gemini Titanium, una IA que halló más de 100 fallas críticas en 48 horas",
+  "resumen": "Google lanza un modelo de ciberseguridad de acceso restringido, Anthropic ya tiene ocho agentes de IA por cada empleado y una red rusa usó IA para captar trabajadores en países como Ecuador.",
+  "noticias": [
+    {
+      "titular": "Gemini Titanium: la IA de Google para encontrar y reparar fallas de seguridad",
+      "texto": "Google DeepMind presentó un modelo especializado en ciberseguridad que, según la empresa, permitió a cinco investigadores hallar más de 100 vulnerabilidades críticas desconocidas en 48 horas. No llegará al público: solo un grupo pequeño de socios de infraestructura crítica tendrá acceso directo y el resto de empresas lo usará a través de productos como Wiz.",
+      "importa": "Las fallas se van a encontrar y explotar más rápido, así que mantener actualizados los equipos y sistemas de la oficina se vuelve todavía más urgente.",
+      "fuente": "VentureBeat",
+      "url": "https://venturebeat.com/security/google-unveils-gemini-titanium-a-cybersecurity-ai-model-that-found-more-than-100-critical-vulnerabilities-in-48-hours",
+      "etiqueta": "Google · Ciberseguridad",
+      "marca": "Gemini Titanium"
+    },
+    {
+      "titular": "En Anthropic ya hay unos 43.000 agentes de IA frente a 5.300 empleados",
+      "texto": "Un informe del Anthropic Institute dice que en octubre corrían a la vez unos 43.000 agentes en su plataforma interna más usada, ocho por cada persona. Las tareas largas, de una semana de trabajo humano o más, pasaron del 4 % al 70 % del trabajo de los agentes entre marzo y octubre.",
+      "importa": "Es una muestra de cómo podría organizarse el trabajo de oficina: personas que supervisan equipos de agentes en lugar de hacer cada tarea a mano.",
+      "fuente": "Anthropic",
+      "url": "https://www.anthropic.com/institute/scaling-agents",
+      "etiqueta": "Anthropic · Agentes",
+      "marca": "43.000 agentes"
+    },
+    {
+      "titular": "Anthropic, OpenAI y Meta desarman una red rusa que captaba trabajadores, también en Ecuador",
+      "texto": "Una empresa de software de Moscú ofrecía empleos de chofer, plomero o técnico en Rusia, pero los registros indican que los reclutas iban al frente de guerra. Usaba IA para tareas administrativas desde al menos 12 cuentas, que Anthropic fue bloqueando, y cita a Ecuador entre los países donde buscó personas.",
+      "importa": "Las ofertas de trabajo en el exterior con pagos altos y viaje rápido pueden ser una trampa; conviene verificarlas antes de compartir datos o viajar.",
+      "fuente": "Anthropic",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "etiqueta": "Seguridad · Latinoamérica"
+    },
+    {
+      "titular": "Las industrias más expuestas a la IA en EE.UU. elevan su productividad, pero no los salarios",
+      "texto": "El índice económico de diciembre de Anthropic encuentra que la productividad crece unos 6 puntos más por año en el cuarto de industrias más expuestas a la IA, como finanzas y tecnología. Por ahora no ve efectos claros en desempleo ni en sueldos, y aclara que la IA no explica toda la diferencia.",
+      "importa": "Las áreas de finanzas, datos y análisis son las primeras en ganar eficiencia con IA; aprender estas herramientas ya marca diferencia en el trabajo.",
+      "fuente": "Anthropic",
+      "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+      "etiqueta": "Economía · Trabajo"
+    },
+    {
+      "titular": "Google pagará US$1.000 millones y dejará apagar la IA en las búsquedas de los colegios",
+      "texto": "En un acuerdo con la FTC de EE.UU., Google permitirá que escuelas y padres usen el buscador sin AI Overview, AI Mode ni Lens en cuentas de estudiantes. La FTC le acusaba de activar Gemini en cuentas de menores sin permiso de los padres.",
+      "importa": "Es la multa más alta que ha logrado la FTC por la ley de privacidad infantil de EE.UU., y marca el límite: los padres y los colegios deben poder decidir cuánta IA usan los niños.",
+      "fuente": "SiliconANGLE",
+      "url": "https://siliconangle.com/2026/12/16/google-settles-with-ftc-for-1b-allowing-students-to-turn-off-ai-mode-in-schools/",
+      "etiqueta": "Regulación · Educación"
+    },
+    {
+      "titular": "Gemini para Mac ya maneja apps y archivos gratis, por ahora en cuatro países",
+      "texto": "Google liberó sin costo el «uso de computadora» de Gemini en Mac para cuentas personales en EE.UU., India, Japón y Corea, en inglés. Trabaja en una pantalla virtual aparte, tú eliges qué apps puede usar y pide confirmación antes de acciones sensibles.",
+      "importa": "Los agentes que llenan formularios o pasan datos de un PDF a la web dejan de ser exclusivos de planes pagados; es probable que lleguen a más países.",
+      "fuente": "Google (notas de versión de Gemini)",
+      "url": "https://gemini.google/release-notes/",
+      "etiqueta": "Google · Gemini"
+    }
+  ],
+  "destacadas": 2,
+  "util": [
+    "Revisa hoy que Windows, el navegador y Office estén actualizados en tu equipo: con modelos como Gemini Titanium las fallas se descubren y se explotan más rápido.",
+    "Si alguien te comparte una oferta de trabajo en el exterior con pago alto y viaje inmediato, busca el nombre de la empresa y confirma el empleo por canales oficiales antes de enviar documentos."
+  ]
+}
