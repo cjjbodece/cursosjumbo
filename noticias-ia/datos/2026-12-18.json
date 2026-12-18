@@ -1,0 +1,62 @@
+{
+  "fecha": "2026-12-18",
+  "titulo": "Google estrena voces de IA que te escuchan mientras hablan, y Meta lanza videos de 30 segundos",
+  "resumen": "Google presenta Gemini Live 1 y Live Duplex 1, Meta lanza Muse Video 2 e Image 2, Adobe permite apagar la IA generativa en Photoshop y un ataque con IA alcanza al Departamento de Justicia de EE.UU.",
+  "noticias": [
+    {
+      "titular": "Gemini Live 1 y Live Duplex 1: la voz de Google que te escucha mientras habla",
+      "texto": "Google lanzó dos modelos de voz. Live 1 maneja más de 70 idiomas y ya llega a la app de Gemini en el celular; Live Duplex 1 puede oír y ver mientras responde, para que lo interrumpas o le muestres algo en plena conversación, aunque por ahora está pensado sobre todo para inglés.",
+      "importa": "Las conversaciones por voz con la IA se vuelven más naturales, útiles para dictar, consultar o practicar idiomas sin escribir.",
+      "fuente": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "etiqueta": "Google · Voz",
+      "marca": "Gemini Live Duplex 1"
+    },
+    {
+      "titular": "Meta lanza Muse Video 2: clips de hasta 30 segundos con audio",
+      "texto": "El nuevo modelo crea videos de varias escenas con sonido sincronizado, alarga clips existentes y permite corregir un momento puntual. Muse Image 2 mejora la creación y edición de imágenes dentro de Meta AI, WhatsApp, Messenger e Instagram.",
+      "importa": "Hacer piezas cortas para redes o cursos será más rápido, pero también conviene dudar más de los videos que circulan.",
+      "fuente": "Meta",
+      "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+      "etiqueta": "Meta · Video",
+      "marca": "Muse Video 2"
+    },
+    {
+      "titular": "Photoshop y Lightroom ya permiten apagar la IA generativa",
+      "texto": "Adobe agregó una casilla en Preferencias para desactivar funciones como Relleno generativo, sin perder herramientas como Seleccionar sujeto. Llega en Photoshop 28.1 y Lightroom 10.1; Illustrator e InDesign la tendrán en enero.",
+      "importa": "Quien necesita fotos sin alteraciones generadas, como en informes o constataciones, puede trabajar con más tranquilidad.",
+      "fuente": "Adobe",
+      "url": "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+      "etiqueta": "Adobe · Control"
+    },
+    {
+      "titular": "Un ataque apoyado en IA alcanza un sistema del Departamento de Justicia de EE.UU.",
+      "texto": "Los atacantes aprovecharon una falla grave de los servidores web IIS de Microsoft, corregida el 8 de diciembre, en el sistema de alertas para empleados federales. Según la firma Gambit Security, una herramienta con IA automatizó gran parte del reconocimiento previo; el servicio fue desconectado y el Departamento aún investiga el impacto.",
+      "importa": "Los parches de seguridad ya no pueden esperar semanas: las herramientas con IA explotan las fallas en días.",
+      "fuente": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+      "etiqueta": "Ciberseguridad"
+    },
+    {
+      "titular": "Menos sitios web bloquean a los agentes de ChatGPT",
+      "texto": "OpenAI dice que el bloqueo a sus agentes bajó a menos de la mitad entre los 1.000 sitios más visitados durante noviembre, aunque no publicó las cifras. Amazon, eBay y United Airlines siguen sin permitirlos, y la empresa trabaja con Shopify en compras con aprobación del usuario.",
+      "importa": "Los agentes que hacen trámites y compras por ti van ganando terreno, pero muchos sitios grandes aún les cierran la puerta.",
+      "fuente": "The Next Web",
+      "url": "https://thenextweb.com/news/openai-chatgpt-agents-website-bot-blocking-halved",
+      "etiqueta": "OpenAI · Agentes"
+    },
+    {
+      "titular": "Exinvestigadores de OpenAI y Anthropic declaran que la seguridad cedió ante la competencia",
+      "texto": "Cuatro exempleados presentaron declaraciones juradas en la demanda de cuatro estados de EE.UU. contra empresas de IA, entre ellas OpenAI y Anthropic. Una de ellas afirma que OpenAI presionó para acortar las pruebas externas antes de lanzar modelos; Anthropic dice que apoya una supervisión fuerte del gobierno pero no la demanda, y OpenAI no respondió.",
+      "importa": "El debate sobre quién revisa la seguridad de los modelos antes de lanzarlos pasa ahora por los tribunales.",
+      "fuente": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
+      "etiqueta": "Regulación · Seguridad"
+    }
+  ],
+  "destacadas": 2,
+  "util": [
+    "Si tu equipo usa servidores web IIS, confirma con sistemas que el parche de Microsoft del 8 de diciembre ya esté instalado.",
+    "Abre la app de Gemini en el celular y prueba Live para dictar una lista de pendientes o practicar una presentación en voz alta."
+  ]
+}
