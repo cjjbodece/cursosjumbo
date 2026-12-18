@@ -1,0 +1,62 @@
+{
+  "fecha": "2026-12-18",
+  "titulo": "Claude propone cientos de hallazgos en biología y Anthropic paga por comprobarlos",
+  "resumen": "Anthropic abre un catálogo de hipótesis científicas creadas por Claude, el dictado por voz llega a Claude en la computadora y se ataca una falla máxima de SAP que conviene parchar ya.",
+  "noticias": [
+    {
+      "titular": "Claude Conjectures: hipótesis de biología creadas por IA, abiertas a laboratorios",
+      "texto": "Equipos de agentes Claude revisaron datos públicos de genes y proteínas y dejaron cientos de hipótesis con buena evidencia, pero sin confirmar en laboratorio. Anthropic destinará hasta US$100 millones: cada proyecto aprobado recibe US$120.000 y US$100.000 en créditos de Claude.",
+      "importa": "La IA ya no solo resume ciencia: propone ideas nuevas que luego deben probar humanos, y algunas resultarán falsas.",
+      "fuente": "Anthropic",
+      "url": "https://www.anthropic.com/conjectures",
+      "etiqueta": "Anthropic · Ciencia",
+      "marca": "Claude Conjectures"
+    },
+    {
+      "titular": "Claude Quick Write: dicta y Claude redacta en tu computadora",
+      "texto": "Nueva función beta para Windows, Mac y Linux: hablas lo que quieres decir y Claude arma el texto con el tono adecuado, por ejemplo la respuesta a un correo. El dictado funciona en 60 idiomas y está incluso en el plan gratuito; en el celular llega una traducción en vivo para conversar entre dos personas (beta, planes pagados).",
+      "importa": "Responder correos y mensajes hablando puede ahorrar bastante tiempo de escritura en la oficina.",
+      "fuente": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+      "etiqueta": "Anthropic · Productividad",
+      "marca": "Quick Write"
+    },
+    {
+      "titular": "Atacan una falla máxima (10/10) de SAP NetWeaver",
+      "texto": "La vulnerabilidad CVE-2026-120017 permite entrar a sistemas SAP ABAP como cualquier usuario, incluso administradores, sin contraseña. SAP la corrigió en noviembre y la agencia de ciberseguridad de EE.UU. (CISA) confirmó que ya se explota.",
+      "importa": "Si tu empresa usa SAP con inicio de sesión SAML, conviene confirmar hoy con TI que el parche de noviembre está instalado.",
+      "fuente": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
+      "etiqueta": "SAP · Seguridad"
+    },
+    {
+      "titular": "Agentes de IA descargaron paquetes «trampa» más de 200.000 veces",
+      "texto": "Bloom Security registró nombres de paquetes abandonados que todavía usaban las «skills» de agentes de IA y vio más de 200.000 descargas en 48 horas, incluso en grandes empresas. Los paquetes eran inofensivos, pero un atacante podría haber colado código malicioso.",
+      "importa": "Antes de instalar skills o complementos para agentes, revisa de dónde vienen y prefiere fuentes oficiales.",
+      "fuente": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+      "etiqueta": "Agentes · Seguridad"
+    },
+    {
+      "titular": "Mistral lanza Mistral 5 Flash y Nano, modelos abiertos hechos con Nvidia",
+      "texto": "La empresa francesa publicó dos modelos de pesos abiertos: Nano funciona con una sola GPU y apunta a análisis masivo de documentos; Flash, de 422.000 millones de parámetros, a finanzas, programación y ciberdefensa.",
+      "importa": "Más modelos abiertos permiten a empresas usar IA en sus propios servidores, sin enviar datos sensibles a terceros.",
+      "fuente": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+      "etiqueta": "Mistral · Modelos abiertos"
+    },
+    {
+      "titular": "OpenAI: 1.200 millones de personas usan sus productos cada semana",
+      "texto": "En su primer informe como empresa de beneficio público, OpenAI dice que llega a 180 países, que más del 90 % de sus usuarios semanales no paga y que más de la mitad de los adultos con planes individuales usa ChatGPT sobre todo en un idioma distinto del inglés.",
+      "importa": "El español y otros idiomas ya pesan tanto como el inglés, lo que empuja a mejorar la IA para nuestra región.",
+      "fuente": "OpenAI",
+      "url": "https://openai.com/index/pbc-impact-report-2026/",
+      "etiqueta": "OpenAI · Informe"
+    }
+  ],
+  "destacadas": 2,
+  "util": [
+    "Si usas Claude en la computadora, actualiza la app y prueba dictar la respuesta a un correo: «Dile que el jueves está bien, pero si podemos a las 2». Luego pídele que lo acorte o lo haga más formal.",
+    "Si tu empresa trabaja con SAP, envía hoy a TI esta pregunta: «¿Ya aplicamos el parche de noviembre para la falla CVE-2026-120017 de NetWeaver?»."
+  ]
+}
