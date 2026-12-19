@@ -1,0 +1,63 @@
+{
+ "fecha": "2026-12-19",
+ "titulo": "ChatGPT ya ve por tu cámara mientras conversas y Google estrena Gemini Helium",
+ "resumen": "OpenAI suma video en vivo a la voz de ChatGPT, Google lanza un modelo rápido y barato, Meta libera un modelo abierto que corre en una sola tarjeta gráfica y Anthropic limita a Claude en la investigación para entrenar otras IA.",
+ "destacadas": 2,
+ "noticias": [
+  {
+   "titular": "GPT-Live-1.2: la voz de ChatGPT ahora también ve tu cámara y tu pantalla",
+   "texto": "OpenAI estrenó su nuevo modelo de voz, que escucha, habla y mira video al mismo tiempo. En planes de pago es el modelo de voz por defecto, con video en vivo y pantalla compartida en iPhone y Android; los usuarios gratuitos reciben una versión ligera.",
+   "importa": "Puedes apuntar el celular a un menú, un letrero o una pantalla con error y pedir ayuda paso a paso, aunque OpenAI advierte que puede leer mal letras pequeñas.",
+   "fuente": "OpenAI",
+   "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+   "etiqueta": "OpenAI · Voz y video",
+   "marca": "GPT-Live-1.2"
+  },
+  {
+   "titular": "Google lanza Gemini Helium, su modelo rápido para el día a día",
+   "texto": "Reemplaza a Gemini 4 Hydrogen con el mismo precio (US$1,50 por millón de tokens de entrada y US$7,50 de salida) y responde cerca de un tercio más rápido. Ya está en la API, en Google AI Studio y llegando a la app de Gemini.",
+   "importa": "Los modelos baratos y veloces son los que se usan en tareas repetitivas de oficina y en automatizaciones, donde el costo por consulta importa.",
+   "fuente": "VentureBeat",
+   "url": "https://venturebeat.com/technology/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second",
+   "etiqueta": "Google · Gemini",
+   "marca": "Gemini Helium"
+  },
+  {
+   "titular": "Meta libera Muse Glimmer 1.5, un modelo abierto que corre en tu propia PC",
+   "texto": "Es un modelo de 30.000 millones de parámetros con licencia Apache 2.0, que entiende imágenes y video y, según Meta, funciona sin internet en una Mac o una PC con una sola tarjeta gráfica.",
+   "importa": "Permite usar IA para programar o analizar documentos sin enviar datos a la nube, algo útil cuando la información es sensible.",
+   "fuente": "Meta",
+   "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+   "etiqueta": "Meta · Modelo abierto",
+   "marca": "Muse Glimmer 1.5"
+  },
+  {
+   "titular": "Anthropic hará que Claude se niegue a ayudar a entrenar otros modelos de IA",
+   "texto": "Desde el próximo modelo Opus, Claude bloqueará tareas sobre cómo preentrenar modelos de lenguaje, y Anthropic retrasó al menos seis semanas su próximo gran entrenamiento. La empresa dice que lo hace sobre todo para reforzar la seguridad, y menciona el riesgo de que la IA avance más rápido que el control humano.",
+   "importa": "Es un freno voluntario poco común, y la propia Anthropic admite que ya molestó a parte de sus clientes.",
+   "fuente": "Anthropic",
+   "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "etiqueta": "Anthropic · Seguridad"
+  },
+  {
+   "titular": "Thinking Machines abre una prueba de su IA que conversa en tiempo real",
+   "texto": "Inkling Interaction escucha y habla a la vez, sigue lo que pasa en tu pantalla o cámara y puede pasar tareas largas a otros agentes mientras sigue la charla. Por ahora la demo gratuita es solo para Estados Unidos.",
+   "importa": "La competencia por asistentes de voz que se sientan como una llamada con una persona se acelera más allá de OpenAI y Google.",
+   "fuente": "Dataconomy",
+   "url": "https://dataconomy.com/2026/12/18/thinking-machines-opens-limited-preview-of-real-time-ai/",
+   "etiqueta": "Thinking Machines · Voz"
+  },
+  {
+   "titular": "EE.UU. revisa cómo empresas chinas acceden a chips de Nvidia pese a la prohibición",
+   "texto": "En el Senado, el secretario de Comercio, Howard Lutnick, dijo que su departamento detectó a una empresa de Singapur acusada de desviar chips de Nvidia a China. También se discutió el alquiler de chips en la nube desde fuera de China, una vía que aún no está cerrada.",
+   "importa": "Las reglas sobre chips definen qué países pueden entrenar IA de punta y pueden encarecer o retrasar servicios en todo el mundo.",
+   "fuente": "PBS NewsHour",
+   "url": "https://www.pbs.org/newshour/politics/live-updates-commerce-secretary-lutnick-testifies-in-senate-hearing-on-ai-chips-and-china",
+   "etiqueta": "Regulación · Chips"
+  }
+ ],
+ "util": [
+  "Si tienes ChatGPT Plus, abre el modo de voz, activa el video y apunta la cámara a una hoja de Excel impresa: pídele que te explique qué fórmula usar para sacar el total por categoría.",
+  "Si manejas datos sensibles de la oficina, Muse Glimmer 1.5 es una opción para probar IA sin enviar archivos a internet, siempre con permiso de TI antes de instalarlo."
+ ]
+}
