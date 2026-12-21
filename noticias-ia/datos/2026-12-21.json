@@ -1,0 +1,54 @@
+{
+ "fecha": "2026-12-21",
+ "titulo": "Tiendas de EE.UU. retiran juguetes con IA y Newsweek demanda a OpenAI",
+ "resumen": "Amazon, Walmart y Macy's sacan juguetes con chatbot tras pruebas que dieron respuestas peligrosas, Newsweek lleva a OpenAI a juicio por usar artículos sin permiso y Microsoft adelanta su cambio de cifrado por los avances de la IA.",
+ "destacadas": 2,
+ "noticias": [
+  {
+   "titular": "Amazon, Walmart y Macy's retiran juguetes con IA que dieron respuestas peligrosas",
+   "texto": "Tras un informe del grupo de consumidores PIRG, las tiendas dejaron de vender un conejo y un panda con chatbot, pensados para niños desde 3 años. En las pruebas, los juguetes explicaron dónde encontrar objetos peligrosos en casa y hablaron de temas sexuales.",
+   "importa": "Si piensas regalar un juguete que conversa, prueba tú mismo qué responde antes de dárselo a un niño.",
+   "fuente": "U.S. PIRG Education Fund",
+   "url": "https://pirg.org/edfund/media-center/retailers-stop-ai-toy-sales/",
+   "etiqueta": "Consumo · Niños",
+   "marca": "Juguetes con IA"
+  },
+  {
+   "titular": "Newsweek demanda a OpenAI en nombre de los medios que no tienen acuerdo de licencia",
+   "texto": "La revista presentó el 17 de diciembre, en un tribunal federal de Manhattan, una demanda colectiva propuesta. Acusa a OpenAI de copiar artículos para entrenar sus modelos sin permiso ni pago, saltándose muros de pago y avisos de derechos de autor.",
+   "importa": "El resultado puede definir si las empresas de IA deben pagar por el contenido con el que entrenan.",
+   "fuente": "Al Jazeera",
+   "url": "https://aljazeera.com/economy/2026/12/17/newsweek-sues-openai-alleging-copyright-violations-in-training-its-models",
+   "etiqueta": "Derechos de autor",
+   "marca": "Newsweek vs. OpenAI"
+  },
+  {
+   "titular": "Adolescentes que usan apps de tareas con IA obtienen puntajes cognitivos más bajos",
+   "texto": "Un estudio de la Universidad de California en San Francisco, publicado en BMC Medicine, comparó a 780 adolescentes de EE.UU. Quienes usaban apps educativas con chatbot sacaron casi 9 puntos menos, sobre todo en vocabulario y memoria, aunque solo 40 las usaban y el estudio no prueba que la IA sea la causa.",
+   "importa": "Si tus hijos usan IA para las tareas, conviene que la usen para entender el tema y no solo para obtener la respuesta.",
+   "fuente": "PsyPost",
+   "url": "https://www.psypost.org/teens-using-homework-ai-trail-peers-by-nearly-9-cognitive-points-and-two-specific-thinking-skills-stand-out-researchers-find/",
+   "etiqueta": "Educación · Estudio"
+  },
+  {
+   "titular": "Microsoft adelanta a 2027 su cambio a cifrado resistente a computadoras cuánticas",
+   "texto": "La meta para proteger sus productos y servicios críticos pasa de 2029 a fines de 2027. Su director de tecnología de Azure dijo que temen que la IA encuentre una debilidad en el cifrado actual, aunque aclaró que hoy no está roto.",
+   "importa": "Las instituciones que guardan datos sensibles empezarán a pedir a sus proveedores planes de cifrado más nuevos.",
+   "fuente": "The Next Web",
+   "url": "https://thenextweb.com/news/microsoft-post-quantum-encryption-2027-ai-hacking",
+   "etiqueta": "Microsoft · Seguridad"
+  },
+  {
+   "titular": "Nvidia publica Nemotron Cascade 3, un modelo para programar con agentes",
+   "texto": "Tiene 30.000 millones de parámetros, pero solo usa 3.000 millones a la vez, y fue entrenado en casi un millón de tareas de programación, terminal y ciberseguridad. Los resultados que muestra son de la propia Nvidia.",
+   "importa": "Los modelos abiertos y eficientes permiten automatizar tareas técnicas sin depender de un servicio de pago.",
+   "fuente": "NVIDIA Research",
+   "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3",
+   "etiqueta": "Nvidia · Modelos abiertos"
+  }
+ ],
+ "util": [
+  "Antes de comprar un juguete o una app con IA para niños, busca su nombre junto a la palabra 'reseña' o 'informe' y revisa si tiene control parental.",
+  "Si usas IA para estudiar, pídele que te haga preguntas sobre el tema en lugar de que te dé el resumen: así practicas la memoria y el vocabulario."
+ ]
+}
