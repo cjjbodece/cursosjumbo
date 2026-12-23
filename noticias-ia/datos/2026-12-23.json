@@ -1,0 +1,70 @@
+{
+ "fecha": "2026-12-23",
+ "titulo": "OpenAI presta su modelo inédito GPT-Ada a pocas empresas; Claude ya diseña piezas en 3D",
+ "resumen": "OpenAI abre Voyager, un programa para que socios elegidos usen GPT-Ada antes que nadie. Claude estrena diseño 3D, Proton lanza un traductor gratuito y privado, y Nueva York exige más transparencia a la IA.",
+ "destacadas": 2,
+ "noticias": [
+  {
+   "titular": "OpenAI abre su modelo inédito GPT-Ada solo a socios elegidos",
+   "texto": "El programa Voyager da acceso anticipado a empresas como AMD, Shopify y Epic Games. OpenAI destaca sus resultados en diseño de chips y lo ubica en el nivel «crítico» de riesgo en ciberseguridad de su propia escala.",
+   "importa": "La IA más potente podría llegar primero a quien pueda negociarla y no al público general.",
+   "fuente": "Quartz",
+   "url": "https://qz.com/openai-voyager-gpt-ada-select-partners-access-122126",
+   "etiqueta": "OpenAI · Voyager",
+   "marca": "GPT-Ada"
+  },
+  {
+   "titular": "Claude 3D Builds convierte una idea, foto o boceto en un objeto 3D",
+   "texto": "Describes la pieza en el chat, la ajustas, la pruebas en una simulación y la exportas para imprimirla. Está en beta para los planes Pro, Max y Ultra, y consume más cuota que un chat normal.",
+   "importa": "Permite crear prototipos sin dominar un programa CAD, aunque toda pieza que soporte peso debe probarse en la vida real.",
+   "fuente": "Anthropic (Claude)",
+   "url": "https://claude.com/blog/claude-3d-builds",
+   "etiqueta": "Claude · Diseño 3D",
+   "marca": "Claude 3D Builds"
+  },
+  {
+   "titular": "Meta conecta a los agentes Muse para que coordinen planes entre personas",
+   "texto": "Con Muse Network, tu agente puede hablar con el de tu pareja, un amigo o un colega para comparar agendas y enviar recordatorios. Tú eliges con quién conectarte y qué compartir; Meta anuncia que también estará en WhatsApp, sin dar fecha. En América Latina, Muse debutó en México en noviembre.",
+   "importa": "Los asistentes empiezan a negociar entre ellos, así que conviene revisar bien qué datos les permites compartir.",
+   "fuente": "Meta",
+   "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+   "etiqueta": "Meta · Agentes"
+  },
+  {
+   "titular": "Proton lanza un traductor gratuito centrado en la privacidad",
+   "texto": "Proton Translate maneja 75 idiomas y acepta texto, voz, imágenes y documentos. Sin cuenta permite hasta 2.000 caracteres por traducción; con una cuenta gratuita, 5.000.",
+   "importa": "Es una alternativa a Google Translate para quien cuida la privacidad de sus textos de trabajo.",
+   "fuente": "BetaNews",
+   "url": "https://betanews.com/article/proton-launches-proton-translate/",
+   "etiqueta": "Herramientas · Traducción"
+  },
+  {
+   "titular": "Google estrena un «guardia» que revisa lo que hacen los agentes de IA",
+   "texto": "El sistema de Google DeepMind examina cada acción antes de ejecutarla y puede frenarla, por ejemplo si va a enviar datos a un sitio desconocido. Llega primero a Antigravity y a la ejecución de código en la app de Gemini.",
+   "importa": "Reduce el riesgo de delegar tareas, aunque Google reconoce que ninguna protección detiene todos los ataques.",
+   "fuente": "EconoTimes",
+   "url": "https://econotimes.com/Google-DeepMind-rolls-out-security-oversight-for-AI-agents-1788889",
+   "etiqueta": "Google · Seguridad"
+  },
+  {
+   "titular": "Nadella critica a los laboratorios de IA por los riesgos de ciberseguridad",
+   "texto": "El CEO de Microsoft pide concentrarse en la defensa y ofrecerla a precio de costo. Fortune le recuerda que Microsoft posee cerca del 24% de OpenAI y arrastra sus propias fallas de seguridad.",
+   "importa": "El costo de defenderse de ataques con IA ya preocupa a todas las empresas, no solo a las tecnológicas.",
+   "fuente": "Fortune",
+   "url": "https://fortune.com/2026/12/22/microsoft-satya-nadella-ai-cybersecurity-permanent-tax-openai",
+   "etiqueta": "Microsoft · Ciberseguridad"
+  },
+  {
+   "titular": "Nueva York exigirá explicar con qué datos se entrena la IA",
+   "texto": "La gobernadora Kathy Hochul firmó dos leyes: una pide publicar un resumen de los datos de entrenamiento y otra obliga a incluir metadatos que identifiquen el contenido hecho o editado con IA.",
+   "importa": "Junto con California, aumenta la presión para que las herramientas que usamos sean más transparentes.",
+   "fuente": "The Decoder",
+   "url": "https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on/",
+   "etiqueta": "Regulación · Nueva York"
+  }
+ ],
+ "util": [
+  "Prueba Proton Translate (translate.proton.me) con un correo de trabajo en inglés: compara el modo rápido con el cuidadoso y elige tono formal.",
+  "Si tienes Claude Pro o superior, pídele un organizador de escritorio con medidas exactas y expórtalo en STL o 3MF para imprimirlo."
+ ]
+}
