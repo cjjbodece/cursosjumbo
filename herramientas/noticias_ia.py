@@ -107,7 +107,55 @@ CTA = f"""<div class="cta">
 </div>"""
 
 
-def cabeza(titulo, descripcion, url, tipo="article"):
+def imagen_compartir(texto, sub, destino):
+    """PNG 1200x630 para la tarjeta de X, WhatsApp, etc. Devuelve False si no se puede crear."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+        fuentes = Path(__file__).resolve().parent / "fuentes"
+
+        def f(tam, nombre="Poppins-Bold.ttf"):
+            return ImageFont.truetype(str(fuentes / nombre), tam)
+
+        base = Image.new("RGB", (2, 2))
+        base.putdata([(11, 16, 38), (43, 29, 94), (24, 22, 62), (74, 45, 150)])
+        img = base.resize((1200, 630), Image.BICUBIC)
+        d = ImageDraw.Draw(img)
+        d.text((70, 58), "NOTICIAS IA", font=f(34), fill="#8fd3ff")
+        d.text((1130, 62), sub, font=f(28, "Poppins-Medium.ttf"), fill="#d5d3ee", anchor="ra")
+        for tam in range(66, 33, -4):
+            fuente, lineas = f(tam), [""]
+            for palabra in texto.split():
+                prueba = (lineas[-1] + " " + palabra).strip()
+                if lineas[-1] and d.textlength(prueba, font=fuente) > 1060:
+                    lineas.append(palabra)
+                else:
+                    lineas[-1] = prueba
+            alto = int(tam * 1.28)
+            if len(lineas) * alto <= 370:
+                break
+        y = 135 + (370 - len(lineas) * alto) // 2
+        for linea in lineas:
+            d.text((70, y), linea, font=fuente, fill="#ffffff")
+            y += alto
+        d.rectangle((70, 535, 130, 541), fill="#8fd3ff")
+        d.text((70, 555), "CursosJumbo.com", font=f(30), fill="#ffffff")
+        img.save(destino)
+        return True
+    except Exception as ex:  # sin Pillow o sin fuentes la edición se publica igual
+        print(f"AVISO: no se creó {destino.name} ({ex})")
+        return False
+
+
+def cabeza(titulo, descripcion, url, tipo="article", imagen=None):
+    img = ""
+    if imagen:
+        img = f"""
+<meta property="og:image" content="{imagen}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(titulo)}">
+<meta name="twitter:image" content="{imagen}">"""
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -121,9 +169,9 @@ def cabeza(titulo, descripcion, url, tipo="article"):
 <meta property="og:type" content="{tipo}">
 <meta property="og:locale" content="es_EC">
 <meta property="og:site_name" content="CursosJumbo.com">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="{'summary_large_image' if imagen else 'summary'}">
 <meta name="twitter:title" content="{e(titulo)}">
-<meta name="twitter:description" content="{e(descripcion)}">
+<meta name="twitter:description" content="{e(descripcion)}">{img}
 <link rel="canonical" href="{url}">
 <link rel="stylesheet" href="/noticias-ia/noticias.css">
 </head>
@@ -192,7 +240,7 @@ def tarjeta(n, destacada):
   </article>"""
 
 
-def pagina_edicion(ed, anterior, siguiente):
+def pagina_edicion(ed, anterior, siguiente, imagen=None):
     url = f"{SITIO}/noticias-ia/{ed['fecha']}/"
     titulo = f"{ed['titulo']} | Noticias IA {fecha_corta(ed['fecha'])} · CursosJumbo"
     n_dest = ed.get("destacadas", 2)
@@ -219,7 +267,7 @@ def pagina_edicion(ed, anterior, siguiente):
     pager.append('<a href="/noticias-ia/">Todas las ediciones</a>')
     if siguiente:
         pager.append(f'<a href="/noticias-ia/{siguiente}/">Edición siguiente →</a>')
-    return (cabeza(titulo, ed["resumen"], url) + NAV + f"""
+    return (cabeza(titulo, ed["resumen"], url, imagen=imagen) + NAV + f"""
 <main class="boletin">
   <header class="head">
     <span class="tag top">Noticias IA · {fecha_corta(ed['fecha'])}</span>
@@ -238,7 +286,7 @@ def pagina_edicion(ed, anterior, siguiente):
 """ + FOOTER + "\n</body>\n</html>\n")
 
 
-def pagina_indice(ediciones):
+def pagina_indice(ediciones, imagen=None):
     url = f"{SITIO}/noticias-ia/"
     desc = ("Resumen diario de las noticias más importantes de inteligencia artificial, "
             "explicado en español y en clave práctica para tu trabajo. Por CursosJumbo.com.")
@@ -257,7 +305,7 @@ def pagina_indice(ediciones):
         tarjetas = "\n".join(tarjetas)
     else:
         tarjetas = """  <div class="empty"><b>La primera edición llega mañana temprano ☕</b>Cada día, antes de las 7:00, las noticias de IA que de verdad importan, en 3 minutos.</div>"""
-    return (cabeza("Noticias de IA cada mañana | CursosJumbo", desc, url, "website") + NAV + f"""
+    return (cabeza("Noticias de IA cada mañana | CursosJumbo", desc, url, "website", imagen) + NAV + f"""
 <main class="boletin">
   <header class="head">
     <span class="tag top">Nueva edición cada mañana</span>
@@ -298,8 +346,15 @@ def main():
         destino.mkdir(exist_ok=True)
         ant = fechas[i - 1] if i > 0 else None
         sig = fechas[i + 1] if i + 1 < len(fechas) else None
-        (destino / "index.html").write_text(pagina_edicion(ed, ant, sig), encoding="utf-8")
-    (SECCION / "index.html").write_text(pagina_indice(list(reversed(ediciones))), encoding="utf-8")
+        png = destino / "compartir.png"
+        # Las imágenes existentes se conservan; borra el PNG si cambias el titular.
+        ok = png.exists() or imagen_compartir(ed["titulo"], fecha_corta(ed["fecha"]), png)
+        img = f"{SITIO}/noticias-ia/{ed['fecha']}/compartir.png" if ok else None
+        (destino / "index.html").write_text(pagina_edicion(ed, ant, sig, img), encoding="utf-8")
+    png = SECCION / "compartir.png"
+    ok = png.exists() or imagen_compartir("Las noticias de IA de cada mañana, sin humo", "Edición diaria", png)
+    img = f"{SITIO}/noticias-ia/compartir.png" if ok else None
+    (SECCION / "index.html").write_text(pagina_indice(list(reversed(ediciones)), img), encoding="utf-8")
     print(f"OK: {len(ediciones)} ediciones generadas; índice actualizado")
 
 
