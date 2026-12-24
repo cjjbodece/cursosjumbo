@@ -120,7 +120,10 @@ def imagen_compartir(texto, sub, destino):
         base.putdata([(11, 16, 38), (43, 29, 94), (24, 22, 62), (74, 45, 150)])
         img = base.resize((1200, 630), Image.BICUBIC)
         d = ImageDraw.Draw(img)
-        d.text((70, 58), "NOTICIAS IA", font=f(34), fill="#8fd3ff")
+        # La marca va arriba: X tapa la franja inferior (desde y≈520) con el título del enlace.
+        d.text((70, 58), "CursosJumbo.com", font=f(34), fill="#ffffff")
+        x = 70 + d.textlength("CursosJumbo.com", font=f(34)) + 22
+        d.text((x, 58), "· NOTICIAS IA", font=f(34), fill="#8fd3ff")
         d.text((1130, 62), sub, font=f(28, "Poppins-Medium.ttf"), fill="#d5d3ee", anchor="ra")
         for tam in range(66, 33, -4):
             fuente, lineas = f(tam), [""]
@@ -137,8 +140,6 @@ def imagen_compartir(texto, sub, destino):
         for linea in lineas:
             d.text((70, y), linea, font=fuente, fill="#ffffff")
             y += alto
-        d.rectangle((70, 535, 130, 541), fill="#8fd3ff")
-        d.text((70, 555), "CursosJumbo.com", font=f(30), fill="#ffffff")
         img.save(destino)
         return True
     except Exception as ex:  # sin Pillow o sin fuentes la edición se publica igual

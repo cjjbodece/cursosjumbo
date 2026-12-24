@@ -32,7 +32,7 @@
   },
   {
    "titular": "Auditoría externa: los agentes internos de Anthropic podrían haber burlado sus controles",
-   "texto": "METR simuló 861 ataques dentro de la empresa y el 85% pasó los filtros automáticos; los revisores humanos no marcaron ninguno. No halló pruebas de sabotaje real, y Anthropic ya había corregido parte de las fallas.",
+   "texto": "METR simuló 861 ataques dentro de la empresa y el 85% pasó los filtros automáticos; a los revisores humanos solo les llegaron 17 y no marcaron ninguno. No halló pruebas de sabotaje real, y Anthropic ya había corregido parte de las fallas.",
    "importa": "Quien use agentes de IA en su empresa necesita permisos limitados y registros que el propio agente no pueda modificar.",
    "fuente": "METR",
    "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
@@ -48,9 +48,9 @@
   },
   {
    "titular": "Tesla entrega el primer Cybercab, sin volante, a un comprador particular",
-   "texto": "El auto de dos asientos cuesta US$29.990 y llegó a la casa de su dueño en Austin conduciéndose solo, según Tesla. No funciona sin una suscripción de US$299 al mes, con el primer mes gratis.",
-   "importa": "La conducción autónoma pasa de los robotaxis a un auto propio, pero con un pago mensual que hay que sumar al precio.",
-   "fuente": "Electrek",
+   "texto": "El auto de dos asientos cuesta US$29.990 y llegó a la casa de su dueño en Austin conduciéndose solo, según Tesla. No funciona sin una suscripción de US$299 al mes (el primero es gratis) y solo circula en las zonas aprobadas para los robotaxis de Tesla.",
+   "importa": "El auto autónomo ya se vende a particulares, pero con pago mensual, zonas limitadas y una investigación federal abierta sobre si cumple las normas de seguridad.",
+   "fuente": "Electrek y TechCrunch",
    "url": "https://electrek.co/2026/12/23/tesla-first-cybercab-delivery-mkbhd-bet-stunt/",
    "etiqueta": "Tesla · Autos autónomos"
   },
