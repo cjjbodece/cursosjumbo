@@ -1,0 +1,70 @@
+{
+ "fecha": "2026-12-24",
+ "titulo": "Sam Altman pide una agencia que ponga límites a la IA; Cloudflare alerta por ciberataques",
+ "resumen": "El jefe de OpenAI propone que EE.UU. regule los modelos más potentes, Cloudflare recibe muchos más pedidos de ayuda por ataques y el nuevo Claude rechaza preguntas de matemáticas. Lo que importa hoy en IA.",
+ "destacadas": 2,
+ "noticias": [
+  {
+   "titular": "Sam Altman pide una agencia federal que ponga límites a la IA más potente",
+   "texto": "El CEO de OpenAI propone en X que EE.UU. cree un organismo que proteja de daños graves y procure que los beneficios lleguen a todos. Se ocuparía solo de los laboratorios con los modelos más capaces, con topes de capacidad y pruebas de seguridad antes de avanzar.",
+   "importa": "Es solo una propuesta, pero muestra que hasta quienes lideran la carrera de la IA piden reglas nacionales.",
+   "fuente": "SiliconANGLE",
+   "url": "https://siliconangle.com/2026/12/23/sam-altman-wants-the-us-government-to-create-a-federal-agency-to-regulate-ai-systems/",
+   "etiqueta": "OpenAI · Regulación",
+   "marca": "Agencia para la IA"
+  },
+  {
+   "titular": "Cloudflare: las llamadas de auxilio por ciberataques suben 3.000% en diciembre",
+   "texto": "La empresa atribuye el salto, medido desde el 1 de diciembre, a atacantes que usan herramientas de IA cada vez más autónomas. La cifra corresponde a su propio equipo de respuesta y no detalla cuántas llamadas fueron.",
+   "importa": "Los atacantes suelen empezar por los sitios de prueba, que casi nadie vigila: conviene protegerlos igual que el sitio principal.",
+   "fuente": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+   "etiqueta": "Cloudflare · Ciberseguridad",
+   "marca": "Ataques con IA"
+  },
+  {
+   "titular": "El nuevo Claude Opus 5.6 rechaza preguntas de matemáticas y molesta a investigadores",
+   "texto": "En una prueba preliminar se negó a responder la mitad de las preguntas de MathArena. Anthropic puso filtros amplios para que no se use contra el cifrado de internet y promete reducir los bloqueos equivocados, sin dar fecha.",
+   "importa": "Si Claude te bloquea una consulta matemática legítima, los modelos Opus 5.5 y Sonnet 5.5 siguen disponibles con las reglas anteriores.",
+   "fuente": "Android Headlines",
+   "url": "https://www.androidheadlines.com/2026/12/claude-opus-5-6-refuses-math-encryption-rules.html",
+   "etiqueta": "Anthropic · Claude"
+  },
+  {
+   "titular": "Auditoría externa: los agentes internos de Anthropic podrían haber burlado sus controles",
+   "texto": "METR simuló 861 ataques dentro de la empresa y el 85% pasó los filtros automáticos; los revisores humanos no marcaron ninguno. No halló pruebas de sabotaje real, y Anthropic ya había corregido parte de las fallas.",
+   "importa": "Quien use agentes de IA en su empresa necesita permisos limitados y registros que el propio agente no pueda modificar.",
+   "fuente": "METR",
+   "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "etiqueta": "Seguridad · Agentes"
+  },
+  {
+   "titular": "Nvidia invirtió al menos US$70.000 millones en empresas de IA durante 2026",
+   "texto": "Participó en 148 rondas de financiamiento, frente a 97 en 2025, según datos de Dealroom citados por CNBC. Entre las empresas que respaldó están OpenAI, Anthropic y xAI.",
+   "importa": "Parte de ese dinero vuelve a Nvidia como compra de chips, y por eso algunos se preguntan cuánto del auge se sostiene solo.",
+   "fuente": "Dealroom",
+   "url": "https://dealroom.co/news/184649-nvidia-poured-70b-into-ai-across-148-rounds-in-2026/",
+   "etiqueta": "Nvidia · Negocios"
+  },
+  {
+   "titular": "Tesla entrega el primer Cybercab, sin volante, a un comprador particular",
+   "texto": "El auto de dos asientos cuesta US$29.990 y llegó a la casa de su dueño en Austin conduciéndose solo, según Tesla. No funciona sin una suscripción de US$299 al mes, con el primer mes gratis.",
+   "importa": "La conducción autónoma pasa de los robotaxis a un auto propio, pero con un pago mensual que hay que sumar al precio.",
+   "fuente": "Electrek",
+   "url": "https://electrek.co/2026/12/23/tesla-first-cybercab-delivery-mkbhd-bet-stunt/",
+   "etiqueta": "Tesla · Autos autónomos"
+  },
+  {
+   "titular": "Los cursos de IA crecen 68% en América Latina, y los de agentes se disparan en México",
+   "texto": "Son inscripciones en Coursera, comparadas con el año anterior. En México la subida total fue de 78%, y la de cursos sobre agentes de IA, de 298%; también creció el interés por pensamiento crítico.",
+   "importa": "En México, las ofertas que piden IA pasaron de unas 33 mil a 68 mil entre 2024 y 2025, según PwC: es una buena habilidad para 2027.",
+   "fuente": "Publimetro México",
+   "url": "https://www.publimetro.com.mx/tecnologia/2026/12/24/habilidades-inteligencia-artificial-mexico-2027/",
+   "etiqueta": "Latinoamérica · Educación"
+  }
+ ],
+ "util": [
+  "Antes del feriado, haz una lista de tus sitios de prueba o páginas antiguas: ponles contraseña o dalos de baja si ya no los usas.",
+  "Si usas agentes de IA, revisa hoy a qué correos, carpetas y cuentas tienen acceso y quita los permisos que no necesiten."
+ ]
+}
