@@ -21,7 +21,7 @@ Cada edición es un archivo noticias-ia/datos/AAAA-MM-DD.json con esta forma:
   "util": ["Cosa concreta para probar o aprovechar", "..."]
 }
 Si falta "etiqueta" se usa la fuente; si falta "marca" se usa la etiqueta.
-Los dibujos son SVG propios (ilustraciones.py), nunca fotos de las fuentes.
+Los dibujos son SVG propios (ilustraciones.py; copia PNG en iconos/ para compartir.png), nunca fotos de las fuentes.
 El script crea noticias-ia/AAAA-MM-DD/index.html para cada edición y
 reconstruye noticias-ia/index.html con la lista (más reciente primero).
 """
@@ -112,29 +112,42 @@ CTA = f"""<div class="cta">
 </div>"""
 
 
-def imagen_compartir(texto, sub, destino):
+def imagen_compartir(texto, sub, destino, dibujo):
     """PNG 1200x630 para la tarjeta de X, WhatsApp, etc. Devuelve False si no se puede crear."""
     try:
         from PIL import Image, ImageDraw, ImageFont
+        from PIL.PngImagePlugin import PngInfo
+        # La clave guardada en el PNG permite rehacerlo solo si cambió algo.
+        clave = "|".join((texto, sub, *dibujo))
+        if destino.exists():
+            with Image.open(destino) as previa:
+                if previa.info.get("clave") == clave:
+                    return True
         fuentes = Path(__file__).resolve().parent / "fuentes"
 
         def f(tam, nombre="Poppins-Bold.ttf"):
             return ImageFont.truetype(str(fuentes / nombre), tam)
 
-        base = Image.new("RGB", (2, 2))
-        base.putdata([(11, 16, 38), (43, 29, 94), (24, 22, 62), (74, 45, 150)])
-        img = base.resize((1200, 630), Image.BICUBIC)
+        nombre, fondo = dibujo
+        img = Image.new("RGB", (1200, 630), fondo)
+        # Dibujo en PNG de iconos/ (mismo nombre que en ilustraciones.py), dentro de un recuadro claro.
+        icono = Image.open(Path(__file__).resolve().parent / "iconos" / f"{nombre}.png").convert("RGBA")
+        icono = icono.resize((290, 290), Image.LANCZOS)
+        cuadro = Image.new("L", (680, 680), 0)
+        ImageDraw.Draw(cuadro).rounded_rectangle((0, 0, 679, 679), 88, fill=255)
+        img.paste("#fffdf7", (790, 150), cuadro.resize((340, 340), Image.LANCZOS))
+        img.paste(icono, (815, 175), icono)
         d = ImageDraw.Draw(img)
         # La marca va arriba: X tapa la franja inferior (desde y≈520) con el título del enlace.
-        d.text((70, 58), "CursosJumbo.com", font=f(34), fill="#ffffff")
+        d.text((70, 58), "CursosJumbo.com", font=f(34), fill="#0e1424")
         x = 70 + d.textlength("CursosJumbo.com", font=f(34)) + 22
-        d.text((x, 58), "· NOTICIAS IA", font=f(34), fill="#8fd3ff")
-        d.text((1130, 62), sub, font=f(28, "Poppins-Medium.ttf"), fill="#d5d3ee", anchor="ra")
-        for tam in range(66, 33, -4):
+        d.text((x, 58), "· NOTICIAS IA", font=f(34), fill="#14653f")
+        d.text((1130, 62), sub, font=f(28, "Poppins-Medium.ttf"), fill="#4a5368", anchor="ra")
+        for tam in range(60, 29, -3):
             fuente, lineas = f(tam), [""]
             for palabra in texto.split():
                 prueba = (lineas[-1] + " " + palabra).strip()
-                if lineas[-1] and d.textlength(prueba, font=fuente) > 1060:
+                if lineas[-1] and d.textlength(prueba, font=fuente) > 680:
                     lineas.append(palabra)
                 else:
                     lineas[-1] = prueba
@@ -143,13 +156,15 @@ def imagen_compartir(texto, sub, destino):
                 break
         y = 135 + (370 - len(lineas) * alto) // 2
         for linea in lineas:
-            d.text((70, y), linea, font=fuente, fill="#ffffff")
+            d.text((70, y), linea, font=fuente, fill="#0e1424")
             y += alto
-        img.save(destino)
+        meta = PngInfo()
+        meta.add_itxt("clave", clave)
+        img.save(destino, pnginfo=meta)
         return True
     except Exception as ex:  # sin Pillow o sin fuentes la edición se publica igual
         print(f"AVISO: no se creó {destino.name} ({ex})")
-        return False
+        return destino.exists()
 
 
 def cabeza(titulo, descripcion, url, tipo="article", imagen=None):
@@ -327,12 +342,11 @@ def main():
         ant = fechas[i - 1] if i > 0 else None
         sig = fechas[i + 1] if i + 1 < len(fechas) else None
         png = destino / "compartir.png"
-        # Las imágenes existentes se conservan; borra el PNG si cambias el titular.
-        ok = png.exists() or imagen_compartir(ed["titulo"], fecha_corta(ed["fecha"]), png)
+        ok = imagen_compartir(ed["titulo"], fecha_corta(ed["fecha"]), png, elegir(ed["noticias"])[0])
         img = f"{SITIO}/noticias-ia/{ed['fecha']}/compartir.png" if ok else None
         (destino / "index.html").write_text(pagina_edicion(ed, ant, sig, img), encoding="utf-8")
     png = SECCION / "compartir.png"
-    ok = png.exists() or imagen_compartir("Las noticias de IA de cada mañana, sin humo", "Edición diaria", png)
+    ok = imagen_compartir("Las noticias de IA de cada mañana, sin humo", "Edición diaria", png, ("periodico", FONDOS[0]))
     img = f"{SITIO}/noticias-ia/compartir.png" if ok else None
     (SECCION / "index.html").write_text(pagina_indice(list(reversed(ediciones)), img), encoding="utf-8")
     print(f"OK: {len(ediciones)} ediciones generadas; índice actualizado")
