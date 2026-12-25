@@ -5,7 +5,8 @@
   "noticias": [
     {
       "titular": "GPT-6.3 Astra llega a ChatGPT, Codex y la API al mismo precio",
-      "texto": "OpenAI comenzó a habilitar GPT-6.3 Astra para usuarios Plus, Pro, Business, Edu y Enterprise, con mejoras en programación, modelos financieros y análisis de audio y video. Su nuevo «modo persistente» permite dedicar hasta 24 horas a una sola tarea; la tarifa de la API no cambia respecto a la versión 6.2.",
+      "icono": "chat",
+   "texto": "OpenAI comenzó a habilitar GPT-6.3 Astra para usuarios Plus, Pro, Business, Edu y Enterprise, con mejoras en programación, modelos financieros y análisis de audio y video. Su nuevo «modo persistente» permite dedicar hasta 24 horas a una sola tarea; la tarifa de la API no cambia respecto a la versión 6.2.",
       "importa": "Más capacidad por el mismo costo: quienes ya pagan ChatGPT obtienen un modelo más fuerte para hojas de cálculo, informes y código sin gastar más.",
       "fuente": "OpenAI",
       "url": "https://openai.com/index/introducing-gpt-6-3-astra/",

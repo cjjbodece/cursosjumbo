@@ -47,7 +47,8 @@
     },
     {
       "titular": "OpenAI: 1.200 millones de personas usan sus productos cada semana",
-      "texto": "En su primer informe como empresa de beneficio público, OpenAI dice que llega a 180 países, que más del 90 % de sus usuarios semanales no paga y que más de la mitad de los adultos con planes individuales usa ChatGPT sobre todo en un idioma distinto del inglés.",
+      "icono": "personas",
+   "texto": "En su primer informe como empresa de beneficio público, OpenAI dice que llega a 180 países, que más del 90 % de sus usuarios semanales no paga y que más de la mitad de los adultos con planes individuales usa ChatGPT sobre todo en un idioma distinto del inglés.",
       "importa": "El español y otros idiomas ya pesan tanto como el inglés, lo que empuja a mejorar la IA para nuestra región.",
       "fuente": "OpenAI",
       "url": "https://openai.com/index/pbc-impact-report-2026/",

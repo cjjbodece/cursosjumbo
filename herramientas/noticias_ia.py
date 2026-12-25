@@ -14,13 +14,14 @@ Cada edición es un archivo noticias-ia/datos/AAAA-MM-DD.json con esta forma:
     {"titular": "...", "texto": "1-2 frases", "importa": "Por qué importa, 1 frase",
      "fuente": "Nombre del medio", "url": "https://...",
      "etiqueta": "OPENAI · GPT-6.3",   # opcional: etiqueta pequeña de sección
-     "marca": "GPT-6.3 Astra"}         # opcional: texto de la cabecera ilustrada
+     "marca": "GPT-6.3 Astra",         # opcional: texto de la cabecera ilustrada
+     "icono": "seguridad"}             # opcional: dibujo de la noticia (lista en ilustraciones.py)
   ],
   "destacadas": 2,                     # opcional: cuántas noticias llevan cabecera ilustrada (por defecto 2)
   "util": ["Cosa concreta para probar o aprovechar", "..."]
 }
 Si falta "etiqueta" se usa la fuente; si falta "marca" se usa la etiqueta.
-Las cabeceras son degradados y SVG generados aquí, nunca fotos de las fuentes.
+Los dibujos son SVG propios (ilustraciones.py), nunca fotos de las fuentes.
 El script crea noticias-ia/AAAA-MM-DD/index.html para cada edición y
 reconstruye noticias-ia/index.html con la lista (más reciente primero).
 """
@@ -29,6 +30,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+from ilustraciones import DIBUJOS, FONDOS, elegir, miniatura
 
 RAIZ = Path(__file__).resolve().parent.parent
 SECCION = RAIZ / "noticias-ia"
@@ -76,6 +79,8 @@ def validar(ed, nombre):
         for campo in ("etiqueta", "marca"):
             if campo in n and not isinstance(n[campo], str):
                 errores.append(f"noticia {i}: '{campo}' debe ser texto")
+        if "icono" in n and n["icono"] not in DIBUJOS:
+            errores.append(f"noticia {i}: 'icono' debe ser uno de: {', '.join(DIBUJOS)}")
     if "destacadas" in ed and not (isinstance(ed["destacadas"], int) and 0 <= ed["destacadas"] <= 10):
         errores.append("'destacadas' debe ser un número entre 0 y 10")
     return errores
@@ -174,63 +179,33 @@ def cabeza(titulo, descripcion, url, tipo="article", imagen=None):
 <meta name="twitter:title" content="{e(titulo)}">
 <meta name="twitter:description" content="{e(descripcion)}">{img}
 <link rel="canonical" href="{url}">
-<link rel="stylesheet" href="/noticias-ia/noticias.css">
+<link rel="stylesheet" href="/noticias-ia/noticias.css?v=2">
 </head>
 <body>
 """
-
-
-PALETAS = [
-    ("#0b1026", "#2b1d5e", "estrellas"),
-    ("#3d8bfd", "#9fd0ff", "ondas"),
-    ("#0f5132", "#3ecb8a", "puntos"),
-    ("#7a2e0e", "#e08a4f", "ondas"),
-    ("#2a1458", "#8b5cf6", "estrellas"),
-    ("#063b4c", "#22b8cf", "puntos"),
-]
 
 
 def etiqueta_de(n):
     return (n.get("etiqueta") or n["fuente"]).strip()
 
 
-def cabecera_svg(texto):
-    """Cabecera ilustrada generada (degradado + SVG), estable para el mismo texto."""
-    import hashlib
-    import random
-    semilla = int(hashlib.md5(texto.encode("utf-8")).hexdigest(), 16)
-    c1, c2, motivo = PALETAS[semilla % len(PALETAS)]
-    rnd = random.Random(semilla)
-    formas = []
-    if motivo == "estrellas":
-        for _ in range(70):
-            formas.append(f'<circle cx="{rnd.randint(0, 600)}" cy="{rnd.randint(0, 300)}" '
-                          f'r="{rnd.choice([0.6, 0.9, 1.2, 1.8])}" fill="#fff" '
-                          f'opacity="{rnd.uniform(.35, .95):.2f}"/>')
-    elif motivo == "ondas":
-        for k in range(6):
-            y = 40 + k * 45 + rnd.randint(-10, 10)
-            formas.append(f'<path d="M0 {y} C150 {y - 40} 300 {y + 40} 600 {y - 10}" '
-                          f'stroke="#fff" stroke-width="2" fill="none" opacity="{.12 + k * .03:.2f}"/>')
-    else:
-        for x in range(20, 600, 36):
-            for y in range(18, 300, 36):
-                if rnd.random() < .55:
-                    formas.append(f'<circle cx="{x}" cy="{y}" r="2.2" fill="#fff" opacity=".22"/>')
-    formas.append(f'<circle cx="{rnd.randint(380, 560)}" cy="{rnd.randint(-40, 80)}" r="{rnd.randint(90, 150)}" '
-                  f'fill="#fff" opacity=".08"/>')
-    return f"""    <div class="banner" style="background:linear-gradient(135deg,{c1},{c2})" role="img" aria-label="{e(texto)}">
-      <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{''.join(formas)}</svg>
+def cabecera(texto, dibujo):
+    """Cabecera ilustrada: el dibujo de la noticia en grande sobre color plano."""
+    nombre, fondo = dibujo
+    return f"""    <div class="banner" style="background:{fondo}">
+      <svg viewBox="0 0 96 96" aria-hidden="true">{DIBUJOS[nombre]}</svg>
       <span class="pill">{e(texto)}</span>
     </div>"""
 
 
-def tarjeta(n, destacada):
+def tarjeta(n, destacada, dibujo):
     etq = etiqueta_de(n)
-    cab = cabecera_svg((n.get("marca") or etq).strip()) if destacada else ""
+    cab = cabecera((n.get("marca") or etq).strip(), dibujo) if destacada else ""
+    mini = "" if destacada else miniatura(dibujo)
     clase = "card big" if destacada else "card"
     boton = "btn-mas" if destacada else "link-mas"
     return f"""  <article class="{clase}">
+    {mini}
     <span class="tag">{e(etq)}</span>
     <h2>{e(n['titular'])}</h2>
 {cab}
@@ -245,8 +220,9 @@ def pagina_edicion(ed, anterior, siguiente, imagen=None):
     url = f"{SITIO}/noticias-ia/{ed['fecha']}/"
     titulo = f"{ed['titulo']} | Noticias IA {fecha_corta(ed['fecha'])} · CursosJumbo"
     n_dest = ed.get("destacadas", 2)
-    destacadas = [tarjeta(n, True) for n in ed["noticias"][:n_dest]]
-    resto = [tarjeta(n, False) for n in ed["noticias"][n_dest:]]
+    pares = list(zip(ed["noticias"], elegir(ed["noticias"])))
+    destacadas = [tarjeta(n, True, d) for n, d in pares[:n_dest]]
+    resto = [tarjeta(n, False, d) for n, d in pares[n_dest:]]
     bloque_resto = ""
     if resto:
         bloque_resto = f"""  <section class="more">
@@ -295,9 +271,12 @@ def pagina_indice(ediciones, imagen=None):
         tarjetas = []
         for i, ed in enumerate(ediciones):
             primera = ed["noticias"][0]
-            cab = cabecera_svg((primera.get("marca") or etiqueta_de(primera)).strip()) if i == 0 else ""
+            dibujo, fondo = elegir(ed["noticias"])[0][0], FONDOS[i % len(FONDOS)]
+            cab = cabecera((primera.get("marca") or etiqueta_de(primera)).strip(), (dibujo, fondo)) if i == 0 else ""
+            mini = "" if i == 0 else miniatura((dibujo, fondo))
             tarjetas.append(f"""  <a class="card ed{' big' if i == 0 else ''}" href="/noticias-ia/{ed['fecha']}/">
     <span class="tag">{fecha_larga(ed['fecha'])}</span>
+    {mini}
     <h2>{e(ed['titulo'])}</h2>
 {cab}
     <p>{e(ed['resumen'])}</p>

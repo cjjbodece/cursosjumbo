@@ -6,6 +6,7 @@
  "noticias": [
   {
    "titular": "Anthropic presenta Claude Opus 5.6 y Sonnet 5.6 al mismo precio",
+   "icono": "chat",
    "texto": "Opus 5.6 mejora en programación, lectura de gráficos y documentos densos; Sonnet 5.6 pasa a ser el modelo del plan gratuito. Los planes de pago elegibles tienen hasta el doble de uso hasta el 3 de enero.",
    "importa": "Más capacidad sin pagar extra, también para quienes usan la versión gratuita.",
    "fuente": "Anthropic",
