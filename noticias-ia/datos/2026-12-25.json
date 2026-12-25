@@ -33,7 +33,7 @@
   {
    "titular": "Atacan servidores de impresión PaperCut con ayuda de IA; el arreglo llega el 28 de diciembre",
    "texto": "Afecta a PaperCut NG y MF, programas que controlan las impresiones en organizaciones. Los ataques son dirigidos y apuntan a servidores accesibles desde internet; las versiones 24 y anteriores no recibirán parche y deben actualizarse.",
-   "importa": "Si tu empresa o universidad lo usa, sistemas debería cortar hoy el acceso del servidor desde internet y revisar si hay cuentas extrañas.",
+   "importa": "Si tu empresa o universidad lo usa, el equipo de sistemas debería cortar hoy el acceso del servidor desde internet y revisar si hay cuentas extrañas.",
    "fuente": "Field Effect",
    "url": "https://fieldeffect.com/blog/active-exploitation-of-zero-day-vulnerabilities-in-ngmf-servers",
    "etiqueta": "Oficina · Ciberseguridad"
