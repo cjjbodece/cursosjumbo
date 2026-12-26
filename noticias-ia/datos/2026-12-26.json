@@ -1,0 +1,59 @@
+{
+ "fecha": "2026-12-26",
+ "titulo": "BBVA avisa: si le das tu clave del banco a una IA, respondes tú por lo que haga",
+ "resumen": "El banco español cambia su contrato para los clientes que entregan sus claves a un agente de IA. Además, el mejor agente falla en 3 de cada 10 tareas cotidianas, Corea del Sur investiga un ataque a su aduana y Chile avanza en su ley de IA.",
+ "destacadas": 2,
+ "noticias": [
+  {
+   "titular": "BBVA: si compartes tu clave con una IA, respondes tú por esas operaciones",
+   "icono": "dinero",
+   "texto": "Desde el 24 de febrero de 2027, el contrato del banco español prohibirá dar las contraseñas a agentes de IA externos, y lo que hagan con ellas obligará al cliente. No prohíbe usar IA ni cambia los derechos que da la ley; la información publicada no aclara en qué países se aplicará.",
+   "importa": "Si una app o asistente te pide la clave del banco para ayudarte, un error suyo podría terminar costándote a ti: revisa antes qué dice tu contrato.",
+   "fuente": "The Next Web",
+   "url": "https://thenextweb.com/news/bbva-ai-agents-bank-passwords-contract-clause",
+   "etiqueta": "Bancos · Agentes de IA",
+   "marca": "Tu clave y la IA"
+  },
+  {
+   "titular": "Hasta el mejor agente de IA falla en 3 de cada 10 tareas cotidianas",
+   "icono": "agentes",
+   "texto": "Una prueba de Google DeepMind midió 12 modelos en copias simuladas de Gmail, Slack y otros 33 servicios; el mejor, GPT-6 Astra, acertó cerca del 70%. Un error frecuente: seguir adelante sin preguntar cuando falta un dato.",
+   "importa": "Si le encargas correos o citas a un agente, dale todos los datos, pídele que pregunte si algo falta y revisa antes de que envíe.",
+   "fuente": "The Decoder",
+   "url": "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/",
+   "etiqueta": "Google DeepMind · Prueba",
+   "marca": "Agentes a prueba"
+  },
+  {
+   "titular": "Un posible ataque con IA expone datos de 860.000 viajeros en Corea del Sur",
+   "icono": "mundo",
+   "texto": "La aduana detectó el martes accesos extraños a su web de declaraciones. Podrían haberse filtrado nombres, fechas de nacimiento y los tres primeros caracteres del pasaporte; la cifra es una estimación, sigue la investigación y no se ha explicado por qué se cree que hubo IA.",
+   "importa": "Si llenaste esa declaración en línea, desconfía de mensajes que usen tus datos de viaje: podrían ser intentos de estafa.",
+   "fuente": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea",
+   "etiqueta": "Corea del Sur · Ciberseguridad"
+  },
+  {
+   "titular": "Al menos 16 especialistas dejaron grandes empresas de IA en 2026 entre alertas de seguridad",
+   "icono": "trabajo",
+   "texto": "Es un recuento de TechCrunch desde febrero, con gente de OpenAI, Anthropic y Google. Incluye renuncias y también despidos; muchos dicen que la IA avanza más rápido que los controles, aunque no todos se fueron por la misma razón.",
+   "importa": "Son advertencias de quienes conocen estas herramientas por dentro: una razón más para no confiarles decisiones delicadas sin supervisión.",
+   "fuente": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+   "etiqueta": "Industria · Seguridad"
+  },
+  {
+   "titular": "Chile avanza en su ley de IA, ahora sin niveles de riesgo ni multas propias",
+   "icono": "ley",
+   "texto": "El Senado aprobó el 22 de diciembre la idea general, con 34 votos a favor y 4 abstenciones. Todavía no es ley: hasta el 8 de enero se pueden proponer cambios al texto del Gobierno, que quitó la lista de usos prohibidos.",
+   "importa": "Si vendes o usas servicios de IA en Chile, las reglas podrían ser más livianas de lo previsto, y el debate puede servir de referencia para otros países de la región.",
+   "fuente": "Infobae",
+   "url": "https://www.infobae.com/tecno/2026/12/23/chile-aprobo-en-el-senado-su-ley-de-ia-pero-sin-niveles-de-riesgo-usos-prohibidos-ni-multas-propias/",
+   "etiqueta": "Chile · Regulación"
+  }
+ ],
+ "util": [
+  "Revisa si alguna app o asistente de IA tiene guardada la clave de tu banco. Si es así, quítala y cambia la contraseña.",
+  "Agrega esta frase a tus encargos con IA: «Si te falta un dato, pregúntame antes de continuar; no lo supongas»."
+ ]
+}
