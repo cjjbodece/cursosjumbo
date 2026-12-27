@@ -1,0 +1,59 @@
+{
+ "fecha": "2026-12-27",
+ "titulo": "Una videollamada «sin sonido»: el truco de una red que robó US$400 millones en cripto",
+ "resumen": "Hackers norcoreanos usaron ChatGPT, Claude, Gemini y Grok para preparar estafas por videollamada. Además, Windows 11 cobra por funciones de IA del Bloc de notas y Paint, Claude ya puede guardar contraseñas en EE.UU. y un estudio halla miles de citas inventadas en artículos científicos.",
+ "destacadas": 2,
+ "noticias": [
+  {
+   "titular": "Hackers norcoreanos usaron cuatro chatbots para robar cripto con videollamadas falsas",
+   "icono": "sonido",
+   "texto": "En la llamada fingían una falla de audio y pedían pegar un código para «arreglarla»; ese código infectaba la computadora. El Wall Street Journal halló datos de más de 1.400 víctimas, entre ellas gente del sector cripto y expertos en ciberseguridad; el FBI atribuye a la red más de US$400 millones robados. Anthropic y OpenAI dicen que cerraron cuentas vinculadas.",
+   "importa": "Si en una videollamada te piden pegar un código o un comando para que funcione el audio, cuelga: el mismo engaño podría servir para robarte claves o archivos.",
+   "fuente": "The Wall Street Journal, en To Vima",
+   "url": "https://www.tovima.com/wsj/north-koreas-hackers-used-american-ai-to-steal-faces-files-and-crypto",
+   "etiqueta": "Estafas · Ciberseguridad",
+   "marca": "Llamada trampa"
+  },
+  {
+   "titular": "Windows 11 ya pide Microsoft 365 para usar la IA del Bloc de notas y crear imágenes en Paint",
+   "icono": "escribir",
+   "texto": "En las pruebas de Windows Latest, escribir, reescribir y resumir con IA en el Bloc de notas exige cuenta y suscripción, igual que generar imágenes en Paint. Borrar objetos y quitar fondos en Paint sigue gratis; los equipos Copilot+ pueden usar funciones de IA sin suscripción.",
+   "importa": "Si usabas estas funciones gratis, quizá te aparezcan bloqueadas; lo básico de ambos programas no cambia, así que no necesitas pagar para seguir usándolos.",
+   "fuente": "Windows Latest",
+   "url": "https://www.windowslatest.com/2026/12/22/paint-and-notepad-have-been-account-free-since-windows-1-0-but-windows-11-now-wants-a-microsoft-account-before-you-can-use-their-ai-tools/",
+   "etiqueta": "Microsoft · Windows 11",
+   "marca": "IA de pago en Windows"
+  },
+  {
+   "titular": "Claude ya puede guardar contraseñas e iniciar sesión por ti, por ahora solo en EE.UU.",
+   "icono": "seguridad",
+   "texto": "Es una prueba para planes de pago que llega de forma gradual. Normalmente pide tu aprobación en cada ingreso; hay un modo opcional que entra sin preguntar, y ahí Anthropic, la empresa que lo creó, sí tiene la llave que abre la contraseña. La propia empresa advierte que el riesgo no desaparece.",
+   "importa": "Todavía no está disponible en Ecuador, pero si llega, lo más prudente será dejar activa la aprobación en cada ingreso y no usarla para compras.",
+   "fuente": "The Next Web",
+   "url": "https://thenextweb.com/news/claude-saved-logins-passwords-sign-in-anthropic",
+   "etiqueta": "Anthropic · Contraseñas"
+  },
+  {
+   "titular": "La IA habría metido más de 128.000 citas inventadas en artículos científicos de 2025",
+   "icono": "buscar",
+   "texto": "Es una estimación publicada en Nature a partir de cuatro bases de artículos académicos. En una muestra de 134 citas falsas confirmadas en una de ellas, cerca del 46% seguía en la versión publicada en revistas.",
+   "importa": "Si usas IA para una tesis, un informe o una tarea, abre cada fuente antes de citarla: puede sonar real y no existir.",
+   "fuente": "UC Berkeley Haas",
+   "url": "https://newsroom.haas.berkeley.edu/fake-citations-are-spreading-through-academic-research-and-peer-review-misses-nearly-half-of-them/",
+   "etiqueta": "Investigación · Universidad"
+  },
+  {
+   "titular": "Singapur confirma el uso de agentes de IA en robos de datos recientes",
+   "icono": "agentes",
+   "texto": "La policía y la agencia de ciberseguridad dicen que atacantes desde el extranjero usaron programas de IA para buscar y aprovechar fallas con más rapidez. Uno de los casos conocidos este mes, el del grupo de salud NHG Health, expuso datos personales de 1,1 millones de personas, aunque no se ha detallado qué papel tuvo la IA en cada ataque. La investigación sigue abierta.",
+   "importa": "Que alguien sepa tu nombre o tus compras no prueba que sea de confianza: ante una llamada o un mensaje así, corta y contacta tú a la empresa.",
+   "fuente": "Malay Mail",
+   "url": "https://www.malaymail.com/news/singapore/2026/12/27/ai-tools-used-in-recent-singapore-data-breaches-police-identify-linked-suspects/248657",
+   "etiqueta": "Singapur · Ciberseguridad"
+  }
+ ],
+ "util": [
+  "Acuerda una regla con tu equipo o tu familia: nadie pega códigos ni comandos que lleguen durante una videollamada, aunque los pida un conocido.",
+  "Toma una respuesta de IA que incluya fuentes y busca cada título en Google Académico. Si no aparece, no la cites hasta comprobar que existe."
+ ]
+}
