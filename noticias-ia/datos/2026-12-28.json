@@ -1,0 +1,68 @@
+{
+ "fecha": "2026-12-28",
+ "titulo": "La IA halla más fallas en los celulares: por qué ya no conviene posponer la actualización",
+ "resumen": "Apple y Google corrigieron este año muchas más fallas en iPhone y Android. Además, un tribunal de Pekín rechaza un despido ligado a la IA, aparecen complementos falsos para agentes y seis países piden bajar la velocidad.",
+ "destacadas": 2,
+ "noticias": [
+  {
+   "titular": "Apple y Google corrigen muchas más fallas en los celulares, y la IA acelera la búsqueda",
+   "icono": "seguridad",
+   "texto": "Apple arregló 798 fallas de iOS en 2026, frente a 356 en 2025; los boletines de Android pasaron de 555 a 755. La IA ayuda a encontrarlas más rápido, pero también pueden usarla los atacantes. Las actualizaciones serán más grandes, aunque no necesariamente más seguidas. Según MacRumors, Apple parece haber dejado de corregir iOS 26 en los iPhone, algo que la empresa no ha confirmado.",
+   "importa": "Posponer la actualización puede dejar tu celular expuesto a fallas ya conocidas; si tu iPhone sigue en iOS 26, revisa si te ofrece iOS 27.",
+   "fuente": "Atlabyte, con datos de WIRED",
+   "url": "https://atlabyte.com/en/news/apple-fixed-798-ios-vulnerabilities-google-755-in-android-ai-is-making-patches-come-more-often",
+   "etiqueta": "Celulares · Seguridad",
+   "marca": "Actualiza tu celular"
+  },
+  {
+   "titular": "Un tribunal de Pekín rechaza el despido de una empleada tras un cambio hacia la IA",
+   "icono": "ley",
+   "texto": "La empresa cerró su equipo de pruebas de software, creó un área de IA y la despidió en 2024. El tribunal de apelación mantuvo su contrato: adoptar IA fue una decisión del negocio y el trabajo seguía existiendo, en manos de otras personas. El caso se difundió el 22 de diciembre y aplica la ley laboral china.",
+   "importa": "No cambia tus derechos en Ecuador, pero si tu empresa menciona la IA para eliminar un puesto, conviene pedir por escrito qué tareas desaparecen de verdad.",
+   "fuente": "CASRAI",
+   "url": "https://casrai.org/news/beijing-court-ai-layoff-unlawful-contract-restored-2026",
+   "etiqueta": "Trabajo · China",
+   "marca": "Despido e IA"
+  },
+  {
+   "titular": "Complementos falsos para agentes de IA llegaron a los primeros puestos de un directorio",
+   "icono": "agentes",
+   "texto": "La firma AIR Security halló «skills», instrucciones que se instalan en un agente de IA, con programas maliciosos en el sitio skills.sh. Seis ocuparon los primeros lugares de tendencias en Navidad, con descargas que la firma cree infladas. No se han confirmado víctimas y, al publicarse el informe, seguían disponibles.",
+   "importa": "Si instalas complementos para un agente, que sea popular no garantiza nada: uno falso podría tomar control de tu equipo o robar claves.",
+   "fuente": "AIR Security",
+   "url": "https://www.air.security/blog-posts/the-naughty-list",
+   "etiqueta": "Agentes · Ciberseguridad"
+  },
+  {
+   "titular": "Pacientes de EE.UU. reciben cobros inesperados tras consultas anotadas con IA",
+   "icono": "salud",
+   "texto": "Una paciente recibió una cuenta de más de US$700 que incluía una prueba prenatal que no se hizo; la clínica anuló el cobro. Son casos puntuales y no está probado que la IA causara los errores: las clínicas involucradas defienden el uso de estas herramientas, que redactan las notas de la consulta.",
+   "importa": "Si tu médico usa IA para tomar notas, pide revisar lo que quedó escrito y compara la factura con lo que de verdad te hicieron.",
+   "fuente": "Tech Times UK",
+   "url": "https://www.techtimes.co.uk/ai-medical-scribes-unexpected-patient-bills-1811485",
+   "etiqueta": "Salud · Facturas"
+  },
+  {
+   "titular": "Google impide que Gemini ayude a romper el cifrado que protege internet",
+   "icono": "codigo",
+   "texto": "El bloqueo empieza por sus modelos más nuevos, Carbon y Neon, y alcanza a pedidos muy específicos. Google admite que Gemini podría negarse de más en algunos casos y dice que lo irá ajustando.",
+   "importa": "Para el uso diario no deberías notar cambios; si programas funciones de seguridad, es posible que alguna consulta legítima sea rechazada.",
+   "fuente": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/",
+   "etiqueta": "Google · Gemini"
+  },
+  {
+   "titular": "En seis países occidentales, la mayoría desconfía de las empresas de IA",
+   "icono": "personas",
+   "texto": "Entre 62% y 80% confía poco o nada en que desarrollen la IA con responsabilidad, según una encuesta de YouGov en Alemania, Dinamarca, EE.UU., Francia, Italia y Reino Unido. En todos, la respuesta más elegida fue frenar el ritmo sin detenerlo. América Latina no participó.",
+   "importa": "Si usas IA con clientes, es posible que algunos también desconfíen: avísales cuándo la usas y ofréceles hablar con una persona.",
+   "fuente": "The Next Web",
+   "url": "https://thenextweb.com/news/distrust-ai-companies-yougov-poll-europe-us-regulation",
+   "etiqueta": "Encuesta · Opinión pública"
+  }
+ ],
+ "util": [
+  "Actualiza hoy tu celular. En iPhone: Configuración > General > Actualización de software. En Android, busca «Actualización de software» en Ajustes. Deja activada la opción automática.",
+  "Si usas un agente de IA, abre su lista de complementos y elimina los que no reconozcas o ya no uses."
+ ]
+}
