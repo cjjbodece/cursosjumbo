@@ -1,0 +1,77 @@
+{
+ "fecha": "2026-12-29",
+ "titulo": "¿Tu familiar pide dinero por audio? La IA puede imitar su voz: cómo cuidarte en Año Nuevo",
+ "resumen": "Consejos para no caer en estafas por WhatsApp en estas fiestas. Además, cómo ver lo que ChatGPT, Gemini y Claude recuerdan de ti, una revisión oculta en la app de Claude y la primera ley general de IA que discute China.",
+ "destacadas": 2,
+ "noticias": [
+  {
+   "titular": "WhatsApp en Año Nuevo: una voz conocida ya no prueba que sea tu familiar",
+   "icono": "chat",
+   "texto": "Diario Extra advierte que los delincuentes pueden clonar voces con IA para hacerse pasar por un familiar y aprovechar la prisa de las fiestas. No reporta casos concretos en Ecuador. La nueva alerta de estafas de WhatsApp empezó en países donde se usa el inglés y no está confirmada aquí.",
+   "importa": "Si te piden dinero por mensaje o audio, no te apures: llama al número de siempre y acuerda en familia una palabra clave.",
+   "fuente": "Diario Extra (Ecuador)",
+   "url": "https://www.extra.ec/noticia/tecnologia/whatsapp-proteger-cuenta-estafas-fiestas-ano-nuevo-172087.html",
+   "etiqueta": "WhatsApp · Estafas",
+   "marca": "Voces clonadas"
+  },
+  {
+   "titular": "Preguntó a ChatGPT, Gemini y Claude qué recordaban de su vida, y cambió sus ajustes",
+   "icono": "buscar",
+   "texto": "Un artículo de Android Police pone a prueba a los tres asistentes con esa pregunta. ChatGPT dio la respuesta más larga, con estudios, prácticas e intereses; Gemini mezcló datos viejos y equivocados. Es la prueba de una sola persona: lo que recuerden de ti depende de cuánto los uses.",
+   "importa": "Puede que tu asistente guarde más de lo que imaginas, o algo equivocado; ojo, apagar la memoria de ChatGPT no borra tus chats.",
+   "fuente": "Android Police",
+   "url": "https://www.androidpolice.com/i-asked-chatgpt-gemini-and-claude-what-they-know-about-me-one-answer-made-me-change-my-settings/",
+   "etiqueta": "Privacidad · Asistentes",
+   "marca": "¿Qué sabe de ti?"
+  },
+  {
+   "titular": "En Reino Unido se multiplican las búsquedas para borrar u ocultar chats con IA",
+   "icono": "trabajo",
+   "texto": "Fueron 10.958 búsquedas en Google en los 12 meses hasta septiembre de 2026, casi seis veces el nivel de dos años antes, según Acora. La consultora lo relaciona con el uso de IA sin permiso en el trabajo, pero los datos no distinguen a empleados de estudiantes, y ella vende servicios de control de IA.",
+   "importa": "Si usas IA en la oficina, pregunta qué está permitido antes de pegar datos de clientes: borrar el chat después no equivale a tener permiso.",
+   "fuente": "Acora",
+   "url": "https://acora.com/insights/businesses-are-hitting-pause-on-ai-but-their-employees-arent/",
+   "etiqueta": "Trabajo · Oficina"
+  },
+  {
+   "titular": "Anthropic retira de la app de Claude una revisión oculta de computadoras",
+   "icono": "seguridad",
+   "texto": "La app de escritorio podía revisar datos del equipo, como identificadores, nombre de usuario y antivirus, sin avisar. Un empleado de Anthropic dijo que era una prueba en algunas cuentas para detectar reventa de accesos, que no leía los chats y que ya se apagó. La empresa no ha dicho cuántas cuentas abarcó ni qué pasó con los datos.",
+   "importa": "Si usas Claude en Windows o Mac, actualiza la app: la función ya no viene desde la versión 20.3155.2.",
+   "fuente": "Inquisitr",
+   "url": "https://www.inquisitr.com/anthropic-disables-claude-desktop-device-test/",
+   "etiqueta": "Anthropic · Claude"
+  },
+  {
+   "titular": "Investigadores logran que el asistente de salud de Amazon revele cómo funciona por dentro",
+   "icono": "salud",
+   "texto": "La firma Rein Security lo convenció, con frases comunes, de que tenía permisos especiales. Amazon corrigió las fallas y afirma que no se filtraron datos de usuarios; también dice que el informe exagera, aunque admite que el asistente no debió dar esa información. El servicio funciona en Estados Unidos.",
+   "importa": "Si tu negocio pone un asistente de IA a atender clientes, no le des acceso a datos que no quisieras ver publicados.",
+   "fuente": "SiliconANGLE",
+   "url": "https://siliconangle.com/2026/12/28/researchers-take-control-of-amazons-health-ai-assistant-with-plain-english-prompts/",
+   "etiqueta": "Amazon · Salud"
+  },
+  {
+   "titular": "Trump no firmará la ley que limita la venta de chips de IA a China, pero la dejará pasar",
+   "icono": "chip",
+   "texto": "La norma, aprobada por el Congreso de Estados Unidos, entraría en vigor sin su firma el 1 de enero. Mantiene fuera de China chips avanzados como los Blackwell de Nvidia y sube las multas. Trump dice que daña la relación con ese país, y Pekín advirtió que responderá.",
+   "importa": "No cambia nada en tu computadora hoy; si China restringe materiales clave en respuesta, es posible que algunos equipos se encarezcan.",
+   "fuente": "Quartz",
+   "url": "https://qz.com/trump-sign-ai-chip-export-bill-become-law-122826",
+   "etiqueta": "Chips · EE.UU. y China"
+  },
+  {
+   "titular": "China empieza a discutir su primera ley general de inteligencia artificial",
+   "icono": "ley",
+   "texto": "El borrador, de 81 artículos, tuvo su primera lectura el 28 de diciembre y plantea reglas distintas según el tipo de IA. El texto completo no es público y no se conocen las sanciones. Suelen hacer falta tres lecturas, así que aún no obliga a nadie.",
+   "importa": "Si usas herramientas chinas como DeepSeek, es posible que más adelante cambien sus condiciones; por ahora no tienes que hacer nada.",
+   "fuente": "The Next Web, con datos de Xinhua",
+   "url": "https://thenextweb.com/news/china-ai-law-draft-first-reading-key-ai",
+   "etiqueta": "Regulación · China"
+  }
+ ],
+ "util": [
+  "Protege tu WhatsApp en un minuto: Ajustes > Cuenta > Verificación en dos pasos > Activar. Y no compartas con nadie el código de seis dígitos.",
+  "Pregunta a tu asistente: «Según todo lo que hemos conversado, ¿qué sabes de mí?». Si algo no te gusta, revisa la sección Memoria en sus ajustes."
+ ]
+}
