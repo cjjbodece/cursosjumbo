@@ -1,0 +1,68 @@
+{
+ "fecha": "2026-12-30",
+ "titulo": "PlayStation ya puede usar tus datos para entrenar IA, y no hay un botón para evitarlo",
+ "resumen": "Qué puedes limitar en tu consola. Además, Argentina pide explicaciones a Meta por sacar de WhatsApp a otras IA, alertan por ataques a pagos automáticos de empresas y roban código de dos modelos de Google.",
+ "destacadas": 2,
+ "noticias": [
+  {
+   "titular": "Sony puede entrenar IA con los datos de quienes usan PlayStation",
+   "icono": "seguridad",
+   "texto": "La nueva política de privacidad lo permite desde el 29 de septiembre, pero los correos de aviso empezaron a llegar a fines de diciembre. Sony no aclara qué datos usaría para eso y no ofrece una opción para excluirse. La página en español para Perú ya incluye el cambio; no pudimos revisar la de Ecuador.",
+   "importa": "Si en tu casa hay una consola, puedes reducir los datos que envía, aunque no está claro que eso los deje fuera del entrenamiento.",
+   "fuente": "Vida Extra",
+   "url": "https://www.vidaextra.com/ps5/nueva-politica-privacidad-playstation-permitira-a-sony-entrenar-a-ia-tus-datos-personales",
+   "etiqueta": "PlayStation · Privacidad",
+   "marca": "Tus datos de juego"
+  },
+  {
+   "titular": "Argentina pide explicaciones a Meta por sacar de WhatsApp a otros asistentes de IA",
+   "icono": "chat",
+   "texto": "La autoridad de competencia le dio 15 días hábiles para responder, tras la denuncia de un usuario. ChatGPT, Copilot y Luzia, entre otros, ya habían salido de WhatsApp por las reglas de Meta. Por ahora solo es un pedido de explicaciones: no obliga a readmitirlos. Meta dice que hay muchas otras formas de usar esas IA.",
+   "importa": "Si usabas una de esas IA dentro de WhatsApp, lo más probable es que ahora tengas que abrir su propia app o página web.",
+   "fuente": "La Nación (Argentina)",
+   "url": "https://www.lanacion.com.ar/economia/el-gobierno-le-pidio-explicaciones-a-meta-por-las-restricciones-a-otras-ia-en-whatsapp-nid28122026/",
+   "etiqueta": "WhatsApp · Meta",
+   "marca": "¿Quién entra a WhatsApp?"
+  },
+  {
+   "titular": "Alertan por ataques con IA a los pagos automáticos de las empresas",
+   "icono": "dinero",
+   "texto": "La policía china advirtió el 29 de diciembre que hay delincuentes que entran a los sistemas de gestión de las empresas y falsifican órdenes de pago, sobre todo de noche y en feriados. El medio Caixin habla de más de 50 empresas de pagos afectadas en China. En Perú, Interbank desconectó sus canales el 20 de diciembre por una amenaza potenciada con IA; ya se restablecieron y el banco afirma que las cuentas están seguras.",
+   "importa": "Si tu empresa paga a proveedores desde su sistema contable, conviene que una segunda persona apruebe cada transferencia, más aún en este feriado.",
+   "fuente": "La Prensa (Panamá)",
+   "url": "https://www.prensa.com/economia/alerta-por-ciberataques-con-ia-bancos-y-cuentas-estan-bajo-amenaza/",
+   "etiqueta": "Empresas · Pagos"
+  },
+  {
+   "titular": "Roban código de dos modelos de Gemini; Google no ve señales de datos de usuarios afectados",
+   "icono": "codigo",
+   "texto": "El ataque ocurrió el 24 y 25 de diciembre y aprovechó una falla ligada a la credencial de un empleado. Se llevaron código de Gemini 4 Hydrogen y Gemini 4 Carbon. Google no ha detallado qué se copió exactamente y el caso sigue en investigación con las autoridades.",
+   "importa": "Si usas Gemini, Google no reporta datos personales expuestos hasta ahora; vale la pena seguir el caso, porque la investigación no ha terminado.",
+   "fuente": "The Hacker News",
+   "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+   "etiqueta": "Google · Gemini"
+  },
+  {
+   "titular": "Consumidores alemanes reclaman a Meta por las condiciones de su agente Muse",
+   "icono": "ley",
+   "texto": "La organización de consumidores de Baja Sajonia envió un reclamo legal formal. Cuestiona, entre otras cosas, que Meta pueda empezar a cobrar en cualquier momento y que el usuario deba conseguir el permiso de sus contactos cuando el agente lee sus chats o correos. Es la postura de la organización: no hay un fallo judicial.",
+   "importa": "En Latinoamérica Muse solo está en México y Brasil, pero sirve de aviso: antes de conectar un agente a tu correo o WhatsApp, revisa qué permisos le das.",
+   "fuente": "Verbraucherzentrale Niedersachsen (en alemán)",
+   "url": "https://www.verbraucherzentrale-niedersachsen.de/node/128272",
+   "etiqueta": "Meta · Muse"
+  },
+  {
+   "titular": "Una IA detecta inflamación del corazón en tomografías sencillas, años antes de un infarto",
+   "icono": "salud",
+   "texto": "Un equipo liderado por la Universidad de Oxford analizó tomografías de más de 19.000 pacientes, seguidos unos siete años. Más de la mitad de los problemas graves ocurrió en personas con poco o nada de calcio en las arterias, que es lo que mide hoy ese examen. Es una investigación, no un servicio que ya puedas pedir.",
+   "importa": "En el futuro, un examen que ya existe podría avisar de más riesgos; por ahora, un resultado de calcio en cero no significa riesgo cero: consulta a tu médico.",
+   "fuente": "The Guardian, vía AOL",
+   "url": "https://www.aol.co.uk/articles/ai-tool-spots-heart-inflammation-170003000.html",
+   "etiqueta": "Salud · Oxford"
+  }
+ ],
+ "util": [
+  "En tu PlayStation, busca en los ajustes «Acerca de los datos del dispositivo» y elige compartir solo los datos limitados. Revisa también los anuncios personalizados.",
+  "Antes del feriado, pregunta en tu empresa: ¿quién aprueba las transferencias automáticas y a qué cuentas nuevas se puede pagar? Si nadie sabe, activen la doble aprobación en el banco."
+ ]
+}
