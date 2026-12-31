@@ -1,0 +1,68 @@
+{
+ "fecha": "2026-12-31",
+ "titulo": "Ataque al Registro Civil: si te llaman y te piden un código, cuelga. Cómo cuidarte",
+ "resumen": "Qué se sabe del ciberataque en Ecuador y qué no está confirmado. Además, un caso parecido en España, tu derecho a saber si una IA te descartó de un empleo en Colorado y modelos de IA que manejan un auto, muy despacio.",
+ "destacadas": 2,
+ "noticias": [
+  {
+   "titular": "Ciberataque al Registro Civil de Ecuador: un experto no descarta el uso de IA",
+   "icono": "seguridad",
+   "texto": "El ataque del 26 de diciembre frenó la emisión de cédulas y pasaportes, y hasta el 30 no había fecha para retomarla. El Registro Civil afirma que los datos personales no fueron vulnerados; una cuenta anónima dice tener millones de huellas y fotos, algo sin confirmar. El posible uso de una herramienta de IA lo plantea un experto en seguridad y tampoco está confirmado.",
+   "importa": "Desconfía si te llaman o escriben por este tema y te piden claves, códigos o fotos de tu cédula. Si la tienes caducada, vale hasta el 31 de enero de 2027; eso no incluye pasaportes vencidos.",
+   "fuente": "Primicias, con datos de El Comercio",
+   "url": "https://www.primicias.ec/ciencia-tecnologia/ciberataques-inteligencia-artificial-artex-caos-registro-civil-precauciones-140434/",
+   "etiqueta": "Ecuador · Registro Civil",
+   "marca": "Cuida tu identidad"
+  },
+  {
+   "titular": "España detiene a un sospechoso del ciberataque que frenó los trámites de tránsito",
+   "icono": "auto",
+   "texto": "La Guardia Civil cree que usó una herramienta de IA que automatiza partes de un ataque, pero no dice cuál. La autoridad de tránsito ya retomó la matriculación de vehículos y el resto volverá poco a poco. No se sabe si se robaron datos y el caso sigue en investigación.",
+   "importa": "Un trámite público en línea puede caerse por días: no dejes para la última fecha los que tengan plazo y guarda copia de tus comprobantes.",
+   "fuente": "Euronews",
+   "url": "https://es.euronews.com/2026/12/30/detenido-barcelona-presunto-autor-ciberataque-dgt-espana",
+   "etiqueta": "España · Tránsito",
+   "marca": "Trámites frenados"
+  },
+  {
+   "titular": "En Colorado, las empresas deberán explicar si una IA influyó en rechazarte para un empleo",
+   "icono": "trabajo",
+   "texto": "La ley de ese estado de EE.UU. rige desde el 1 de enero de 2027: exige avisar que se usa la herramienta y explicar un rechazo en 30 días. No cubre las que solo resumen datos para que decida una persona. Por un juicio pendiente, la fiscalía aún no puede sancionar.",
+   "importa": "En Ecuador esta ley no se aplica, pero si buscas trabajo puedes preguntar si una IA revisa tu hoja de vida y pedir que también la vea una persona.",
+   "fuente": "DirectEmployers Association",
+   "url": "https://directemployers.org/2026/12/07/colorado-admt-act-ai-hiring-law-2027/",
+   "etiqueta": "Empleo · EE.UU."
+  },
+  {
+   "titular": "Ingenieros de SpaceX usaron Claude para mejorar Grok, según The New York Times",
+   "icono": "agentes",
+   "texto": "Lo habrían hecho por más de un año, hasta que Anthropic, la empresa de Claude, se quejó el mes pasado. Elon Musk no niega el uso, pero lo llama «microscópico» y dice que fue él quien cortó el acceso, que luego restableció. Anthropic no quiso comentar.",
+   "importa": "Si tu trabajo depende de una sola IA, ten otra a mano: el acceso puede cortarse por un pleito entre empresas o por incumplir sus condiciones.",
+   "fuente": "The Next Web",
+   "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
+   "etiqueta": "Grok · Claude"
+  },
+  {
+   "titular": "Modelos de IA de uso general manejan un auto real, pero tardan hasta 49 minutos",
+   "icono": "ciencia",
+   "texto": "GPT-6 Astra, de OpenAI, y Gemini 4 Carbon, de Google, completaron recorridos con conos en un estacionamiento sin entrenamiento para conducir. Gemini tardó entre 26 y 49 minutos; una persona, unos 3. No se probaron en calles abiertas y no están listos para ellas.",
+   "importa": "No es algo que puedas usar en tu auto: nunca dejes que un chatbot conduzca ni decida por ti al volante.",
+   "fuente": "Axios",
+   "url": "https://www.axios.com/2026/12/30/ai-language-models-drive-car-test",
+   "etiqueta": "Autos · Experimento"
+  },
+  {
+   "titular": "Alibaba lanza una IA que promete editar una foto más de 100 veces sin dañarla",
+   "icono": "novedad",
+   "texto": "Qwen-Image-3.5 crea y modifica imágenes, y las entrega con fondo transparente si lo pides. La promesa es de la propia empresa, sin pruebas independientes en su anuncio. Por ahora se ofrece en sus servicios en la nube, pensados para programadores y empresas.",
+   "importa": "Si haces catálogos o publicaciones, este tipo de herramienta podría ahorrarte retoques; mientras tanto, guarda siempre la foto original antes de editarla con IA.",
+   "fuente": "The Decoder",
+   "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+   "etiqueta": "Alibaba · Imágenes"
+  }
+ ],
+ "util": [
+  "Activa los avisos de movimientos de tu banco y revisa gratis tu reporte de crédito en la Superintendencia de Bancos: escribe tú mismo superbancos.gob.ec, no entres desde enlaces que te lleguen. Si ves una deuda que no reconoces, reclama a la entidad que la registró.",
+  "Si en tu trabajo tienes licencia de Microsoft 365 Copilot y ya no ves los agentes de Word, Excel o PowerPoint, pide el documento directamente en el chat de Copilot: ahora se crea y se edita ahí."
+ ]
+}
