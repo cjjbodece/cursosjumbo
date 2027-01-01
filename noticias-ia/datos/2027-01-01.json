@@ -1,0 +1,68 @@
+{
+ "fecha": "2027-01-01",
+ "titulo": "¿Y si la app de tu banco se apaga cuatro días? Pasa en Italia por los ciberataques",
+ "resumen": "Millones de clientes en Italia empiezan el año sin banca en línea. Además, cuántos ecuatorianos buscan consuelo en la IA, el derecho a hablar con una persona en California y una falla de privacidad en ChatGPT para Mac.",
+ "destacadas": 2,
+ "noticias": [
+  {
+   "titular": "Bancos de Italia apagan su banca en línea hasta el 4 de enero por temor a ciberataques",
+   "icono": "dinero",
+   "texto": "La empresa que da servicio informático a 223 bancos sufrió un ataque en Navidad y cerró apps y web como precaución; afecta a unos cinco millones de clientes. Las tarjetas siguen funcionando. La empresa dice que no se robaron datos ni dinero y que el ataque llegó «a través de IA», algo sin confirmación independiente.",
+   "importa": "El caso es de Italia, pero una app bancaria puede fallar en cualquier país: ten otra forma de pagar y no dejes los pagos urgentes para el último día.",
+   "fuente": "The Record, con datos de Onda Vasca",
+   "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+   "etiqueta": "Bancos · Italia",
+   "marca": "Banca en pausa"
+  },
+  {
+   "titular": "Siete de cada diez encuestados en Ecuador han buscado apoyo emocional en la IA",
+   "icono": "salud",
+   "texto": "Es el dato de un informe de la USFQ publicado en diciembre, con una encuesta en línea a 1.566 personas de 18 a 65 años hecha en marzo de 2026. Cuenta a quien lo hizo al menos una vez; para cuidar su bienestar, la familia sigue primero (53,1%) y la IA llega a 17,7%.",
+   "importa": "Si la usas para desahogarte, recuerda que puede equivocarse y que no reemplaza a un profesional: si te sientes mal, habla también con alguien de confianza.",
+   "fuente": "Primicias",
+   "url": "https://www.primicias.ec/sociedad/inteligencia-artificial-ecuador-psicologo-psiquiatra-apoyo-emocional-140348/",
+   "etiqueta": "Ecuador · Bienestar",
+   "marca": "IA y emociones"
+  },
+  {
+   "titular": "En California, las grandes empresas deben facilitar que hables con una persona y no con un bot",
+   "icono": "personas",
+   "texto": "La ley rige desde hoy para empresas que facturan más de US$500 millones al año. En horario laboral deben intentar comunicarte con alguien en 15 minutos o darte una cita en un día hábil, y su chatbot no puede hacerse pasar por humano. Hay sectores exentos, y los 15 minutos no están garantizados.",
+   "importa": "En Ecuador no se aplica, pero si un chatbot no resuelve tu reclamo, pide por escrito que te atienda una persona y guarda la conversación.",
+   "fuente": "Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/articles/california-law-makes-easier-bypass-195037802.html",
+   "etiqueta": "Atención al cliente · EE.UU."
+  },
+  {
+   "titular": "ChatGPT para Mac enviaba código a OpenAI aunque apagaras las opciones de privacidad",
+   "icono": "codigo",
+   "texto": "Ocurría al usar la app dentro de una carpeta de programación con control de cambios (Git), en cuentas Free, Plus, Pro y Team. OpenAI lo atribuye a un error que venía de junio; dice que ya desactivó la función, que borra lo recibido y que no lo usó para entrenar. No se podrá saber qué se envió de cada persona.",
+   "importa": "Si programas con esa app, cambia las claves que hayas tenido escritas en tus proyectos: podrían haberse enviado. Si solo conversas con ChatGPT, este caso no te toca.",
+   "fuente": "Digital Trends",
+   "url": "https://www.digitaltrends.com/computing/chatgpt-mac-app-made-your-privacy-switches-look-pretty-useless-for-protecting-local-code/",
+   "etiqueta": "ChatGPT · Privacidad"
+  },
+  {
+   "titular": "Demandan a Anthropic por la revisión oculta de computadoras en la app de Claude",
+   "icono": "ley",
+   "texto": "La demanda colectiva se presentó el 30 de diciembre en California y ningún tribunal ha decidido todavía. Anthropic dice que fue una prueba contra cuentas falsas, del 15 al 27 de diciembre y en menos del 10% de las cuentas que usan la app. Admite que recogió más de lo necesario, y asegura que no leyó chats ni documentos y que borra los datos.",
+   "importa": "El reclamo cubre solo a usuarios de EE.UU., pero sirve de aviso: una app instalada puede ver más de tu equipo que la misma herramienta abierta en el navegador.",
+   "fuente": "OfficeChai",
+   "url": "https://officechai.com/ai/anthropic-hit-with-class-action-lawsuit-over-umber-finch-device-checks-in-claude-desktop/",
+   "etiqueta": "Claude · Demanda"
+  },
+  {
+   "titular": "Grok 5 sale en versión de prueba, solo para suscriptores del plan más caro e invitados",
+   "icono": "novedad",
+   "texto": "El nuevo modelo de SpaceX se incluye en el plan Ultra, de US$200 al mes en la web. En la medición independiente de Artificial Analysis obtiene 60 puntos, frente a 34 de Grok 4.7: queda cerca de los mejores, pero no es el primero.",
+   "importa": "No hace falta pagar ese plan para tareas comunes: si usas Grok, puedes esperar a que salga de la fase de prueba y comparar con lo que ya tienes.",
+   "fuente": "9to5Mac",
+   "url": "https://9to5mac.com/2026/12/31/grok-5-beta-access/",
+   "etiqueta": "Grok · SpaceX"
+  }
+ ],
+ "util": [
+  "Prepárate para un corte de tu banco en 10 minutos: guarda algo de efectivo, ten a mano una tarjeta física o una segunda cuenta y anota el teléfono oficial del banco fuera del celular.",
+  "Si en tu trabajo tienes licencia de Microsoft 365 Copilot, revisa si ya te aparece en PowerPoint la opción de convertir una presentación en video con narración hecha por IA. Está llegando de a poco hasta mediados de enero."
+ ]
+}
