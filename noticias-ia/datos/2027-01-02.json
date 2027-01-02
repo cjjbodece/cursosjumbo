@@ -1,0 +1,68 @@
+{
+ "fecha": "2027-01-02",
+ "titulo": "¿Grabas reuniones con IA? Un intruso accedió a audios de clientes de Plaud",
+ "resumen": "Una filtración en una grabadora con IA recuerda el cuidado que piden las conversaciones privadas. Además, títulos de chats de Claude que llegaron a otra empresa, un detector de IA que cambia de opinión por una palabra y cómo revisar un video sospechoso.",
+ "destacadas": 2,
+ "noticias": [
+  {
+   "titular": "Un intruso accedió a grabaciones y resúmenes de algunos clientes de Plaud",
+   "icono": "sonido",
+   "texto": "Plaud vende grabadoras que transcriben y resumen reuniones con IA. Detectó el acceso a parte de su nube el 15 de diciembre y el 31 confirmó que había archivos de clientes afectados. No ha dicho cuántos son; asegura que no ve señales de mal uso. Los avisos llegan por tandas, así que no recibir correo no garantiza que estés a salvo.",
+   "importa": "Si grabas reuniones, consultas médicas o asuntos legales con una app, esas voces quedan en la nube de otra empresa: pide permiso a los demás y borra lo que ya no necesites.",
+   "fuente": "CyberInsider",
+   "url": "https://cyberinsider.com/plaud-data-breach-exposes-recordings-transcripts/",
+   "etiqueta": "Plaud · Privacidad",
+   "marca": "Audios expuestos"
+  },
+  {
+   "titular": "Claude envió por error títulos de chats a una empresa externa, admite Anthropic",
+   "icono": "chat",
+   "texto": "Los recibió Sift, un proveedor que detecta fraudes; algunos títulos son de junio de 2024 y, en casos limitados, también se envió la ubicación. Anthropic dice que lo está corrigiendo y que trabaja con Sift para borrar los datos. Axios habla de títulos, no del contenido de los mensajes, y no indica cuántos usuarios hay afectados.",
+   "importa": "El título de un chat puede revelar un tema de salud o de trabajo: para asuntos delicados, no escribas nombres ni datos que te identifiquen, en Claude ni en otro asistente.",
+   "fuente": "Axios",
+   "url": "https://www.axios.com/2027/01/01/anthropics-data-tracking-scandal-claude",
+   "etiqueta": "Claude · Privacidad",
+   "marca": "Títulos de chats"
+  },
+  {
+   "titular": "Cambiar una palabra hizo que un detector pasara de «100% IA» a «100% humano»",
+   "icono": "buscar",
+   "texto": "Una cuenta de X probó un mismo texto en Pangram, un detector de textos hechos con IA: al reemplazar «Claude» por «Chrome», el veredicto se invirtió. También cambió al quitar una coma. Es una sola prueba con un texto, no un estudio; el jefe de Pangram dice que trabajan en mejoras.",
+   "importa": "Si eres docente o jefe, no acuses a nadie solo por lo que diga un detector; si te acusan a ti, muestra tus borradores y el historial de cambios.",
+   "fuente": "The Decoder",
+   "url": "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/",
+   "etiqueta": "Educación · Detectores"
+  },
+  {
+   "titular": "Mirar las manos o el parpadeo ya no basta para reconocer un video hecho con IA",
+   "icono": "seguridad",
+   "texto": "La revista mexicana Expansión explica que esas pistas son cada vez menos confiables y que hasta los programas especializados se equivocan. El consejo es comprobar quién lo difunde: si un famoso recomienda una inversión, busca sus canales oficiales y confirma que la entidad esté autorizada.",
+   "importa": "Si un familiar te pide dinero por audio o videollamada, llámalo tú al número que ya tenías guardado antes de transferir.",
+   "fuente": "Expansión",
+   "url": "https://expansion.mx/tecnologia/2027/01/01/como-detectar-videos-con-ia-y-evitar-fraudes",
+   "etiqueta": "Estafas · Latinoamérica"
+  },
+  {
+   "titular": "California prohíbe por cuatro años los juguetes con chatbot para menores de 16",
+   "icono": "juguete",
+   "texto": "Desde el 1 de enero no se pueden fabricar ni vender allí juguetes con un chatbot que mantenga una relación con el niño, hasta 2031. Según un despacho de abogados, los de frases grabadas y los parlantes inteligentes probablemente quedan fuera.",
+   "importa": "En Ecuador esa ley no se aplica y esos juguetes se podrían conseguir por internet: antes de comprar uno, averigua si conversa con IA y qué hace con la voz del niño.",
+   "fuente": "MLQ.ai",
+   "url": "https://mlq.ai/news/californias-four-year-ban-on-ai-chatbot-toys-for-kids-under-16-starts/",
+   "etiqueta": "Niños · EE.UU."
+  },
+  {
+   "titular": "El próximo presidente de la Cámara de EE.UU. pide pausar la IA más avanzada",
+   "icono": "ley",
+   "texto": "El demócrata Hakeem Jeffries dijo al Financial Times que esos modelos deben detenerse hasta poner primero la seguridad de las personas. Su partido toma el control del Congreso este domingo. Por ahora es una postura: la nota no explica cómo ni cuándo se haría.",
+   "importa": "Nada cambia hoy en las herramientas que usas; si la idea avanzara, los próximos modelos podrían tardar más en llegar.",
+   "fuente": "Reuters, en Yahoo News",
+   "url": "https://www.yahoo.com/news/politics/articles/incoming-us-house-speaker-jeffries-183424753.html",
+   "etiqueta": "Regulación · EE.UU."
+  }
+ ],
+ "util": [
+  "Abre la app con la que grabas o transcribes reuniones y borra los audios que ya no necesites. Si usas Plaud, desconfía de correos o llamadas inesperadas sobre el incidente y entra tú mismo a su página oficial.",
+  "Si usas el Copilot independiente de Power BI, recuerda que se retira el 15 de enero. Prueba desde ya Microsoft Copilot dentro de Power BI; el Copilot que se abre en cada informe sigue igual."
+ ]
+}
